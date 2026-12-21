@@ -40,16 +40,91 @@ or double-click `Start Local Server.command` (Mac).
 
 ## Deploying
 
-Netlify publishes the folder as-is (`publish = "."`).
+Netlify runs `scripts/netlify-build.sh`, then publishes the folder (`publish = "."`).
 
 `netlify.toml` changed for this version: the Content-Security-Policy now
 allows Google Fonts (`fonts.googleapis.com` for the stylesheet,
 `fonts.gstatic.com` for the font files) and blob workers (`worker-src 'self'
 blob:`, used by the confetti library). Scripts stay strict
 (`script-src 'self'`): the pages have no inline scripts or inline event
-handlers. The file's header says its canonical copy lives in
-`_tooling/netlify/netlify.toml`; copy the change there too, or the installer
-will put the old policy back.
+handlers. `netlify.toml` is edited in this repository; don't run
+`_tooling/install_netlify.py`, which would put the old shared copy back.
+
+### Search, social and security setup
+
+- **Absolute URLs are filled in at deploy time.** The canonical links, `og:url`, `og:image`
+  and the JSON-LD in `index.html` and `universities.html` sit inside `<!--seo:abs … -->`
+  comments with a `{{SITE}}` placeholder. The build command, `scripts/netlify-build.sh`, turns
+  them into real tags using `SITE_URL` if it is set in Netlify, otherwise Netlify's `URL`. It
+  also writes `sitemap.xml` (`/` and `/universities.html`), adds the `Sitemap:` line to
+  `robots.txt`, sets deploy previews and branch deploys to `noindex`, and leaves the
+  `Claude outputs/` screenshots (about 16 MB) out of the published site. If no address is
+  available, the deploy still succeeds and the tags stay commented out.
+- **Set `SITE_URL`** (for example `https://australia.tuteeconnect.com`, no trailing slash) once
+  the domain is final.
+- **Social image:** `img/og-study-in-australia.jpg`, a 1200×630 logo card. The site's photos are
+  CC BY / CC BY-SA and need a visible credit, which a share card can't show.
+- **Not indexed:** `scenes.html` is served with `X-Robots-Tag: noindex, follow`, because it
+  is a near-copy of the main page.
+- **Preview page not published:** `tutee-australia-preview.html` returns the 404 page in
+  production. Its form needs an inline script, which the CSP blocks, so the browser fell
+  back to a plain GET submission that put the visitor's name, email, phone number and
+  message in the URL, and the enquiry went nowhere. The form now also has
+  `method="post"`, so it can't put the fields in a URL wherever the file is served. The
+  file stays in the repository for local review.
+- **Hidden:** `README.md`, `netlify/`, `scripts/`, `serve.py` and the dotfiles return 404.
+- **Legacy enquiry endpoint:** the current page books calls through WhatsApp and doesn't use
+  `/api/enquiry`. On the live site it returns 404, because the redirect in `netlify.toml`
+  points at `/.netlify/functions/enquiry`, an address a function with its own `config.path`
+  no longer answers on. The function is still deployed, though: the redirect matches only
+  the lowercase path, and `/API/enquiry` reaches it, but the function now answers every
+  spelling other than the exact `/api/enquiry` with a 404, so nothing reaches its code. It
+  couldn't send anything anyway while no email key is set for this site, so leave
+  `RESEND_API_KEY` unset here. Delete
+  `netlify/functions/enquiry.mjs` and the redirect together when you're ready; don't copy
+  the redirect to another site (it broke the Malaysia form).
+- **Runtime and URLs:** `netlify.toml` pins Node 24 (Node 20 reached end-of-life in April
+  2026, Node 22 does in April 2027) and turns Pretty URLs off, so links are served exactly
+  as written (`.html`), matching the canonical URLs and the sitemap.
+- **CSP:** `connect-src 'self'`. No page contacts Supabase any more.
+- **Directory links:** `universities.html` and `universities.js` link home as `./` (the
+  canonical URL), and the booking buttons go to `./#book`. They used to point at `#enquire`,
+  a section that only exists in the old preview design, so visitors landed at the top of
+  the page instead of the booking form.
+- **Phone layout shift:** below 768px, `index.js` turns the hero into a full-screen story and
+  the cities section into a swipe carousel. The first paint used to show the desktop
+  arrangement, so the whole screen jumped when the script ran (Lighthouse mobile CLS 1).
+  `index.html` now carries the `hx-story` class and the place chip from the start, and a
+  phone-only CSS block at the end of the `<style>` keeps the cities pin plain and reserves
+  the numbers ticker's space until the script has run; `index.js` reuses the chip instead
+  of inserting a new one. The finished layout is unchanged, and desktop and tablet are
+  untouched.
+- **WhatsApp hand-offs carry no name or number:** the booking chat, the hidden backup form
+  and Tutee AI open `wa.me` with a generic greeting; the booking message adds only the study
+  level, intake and city. WhatsApp already shows us the sender's number and profile name,
+  and a prefilled link is kept in browser history and reaches WhatsApp's servers before it's
+  sent. The chat still asks for a name and number, which now stay on the page. The same
+  change is in `index_au.js`, which `scenes.html` uses.
+
+### Answer engines (AEO / GEO), December 2026
+
+- **Key facts for crawlers that don't run JavaScript** (GPTBot, ClaudeBot, PerplexityBot): the
+  "Key facts" section (`#glance`, just above the FAQ) is plain HTML: the "Study in Australia at a
+  Glance (2027)" table, plus collapsible `<details>` lists of the 8 cities, the 9 services and the
+  8-year pathway (both routes). Below the Tutee Answers panel, `#quick-answers` holds 9 more
+  `<details>` questions. The interactive widgets are unchanged; this copy is generated from the
+  same data as `index.js` (`CITIES`, `U`, `SV`, `ST`, `VS`), so **when you change those arrays or a
+  visa figure, update `index.html` too** (same text in `scenes.html`).
+- **Structured data:** `FAQPage` and `HowTo` JSON-LD are plain `<script type="application/ld+json">`
+  blocks in the head (no URLs needed). The `WebSite`/`WebPage`, `EducationalOrganization` (Chennai
+  and Dubai offices, numbers as on tuteeconnect.com), `Service` and `BreadcrumbList` blocks use
+  `{{SITE}}` and are switched on by the build like the canonical link. The FAQPage text must match
+  the visible Quick Answers word for word.
+- **Freshness:** `article:modified_time` and the WebPage `dateModified` are set by hand; bump both
+  when the figures are re-checked (last checked against Home Affairs on 2026-12-21).
+- **Breadcrumb:** "Study Abroad" points at `https://www.tuteeconnect.com/#study-abroad` because the
+  main site has no study-abroad page yet; change it when one exists.
+- `robots.txt` allows all crawlers, AI crawlers included.
 
 Don't run the old `_tooling` builders for Australia (`assemble.py australia`,
 `build_unipage.py australia`): they would overwrite `index.html` and
@@ -90,3 +165,32 @@ artifact-only services and fall back automatically on the real site:
 - Photos are from Wikimedia Commons under CC BY / CC BY-SA. The credit line
   shown with each photo is a licence requirement, so keep the credits.
 - Rankings are the QS World University Rankings 2027 (published 18 June 2026).
+
+## Google reviews ("What students say about Tutee Connect")
+
+The reviews section shows real Google reviews of **Tutee Connect, Virugambakkam, Chennai** (Place ID `ChIJOxwotmdnUjoR06L5SokJzKc`). They are fetched at run time, one request per page view, so new reviews appear without a rebuild.
+
+Shared files, identical in every country repository (France, Mauritius, Australia, Malaysia). Change one, then copy it to the others:
+
+- `netlify/functions/reviews.mjs`: serves `GET /api/reviews`.
+  - Calls Google Places API (New) Place Details server-side.
+  - Checks the business name and address before anything is shown.
+  - Returns the rating, the total review count and up to five reviews in Google's order (relevance).
+  - Every response is `Cache-Control: no-store`, so nothing is stored. `?place=<Place ID>` picks the listing; only IDs in `PLACES` are served.
+  - `GET /api/reviews?check=1` reports whether the key is set, never its value.
+- `assets/js/tc-reviews.js` and `assets/css/tc-reviews.css`: the shared component.
+  - It loads the data and draws the rating summary, the "Sorted by relevance" line and the "Read all reviews on Google Maps" link.
+  - It draws the stars, dates, author photo and profile link, the review links and "Read more".
+  - If the API is unavailable, it shows a plain Google Maps link instead.
+  - The page's own script draws the cards in its own design.
+
+The section is marked with `data-tc-reviews`, once per page. Its `data-place-id` attribute chooses the listing. For a branch page, add the branch's Place ID and expected name and address to `PLACES` in `reviews.mjs`, then set it on that page.
+
+**Setup (Netlify):**
+
+1. In Google Cloud, enable **Places API (New)** with billing on.
+2. Create an API key restricted to Places API (New).
+3. In Netlify, open **Site configuration → Environment variables** and add `GOOGLE_PLACES_API_KEY`. Alternatively, add it once at team level and share it with these sites.
+4. Redeploy.
+
+Never put the key in the repository or in browser code.

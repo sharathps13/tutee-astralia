@@ -658,7 +658,9 @@ footer ol a{color:#C7D4CD}
     </div>
     <div class="ticket" id="formwrap">
       <div class="hd"><b>Boarding pass</b><span>IND → AUS · Free</span></div>
-      <form id="enq" novalidate>
+      <!-- method="post": the site's CSP blocks this page's inline script, and without it a form with
+           no method falls back to GET, which puts every field in the URL. Production also 404s this page. -->
+      <form id="enq" method="post" novalidate>
         <div class="f2">
           <div class="field" data-f="name"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="Priya Kumar"><span class="err"></span></div>
           <div class="field" data-f="email"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="priya@email.com"><span class="err"></span></div>

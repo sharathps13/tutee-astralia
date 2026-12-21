@@ -902,6 +902,87 @@
  .sb-arrow{top:91px!important;font-size:15px!important;line-height:1}
 }
 
+
+/* ===== copy & conversion update (2026-12) ===== */
+#book-call{scroll-margin-top:110px}
+.wx-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:clamp(18px,2.4vw,28px);padding:clamp(18px,2.2vw,26px) clamp(20px,2.6vw,32px);border-radius:24px;background:rgba(243,235,221,.05);box-shadow:inset 0 0 0 1px rgba(243,235,221,.14)}
+.wx-cta p{margin:0;max-width:52ch;font-size:clamp(16px,1.4vw,19px);line-height:1.45;color:var(--bone)}
+.wx-cta .btn{flex:none;background:var(--acc);color:var(--ink)}
+.ubar-acts{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.ubar-lead{font-size:14px;font-weight:600;color:var(--sky);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--sky) 45%,transparent);padding-bottom:2px}
+.ubar-lead:hover{color:var(--bone);border-color:var(--bone)}
+.dp-note{margin:10px 4px 0;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.45;color:var(--bone);background:color-mix(in srgb,var(--coral) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--coral) 45%,transparent)}
+.dp-note[hidden]{display:none}
+.ch-trust{margin-top:14px;font-size:12px;letter-spacing:.06em;color:var(--mint);line-height:1.5}
+@media (max-width:767px){
+ .hx-story .hx-copy>.k{display:inline-flex!important;font-size:10px;letter-spacing:.14em;margin:0 0 10px;color:var(--acc)}
+ .hx-story .hx-copy>.k::before{width:16px}
+ .hx-story .hx-copy .lede{-webkit-line-clamp:4!important;font-size:13.5px!important}
+ .hx-story .acts{flex-direction:column!important;align-items:stretch!important;gap:8px!important;flex-wrap:nowrap!important}
+ .hx-story .acts .btn{width:100%;justify-content:center;height:46px!important}
+ .wx-cta{flex-direction:column;align-items:stretch;gap:12px;padding:16px;border-radius:18px;margin-top:10px}
+ .wx-cta p{font-size:14.5px}
+ .wx-cta .btn{justify-content:center;height:46px;font-size:14px}
+ .ubar-lead{font-size:13px;line-height:1.4}
+ #intake .dp-cta{display:inline-flex!important;margin:12px auto 0}
+ .dp-note{margin:0 0 10px;font-size:12.5px}
+ .qx-foot{display:flex!important;justify-content:flex-start!important;border:0!important;padding-top:6px!important;margin-top:8px!important}
+ .qx-foot span{display:none!important}
+ #book .lede{-webkit-line-clamp:5!important}
+ .ch-trust{font-size:11px;margin:4px 0 0}
+}
+@media (max-width:767px){.hx-story .acts .btn{flex:0 0 auto!important;height:48px!important;min-height:48px}.hx-story .hx-copy>.k{white-space:nowrap;font-size:9.5px!important;letter-spacing:.08em!important;opacity:1!important;text-shadow:0 1px 8px rgba(0,0,0,.55)}.hx-story .hx-copy>.k::before{width:12px!important}.chx>.ch-left>.ch-trust{order:4;margin:2px 0 0!important}}
+
+/* ===== AEO / GEO: at a glance, quick answers (2026-12) ===== */
+.glance .gl-tw{margin-top:clamp(28px,3.6vw,44px);border-radius:var(--r);background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.gl{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55}
+.gl caption{caption-side:top;text-align:left;padding:18px 24px 14px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.gl th,.gl td{padding:15px 24px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.gl thead th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-top:12px;padding-bottom:12px}
+.gl tbody th{width:28%;font-weight:700;color:var(--bone)}
+.gl td{color:var(--dim)}.gl td b{color:var(--bone);font-weight:600}
+.gl-src{margin-top:14px;font-size:13px;color:var(--dim)}.gl-src a,.ax-b a{color:var(--bone)}
+.ax{margin-top:clamp(22px,3vw,34px);border-bottom:1px solid var(--line)}
+.ax details{border-top:1px solid var(--line)}
+.ax summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 4px;border-radius:10px}
+.ax summary::-webkit-details-marker{display:none}
+.ax summary::after{content:"+";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);font-family:var(--mono);font-size:18px;line-height:1;color:var(--acc);transition:transform .35s var(--ease)}
+.ax details[open]>summary::after{transform:rotate(45deg)}
+.ax summary h3{margin:0;font-family:var(--body);font-size:clamp(16px,1.35vw,19px);font-weight:600;line-height:1.35;letter-spacing:0;color:var(--bone);font-variation-settings:normal;text-wrap:pretty}
+.ax summary:hover h3{color:var(--acc)}
+.ax-b{padding:0 4px 24px;color:var(--dim);font-size:15.5px;line-height:1.6;max-width:84ch}
+.ax-b p+h4,.ax-b ol+h4{margin-top:18px}
+.ax-b h4{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 8px;line-height:1.4}
+.ax-b ol{margin:0;padding-left:20px;display:grid;gap:10px}.ax-b ol ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px;font-size:14.5px}
+.ax-b b{color:var(--bone);font-weight:600}.ax-b li span{color:var(--dim)}
+.ax-b .gl{font-size:14px}.ax-b .gl th,.ax-b .gl td{padding:12px 14px}.ax-b .gl tbody th{width:auto}
+.gl-c{border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.qa{margin-top:clamp(48px,6vw,80px)}
+.qa-h{font-size:clamp(26px,3vw,40px);line-height:1.05}
+.qa-more{margin-top:18px;font-size:15px}
+.qa-more a{color:var(--acc);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--acc) 45%,transparent);padding-bottom:2px}
+.qa-more a:hover{color:var(--bone);border-color:var(--bone)}
+.ch-office{margin-top:6px;font-size:12px;letter-spacing:.06em;color:var(--dim);line-height:1.5}
+@media (max-width:767px){
+ .glance .gl-tw{margin-top:20px;border-radius:18px}
+ .gl caption{display:block;padding:14px 16px 10px;font-size:10.5px}
+ .gl thead{display:none}
+ .gl,.gl tbody,.gl tr,.gl th,.gl td{display:block;width:auto!important}
+ .gl tr{padding:12px 16px;border-top:1px solid var(--line)}
+ .gl th,.gl td{padding:0;border:0}
+ .gl tbody th{margin-bottom:3px;font-size:14.5px}
+ .gl td{font-size:14px}
+ .ax-b .gl tr{padding:10px 12px}.ax-b .gl th,.ax-b .gl td{padding:0}
+ .ax-b .gl td+td{margin-top:4px}
+ .ax summary{padding:15px 2px}
+ .ax summary h3{font-size:15.5px}
+ .ax-b{font-size:14.5px;padding:0 2px 18px}
+ .gl-src{font-size:12px}
+ .qa{margin-top:36px}.qa-h{font-size:24px}
+ .qa-more{font-size:14px;line-height:1.5}
+ .ch-office{font-size:11px;margin:0!important}
+ .chx>.ch-left>.ch-office{order:4}
+}
 </style>
 </head>
 <body>
@@ -913,15 +994,15 @@
 <header class="isl hb" id="isl">
  <a class="hb-logo" href="#top" aria-label="Tutee Connect, back to top"><span class="hb-plate"><img class="hb-mark" src="mark.png" width="38" height="38" alt="" aria-hidden="true" decoding="async"><img class="hb-word" src="logo.png" width="111" height="44" alt="Tutee Connect, Study | Immigration" decoding="async"></span></a>
  <div class="il-mid" aria-live="polite"><svg class="il-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="1"/><circle class="p" id="ilP" cx="18" cy="18" r="15" pathLength="1"/></svg><span class="il-sec" id="ilSec"><b>Welcome</b></span></div>
- <nav class="il-links" aria-label="Sections"><a href="#places" data-s="places">Destinations</a><a href="#why" data-s="why">Why Australia</a><a href="#cities" data-s="cities">Cities</a><a href="#match" data-s="match">City match</a><a href="#services" data-s="services">Services</a><a href="#route" data-s="route">The route</a><a href="#pathway" data-s="pathway">Pathway</a><a href="#intake" data-s="intake">Intakes</a><a href="#unis" data-s="unis">Universities</a><a href="#stories" data-s="stories">Stories</a><a href="#faq" data-s="faq">FAQ</a><a href="#book" data-s="book">Book a call</a></nav>
+ <nav class="il-links" aria-label="Sections"><a href="#places" data-s="places">Destinations</a><a href="#why" data-s="why">Why Australia</a><a href="#cities" data-s="cities">Cities</a><a href="#match" data-s="match">City match</a><a href="#services" data-s="services">Services</a><a href="#route" data-s="route">The route</a><a href="#pathway" data-s="pathway">Pathway</a><a href="#intake" data-s="intake">Intakes</a><a href="#unis" data-s="unis">Universities</a><a href="#stories" data-s="stories">Stories</a><a href="#faq" data-s="faq">FAQ</a><a href="#book-call" data-s="book">Book a call</a></nav>
  <span class="il-time mono" id="ilTime" data-tz="Australia/Sydney"></span>
  <button class="il-menu" id="ilMenu" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><em>Menu</em></button>
- <a class="il-cta" href="#book">Book a free call</a>
+ <a class="il-cta" href="#book-call">Book a free call</a>
 </header>
-<nav class="rail" id="rail" aria-label="Page sections"><a href="#top" data-s="top" aria-label="Welcome"><i></i><span>Welcome</span></a><a href="#places" data-s="places" aria-label="Destinations"><i></i><span>Destinations</span></a><a href="#why" data-s="why" aria-label="Why Australia"><i></i><span>Why Australia</span></a><a href="#cities" data-s="cities" aria-label="Cities"><i></i><span>Cities</span></a><a href="#match" data-s="match" aria-label="City match"><i></i><span>City match</span></a><a href="#services" data-s="services" aria-label="Services"><i></i><span>Services</span></a><a href="#route" data-s="route" aria-label="The route"><i></i><span>The route</span></a><a href="#pathway" data-s="pathway" aria-label="Pathway"><i></i><span>Pathway</span></a><a href="#intake" data-s="intake" aria-label="Intakes"><i></i><span>Intakes</span></a><a href="#unis" data-s="unis" aria-label="Universities"><i></i><span>Universities</span></a><a href="#stories" data-s="stories" aria-label="Stories"><i></i><span>Stories</span></a><a href="#faq" data-s="faq" aria-label="FAQ"><i></i><span>FAQ</span></a><a href="#book" data-s="book" aria-label="Book a call"><i></i><span>Book a call</span></a></nav>
+<nav class="rail" id="rail" aria-label="Page sections"><a href="#top" data-s="top" aria-label="Welcome"><i></i><span>Welcome</span></a><a href="#places" data-s="places" aria-label="Destinations"><i></i><span>Destinations</span></a><a href="#why" data-s="why" aria-label="Why Australia"><i></i><span>Why Australia</span></a><a href="#cities" data-s="cities" aria-label="Cities"><i></i><span>Cities</span></a><a href="#match" data-s="match" aria-label="City match"><i></i><span>City match</span></a><a href="#services" data-s="services" aria-label="Services"><i></i><span>Services</span></a><a href="#route" data-s="route" aria-label="The route"><i></i><span>The route</span></a><a href="#pathway" data-s="pathway" aria-label="Pathway"><i></i><span>Pathway</span></a><a href="#intake" data-s="intake" aria-label="Intakes"><i></i><span>Intakes</span></a><a href="#unis" data-s="unis" aria-label="Universities"><i></i><span>Universities</span></a><a href="#stories" data-s="stories" aria-label="Stories"><i></i><span>Stories</span></a><a href="#faq" data-s="faq" aria-label="FAQ"><i></i><span>FAQ</span></a><a href="#book-call" data-s="book" aria-label="Book a call"><i></i><span>Book a call</span></a></nav>
 <div class="menu" id="menu" aria-hidden="true">
  <div class="mn-in">
-  <div class="mn-l"><a href="#places" data-s="places" style="--i:0"><span>Destinations</span></a><a href="#why" data-s="why" style="--i:1"><span>Why Australia</span></a><a href="#cities" data-s="cities" style="--i:2"><span>Cities</span></a><a href="#match" data-s="match" style="--i:3"><span>City match</span></a><a href="#services" data-s="services" style="--i:4"><span>Services</span></a><a href="#route" data-s="route" style="--i:5"><span>The route</span></a><a href="#pathway" data-s="pathway" style="--i:6"><span>Pathway</span></a><a href="#intake" data-s="intake" style="--i:7"><span>Intakes</span></a><a href="#unis" data-s="unis" style="--i:8"><span>Universities</span></a><a href="#stories" data-s="stories" style="--i:9"><span>Stories</span></a><a href="#faq" data-s="faq" style="--i:10"><span>FAQ</span></a><a href="#book" data-s="book" style="--i:11"><span>Book a call</span></a></div>
+  <div class="mn-l"><a href="#places" data-s="places" style="--i:0"><span>Destinations</span></a><a href="#why" data-s="why" style="--i:1"><span>Why Australia</span></a><a href="#cities" data-s="cities" style="--i:2"><span>Cities</span></a><a href="#match" data-s="match" style="--i:3"><span>City match</span></a><a href="#services" data-s="services" style="--i:4"><span>Services</span></a><a href="#route" data-s="route" style="--i:5"><span>The route</span></a><a href="#pathway" data-s="pathway" style="--i:6"><span>Pathway</span></a><a href="#intake" data-s="intake" style="--i:7"><span>Intakes</span></a><a href="#unis" data-s="unis" style="--i:8"><span>Universities</span></a><a href="#stories" data-s="stories" style="--i:9"><span>Stories</span></a><a href="#faq" data-s="faq" style="--i:10"><span>FAQ</span></a><a href="#book-call" data-s="book" style="--i:11"><span>Book a call</span></a></div>
   <div class="mn-r"><div class="mn-ph" id="mnPh"></div><div class="mn-ct"><span class="mono">+91 7358364959</span><span class="mono">info@tuteeconnect.com</span><a class="mono" href="https://www.tuteeconnect.com" target="_blank" rel="noopener">tuteeconnect.com ↗</a></div></div>
  </div>
 </div>
@@ -931,11 +1012,11 @@
  <div class="hx-stage" id="hxStage" role="group" aria-label="Photo of Australia, move your cursor to explore"></div>
  <div class="hx-shade" aria-hidden="true"></div>
  <div class="in hx-copy" id="hxCopy">
-  <span class="k">Tutee Connect · Study in Australia</span>
+  <span class="k">Tutee Connect  •  Jul '27 &amp; Nov '27 intakes open</span>
   <h1 id="h1">Study in <span class="rot" id="rot"><b>Sydney</b></span>. <em>Land with a plan.</em></h1>
-  <p class="lede">Course, offer, student visa, flight and first semester, handled by one team. Free first consultation for students and parents.</p>
-  <div class="acts"><a class="btn b1" href="#book">Book a free call →</a><a class="btn b2" href="#match">Find your city</a></div>
-  <div class="stats"><div><b>5,000+</b><span>students guided</span></div><div><b>99%</b><span>visa success</span></div><div><b>200+</b><span>Australian tie-ups</span></div><div><b>37</b><span>QS-ranked universities</span></div></div>
+  <p class="lede">From CRICOS-registered course selection to Subclass 500 visa approval, flight, and first semester—one dedicated team guides students and parents through every step.</p>
+  <div class="acts"><a class="btn b1" href="#book-call">Get My Free Australia Shortlist →</a><a class="btn b2" href="#match">Find Your Best City</a></div>
+  <div class="stats"><div><b>5,000+</b><span>Students Guided</span></div><div><b>99%</b><span>Visa Approval Rate</span></div><div><b>200+</b><span>Partner Courses</span></div><div><b>37</b><span>QS-Ranked Universities</span></div></div>
  </div>
  <div class="hx-bar in">
   <div class="hx-th" id="hxTh" role="tablist" aria-label="Choose a place"></div>
@@ -952,6 +1033,7 @@
  <div class="in">
   <div class="side"><span class="k">Why Australia</span><h2 class="h2" id="whyh">Four numbers that <em>matter.</em></h2><p class="lede">World-ranked universities, the right to work while you study and years of post-study work afterwards. Hover a number to open it up.</p></div>
   <div class="wx" id="wx"></div>
+  <div class="wx-cta rv"><p>Not sure whether Group of Eight or regional universities fit your budget and PR goals?</p><a class="btn" href="#book-call">Check My Eligibility &amp; Budget →</a></div>
  </div>
 </section>
 
@@ -974,7 +1056,7 @@
 <section class="band services" id="services" aria-labelledby="sh">
  <div class="in">
   <span class="k">What we do</span><h2 class="h2" id="sh">Every step, <em>one team.</em></h2>
-  <p class="lede">Nine services, one team, from your first question to your first pay cheque. Three stages, nine services. Open any card to see exactly how we help.</p>
+  <p class="lede">Nine services, one team, from your first question to your first pay cheque. From our offices in Chennai, India and Dubai, UAE we handle CRICOS course shortlisting, your CoE and OSHC, Genuine Student (GS) answers and the Subclass 500 visa, then plan your Subclass 485 stay under AI-ECTA. Open any card to see exactly how we help.</p>
   <div class="svx" id="svx"></div>
  </div>
 </section>
@@ -1008,7 +1090,7 @@
  <div class="in">
   <span class="k">QS World University Rankings 2027</span><h2 class="h2" id="uh">Australia's top <em>eight.</em></h2>
   <div class="qs" id="qs"></div>
-  <div class="ubar"><p>All 37 QS-ranked Australian universities, with courses, fees and entry scores, are in the University Explorer.</p><button class="btn" type="button" id="xp">Open the University Explorer ↗</button></div>
+  <div class="ubar"><p>All 37 QS-ranked Australian universities, with courses, fees and entry scores, are in the University Explorer.</p><div class="ubar-acts"><button class="btn" type="button" id="xp">Open the University Explorer ↗</button><a class="ubar-lead" href="#book-call">Short on time? Let a counsellor shortlist the best 5 for your profile →</a></div></div>
   <div class="loans lnx" id="ln"><div class="ln-src" hidden><img loading="lazy" src="partners/auxilo.jpg" alt="Auxilo"><img loading="lazy" src="partners/avanse.jpg" alt="Avanse"><img loading="lazy" src="partners/axis-bank.jpg" alt="Axis Bank"><img loading="lazy" src="partners/credila.webp" alt="Credila" data-href="https://www.credila.com/landing-page"><img loading="lazy" src="partners/icici-bank.jpg" alt="ICICI Bank"><img loading="lazy" src="partners/idfc-first-bank.jpg" alt="IDFC First Bank"><img loading="lazy" src="partners/incred.jpg" alt="InCred"><img loading="lazy" src="partners/mpower-financing.jpg" alt="MPOWER Financing"><img loading="lazy" src="partners/prodigy-finance.jpg" alt="Prodigy Finance"><img loading="lazy" src="partners/union-bank.jpg" alt="Union Bank"><img loading="lazy" src="partners/auxilo.jpg" aria-hidden="true" alt="Auxilo"><img loading="lazy" src="partners/avanse.jpg" aria-hidden="true" alt="Avanse"><img loading="lazy" src="partners/axis-bank.jpg" aria-hidden="true" alt="Axis Bank"><img loading="lazy" src="partners/icici-bank.jpg" aria-hidden="true" alt="ICICI Bank"><img loading="lazy" src="partners/idfc-first-bank.jpg" aria-hidden="true" alt="IDFC First Bank"><img loading="lazy" src="partners/incred.jpg" aria-hidden="true" alt="InCred"><img loading="lazy" src="partners/mpower-financing.jpg" aria-hidden="true" alt="MPOWER Financing"><img loading="lazy" src="partners/prodigy-finance.jpg" aria-hidden="true" alt="Prodigy Finance"><img loading="lazy" src="partners/union-bank.jpg" aria-hidden="true" alt="Union Bank"><img loading="lazy" src="partners/poonawalla-fincorp.webp" alt="Poonawalla Fincorp" data-href="https://instant-pocket-loan.poonawallafincorp.com/"></div></div>
  </div>
 </section>
@@ -1026,6 +1108,28 @@
   <div class="nw" id="nw"></div>
  </div>
 </section>
+<section class="band glance" id="glance" aria-labelledby="gh">
+ <div class="in">
+  <span class="k">Key facts · 2027 &amp; 2028 intakes</span><h2 class="h2" id="gh">The key facts, <em>in one place.</em></h2>
+  <p class="lede">Tutee Connect counsels students and parents from offices in Chennai, India and Dubai, UAE. These are the figures we check first for every Australia plan, from CRICOS and your CoE to OSHC, the Genuine Student (GS) test, the Subclass 500 student visa and Subclass 485 stay-back under AI-ECTA.</p>
+  <div class="gl-tw">
+   <table class="gl" aria-label="Study in Australia Key Facts for Indian and International Students 2027">
+    <caption>Study in Australia at a Glance (2027)</caption>
+    <thead><tr><th scope="col">Key fact</th><th scope="col">Details for 2027 / 2028 intakes</th></tr></thead>
+    <tbody><tr><th scope="row">QS 2027 ranked universities</th><td><b>37</b> Australian universities ranked in the QS World University Rankings 2027, led by <b>UNSW Sydney at #19</b>.</td></tr><tr><th scope="row">Course registration</th><td>Every course for international students must be registered on <b>CRICOS</b>. Your university issues a <b>Confirmation of Enrolment (CoE)</b>, which the visa needs.</td></tr><tr><th scope="row">Major intakes</th><td><b>February</b> (Semester 1), <b>July</b> (Semester 2) and <b>November</b> (Trimester 3 or summer, at some universities).</td></tr><tr><th scope="row">Student visa &amp; base fee</th><td><b>Student visa (subclass 500)</b>: from <b>AUD 2,500</b> for the primary applicant. Since 28 November 2026 an extra Onshore Application Charge applies to some applications made inside Australia. Fees change, so confirm the current charge before you lodge.</td></tr><tr><th scope="row">Financial capacity (living costs)</th><td>At least <b>AUD 29,710 a year</b> for the main applicant&#8217;s living costs, plus first-year tuition and travel (Department of Home Affairs benchmark). A partner adds AUD 10,394 and each child AUD 4,449.</td></tr><tr><th scope="row">Health cover</th><td><b>Overseas Student Health Cover (OSHC)</b> is mandatory for your whole stay and must start on the day you arrive.</td></tr><tr><th scope="row">Part-time work rights</th><td>Up to <b>48 hours a fortnight</b> while your course is in session and <b>unlimited hours</b> in scheduled course breaks. No limit for master&#8217;s by research and PhD students.</td></tr><tr><th scope="row">Post-study work (subclass 485)</th><td><b>Temporary Graduate visa (subclass 485)</b>: 2 years after a bachelor&#8217;s or coursework master&#8217;s, 3 after a research master&#8217;s or PhD. Under <b>AI-ECTA</b>, Indian graduates get 2 years after a bachelor&#8217;s, 3 after a first class honours STEM bachelor&#8217;s or any master&#8217;s, and 4 after a PhD. Age limit 35 or under (under 50 for research master&#8217;s and PhD graduates).</td></tr><tr><th scope="row">Study cities &amp; regional bonus</th><td><b>8 major study cities</b>: Sydney, Melbourne, Brisbane, Perth, Adelaide, Canberra, Hobart and Darwin. Studying and living in Perth, Adelaide, Canberra or Hobart (Category 2) adds 1 more 485 year, Darwin (Category 3) adds 2, and regional study earns points in the <b>SkillSelect</b> points test.</td></tr></tbody>
+   </table>
+  </div>
+  <p class="gl-src">Checked against the <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" target="_blank" rel="noopener">Department of Home Affairs</a> on <time datetime="2026-12-21">21 December 2026</time>. Visa rules and fees change, so we confirm current figures in your free call.</p>
+  <div class="ax gl-ax">
+   <details><summary><h3>The 8 study cities: what each is known for</h3></summary><div class="ax-b">
+    <table class="gl gl-c"><caption class="sr">Australian study cities, their state, what they are known for and their QS 2027 top-ranked universities</caption><thead><tr><th scope="col">City</th><th scope="col">State or territory</th><th scope="col">What it&#8217;s like</th><th scope="col">QS 2027 top-80 universities</th></tr></thead><tbody><tr><th scope="row">Sydney</th><td>New South Wales</td><td>The Harbour City and Australia’s biggest job market, with beaches a bus ride from campus. Known for: Biggest job market, Harbour &amp; beaches.</td><td>UNSW Sydney (#19); University of Sydney (#28)</td></tr><tr><th scope="row">Melbourne</th><td>Victoria</td><td>Laneways, coffee and culture, with two Group of Eight universities and a huge student scene. Known for: 2 Group of Eight unis, Student city.</td><td>University of Melbourne (#22); Monash University (#31)</td></tr><tr><th scope="row">Brisbane</th><td>Queensland</td><td>Sunny subtropical river city, home of UQ and host of the 2032 Olympic Games. Known for: Subtropical, 2032 Olympics.</td><td>University of Queensland (#40)</td></tr><tr><th scope="row">Perth</th><td>Western Australia</td><td>Indian Ocean sunsets and the Australian time zone closest to India. Known for: Closest to India time, Engineering &amp; mining.</td><td>University of Western Australia (#77)</td></tr><tr><th scope="row">Adelaide</th><td>South Australia</td><td>A relaxed, walkable festival city and home of the newly merged Adelaide University. Known for: Festival city, Walkable.</td><td>Adelaide University (#79)</td></tr><tr><th scope="row">Canberra</th><td>Australian Capital Territory</td><td>The national capital: green, safe and research-heavy, home of the Australian National University. Known for: National capital, Research hub.</td><td>Australian National University (#29)</td></tr><tr><th scope="row">Hobart</th><td>Tasmania</td><td>A calm harbour city with wilderness on the doorstep and a gateway to Antarctic research. Known for: Nature, Small-city calm.</td><td>1 university (see the University Explorer)</td></tr><tr><th scope="row">Darwin</th><td>Northern Territory</td><td>A tropical Top End city with a close-knit student community and Asia on its doorstep. Known for: Tropical, Close to Asia.</td><td>1 university (see the University Explorer)</td></tr></tbody></table>
+   </div></details>
+   <details><summary><h3>Our 9 services, from first call to first pay cheque</h3></summary><div class="ax-b"><h4>Before you apply</h4><ol><li><b>Career consultation</b>: A free first session on your profile and the careers Australia opens up.<ul><li>Profile review with a senior counsellor</li><li>Group of Eight vs technical universities explained</li><li>Graduate visa and PR pathway overview for your family</li></ul></li><li><b>Language test prep</b>: IELTS, TOEFL iBT, PTE Academic or Cambridge C1 Advanced coaching.<ul><li>IELTS Academic 6.0 is the common bachelor’s bar</li><li>6.5 for most postgraduate courses</li><li>We target your university’s exact score</li></ul></li><li><b>University selection</b>: A shortlist matched to your grades, goals, city and budget.<ul><li>Only CRICOS-registered courses</li><li>AQF level 7+ programs that lead into the graduate visa</li><li>Scholarship-friendly options flagged</li></ul></li></ol><h4>Visa &amp; money</h4><ol><li><b>Documentation</b>: Every transcript, reference and statement checked before it’s filed.<ul><li>Academic records and references</li><li>Financial documents and translations</li><li>One clean, consistent file</li></ul></li><li><b>Student visa &amp; Genuine Student</b>: Your subclass 500, with GS answers written the way Home Affairs reads them.<ul><li>No routine interview: your written file carries the decision</li><li>Visa charge from A$2,500 plus Overseas Student Health Cover</li><li>Funds evidence for A$29,710 a year in living costs</li></ul></li><li><b>Scholarships &amp; loans</b>: Merit scholarships, bursaries and education loans through our partners.<ul><li>Merit and faculty scholarships</li><li>Collateral and non-collateral loans</li><li>Funds evidence that meets visa rules</li></ul></li><li><b>Family visas</b>: Partner and children under 18 on your own subclass 500.<ul><li>Dependant applications and documents</li><li>Extra funds evidence for each family member</li><li>School enrolment for your children</li></ul></li></ol><h4>After you land</h4><ol><li><b>Accommodation &amp; settlement</b>: Housing near campus, pre-departure briefings and arrival checklists.<ul><li>Safe student housing through our partners</li><li>Briefings on culture, classes and arrival</li><li>Airport-to-campus checklist</li></ul></li><li><b>Part-time job support</b>: Help finding permitted part-time work once you arrive.<ul><li>Up to 48 hours a fortnight in term</li><li>Unlimited hours in scheduled breaks</li><li>Help with your CV and first applications</li></ul></li></ol></div></details>
+   <details><summary><h3>Your first 8 years: from student visa to permanent residence</h3></summary><div class="ax-b"><p>Two common routes, compared year by year. Your timeline depends on course length, occupation, points and invitation rounds.</p><h4>Employer-sponsored route</h4><ol><li><b>Years 0 to 0.5: Apply &amp; get your visa (subclass 500)</b>. Offer, Confirmation of Enrolment and your subclass 500 student visa. <span>CRICOS course; Visa from A$2,500; OSHC; A$29,710/yr funds.</span></li><li><b>Years 0.5 to 3.5: Study and work part time</b>. Full-time study with permitted part-time work alongside. <span>48 hrs/fortnight; Unlimited in breaks; Internships.</span></li><li><b>Years 3.5 to 5.5: Temporary Graduate visa (485)</b>. Two years after a bachelor’s or coursework master’s, three after a research master’s or PhD. <span>Any employer; No sponsor; Apply within 6 months; Age limit 35.</span></li><li><b>Years 5.5 to 7.5: Skills in Demand visa (employer-sponsored)</b>. An employer sponsors you in an occupation on the Core Skills Occupation List. <span>Employer-sponsored; Income threshold applies.</span></li><li><b>Year 7.5 onwards: Permanent residence</b>. Employer nomination after two years on a Skills in Demand visa, or a points-tested skilled visa. <span>Live &amp; work permanently; Family can join.</span></li></ol><h4>Points-tested route</h4><ol><li><b>Years 0 to 0.5: Apply &amp; get your visa (subclass 500)</b>. Offer, Confirmation of Enrolment and your subclass 500 student visa. <span>CRICOS course; Visa from A$2,500; OSHC; A$29,710/yr funds.</span></li><li><b>Years 0.5 to 3.5: Study and work part time</b>. Full-time study with permitted part-time work alongside. <span>48 hrs/fortnight; Unlimited in breaks; Internships.</span></li><li><b>Years 3.5 to 4.6: Temporary Graduate visa (485)</b>. Two years after a bachelor’s or coursework master’s, three after a research master’s or PhD. <span>Any employer; No sponsor; Apply within 6 months; Age limit 35.</span></li><li><b>Years 4.6 to 5.6: Points-tested skilled visa (invitation round)</b>. Skilled Independent (subclass 189) or Skilled Nominated (subclass 190), ranked on points for age, English, skilled work and Australian study. <span>Points test; State nomination for 190; No employer needed.</span></li><li><b>Year 5.6 onwards: Permanent residence</b>. A 189 or 190 visa is itself permanent: live, work and study anywhere in Australia. <span>Live &amp; work permanently; Family can join; Medicare access.</span></li></ol></div></details>
+  </div>
+ </div>
+</section>
+
 <section class="band faq" id="faq" aria-labelledby="fh">
  <div class="in">
   <span class="k">Questions</span><h2 class="h2" id="fh">Ask us <em>anything.</em></h2>
@@ -1037,9 +1141,14 @@
     <div class="qx-panel" id="qxPanel" aria-live="polite">
      <div class="qx-head"><span class="qx-orb" aria-hidden="true"><i></i><i></i><i></i><b></b></span><div><b>Tutee Answers</b><small class="mono" id="qxSt">ready</small></div><span class="qx-id mono" id="qxId"></span></div>
      <h3 id="qxQ"></h3><div class="qx-a" id="qxA"></div><div class="qx-tags" id="qxTags"></div>
-     <div class="qx-foot"><span>Answers are general guidance. Rules change; we confirm current figures in your call.</span><a class="btn" href="#book">Book a free call →</a></div>
+     <div class="qx-foot"><span>Answers are general guidance. Rules change; we confirm current figures in your call.</span><a class="btn" href="#book-call">Ask an Australia Advisor →</a></div>
     </div>
    </div>
+  </div>
+  <div class="qa" id="quick-answers">
+   <h3 class="qa-h">Quick Answers for Students &amp; Parents</h3>
+   <div class="ax"><details><summary><h3>How much proof of funds is required for an Australia Student Visa (Subclass 500) in 2027?</h3></summary><div class="ax-b"><p>The Department of Home Affairs asks a single Student visa (subclass 500) applicant to show at least AUD 29,710 a year for living costs, plus the first year of tuition fees and travel costs, backed by verifiable savings, an education loan from a financial institution, a scholarship or eligible parental income. A partner adds AUD 10,394 and each child AUD 4,449. Instead of savings, you can show that a parent or partner earned at least AUD 87,856 in the 12 months before you apply (AUD 102,500 if family members come with you).</p></div></details><details><summary><h3>What is the Subclass 500 Australia Student Visa application fee?</h3></summary><div class="ax-b"><p>The Department of Home Affairs charges from AUD 2,500 for the primary applicant’s Student visa (subclass 500), and that base charge does not cover Overseas Student Health Cover (OSHC), English tests or health examinations, which you budget for separately; since 28 November 2026 an extra Onshore Application Charge also applies to some applications lodged inside Australia. Charges can change at short notice, so Tutee Connect confirms the current Home Affairs fee before you lodge.</p></div></details><details><summary><h3>What is the Genuine Student (GS) requirement for Australia?</h3></summary><div class="ax-b"><p>The Genuine Student (GS) requirement replaced the Genuine Temporary Entrant (GTE) statement for Student visa (subclass 500) applications lodged from 23 March 2024: in ImmiAccount you answer set questions in English, each up to 150 words, showing your circumstances, why you chose your CRICOS course and provider, and how it helps your future. Your answers are checked against your documents, so they must be specific and consistent. Tutee Connect reviews every GS answer before you file.</p></div></details><details><summary><h3>How many hours can international students work part-time in Australia?</h3></summary><div class="ax-b"><p>Student visa (subclass 500) holders can work up to 48 hours a fortnight while their course is in session and unlimited hours during scheduled course breaks, according to the Department of Home Affairs, while students in a master’s by research or doctoral degree have no work limit once their course has started. Work rights start when your course begins. Check your own visa conditions in VEVO.</p></div></details><details><summary><h3>How long can Indian students stay and work in Australia after graduation?</h3></summary><div class="ax-b"><p>Under the Australia–India Economic Cooperation and Trade Agreement (AI-ECTA), Indian graduates on the Temporary Graduate visa (subclass 485) Post-Higher Education Work stream can stay 2 years after a bachelor’s, 3 years after a bachelor’s with first class honours in STEM, 3 years after a master’s and 4 years after a PhD. Most applicants must be 35 or under when they apply (under 50 for a research master’s or PhD), and studying in a regional area can lead to a second 485 visa.</p></div></details><details><summary><h3>Can studying in a regional Australian city help with post-study stay and PR?</h3></summary><div class="ax-b"><p>Yes: Perth, Adelaide, Canberra and Hobart are Category 2 regional areas and Darwin is in Category 3, so graduates who study and then live there can apply for a second Temporary Graduate visa (subclass 485) for 1 or 2 extra years, and regional study also earns points in the SkillSelect points test. Sydney, Melbourne and Brisbane don’t count as regional for these benefits. The extra year depends on where your campus is and where you live afterwards, so we check both before you choose a university.</p></div></details><details><summary><h3>When should I apply for the July 2027 or November 2027 Australia intake?</h3></summary><div class="ax-b"><p>Start 6 to 9 months before your intake, which means October 2026 to January 2027 for July 2027 and February to May 2027 for November 2027, so there is time for English tests, offers from CRICOS-registered providers, funds evidence, your Confirmation of Enrolment (CoE) and Subclass 500 visa processing. Group of Eight universities and competitive STEM and health courses fill first, so apply as soon as your documents are ready.</p></div></details><details><summary><h3>Are education loans accepted as proof of funds for an Australian student visa?</h3></summary><div class="ax-b"><p>Yes: the Department of Home Affairs accepts loans from a financial institution as evidence of funds for the Student visa (subclass 500), so a sanction letter from a recognised Indian bank or NBFC can stand alongside savings, scholarships or parents’ income when you show the AUD 29,710 living-cost amount plus tuition and travel. Tutee Connect compares collateral and non-collateral loans across 11 lending partners at no extra fee.</p></div></details><details><summary><h3>How does Tutee Connect help students and parents applying to Australia?</h3></summary><div class="ax-b"><p>From counselling offices in Chennai, India and Dubai, UAE, Tutee Connect guides students and parents through a free profile evaluation, CRICOS course shortlisting, scholarship and education-loan comparison, Genuine Student (GS) review, Subclass 500 visa preparation with Overseas Student Health Cover (OSHC) and funds evidence, and pre-departure and arrival support in Australia. The first evaluation is free, with no hidden consultancy fees, and a senior Australia counsellor replies within 24 hours.</p></div></details></div>
+   <p class="qa-more"><a href="#book-call">Need an answer for your exact GPA, budget, or PR pathway? Ask an Australia Advisor →</a></p>
   </div>
  </div>
 </section>
@@ -1047,8 +1156,10 @@
 <section class="band book" id="book" aria-labelledby="bh"><div class="phb" id="phb" aria-hidden="true"></div>
  <div class="in chx">
   <div class="ch-left">
-   <span class="k">Free consultation</span><h2 class="h2" id="bh">Book your <em>free call.</em></h2>
-   <p class="lede">Answer five quick questions in the chat. We turn them into a WhatsApp message for you to send, and a senior counsellor calls you back.</p>
+   <span class="k" id="book-call">Free consultation</span><h2 class="h2" id="bh">Get your free <em>Australia plan.</em></h2>
+   <p class="lede">Answer five quick questions in the chat. We turn them into a WhatsApp brief for you, and a senior Australia counsellor replies within 24 hours.</p>
+   <p class="ch-trust mono">100% free evaluation • Zero hidden consultancy fees • For students and parents.</p>
+   <p class="ch-office mono">Counselling offices in Chennai, India &amp; Dubai, UAE</p>
    <div class="ch-sum" aria-live="polite"><div class="ch-sum-h"><span class="mono">Your request</span><span class="mono" id="chCount">0 / 5</span></div><dl id="chSum"></dl></div>
    <div class="contact desk">
     <div><span class="lb">Phone &amp; WhatsApp</span><b>+91 7358364959</b><button type="button" data-copy="+91 7358364959">Copy</button></div>
@@ -1063,7 +1174,7 @@
    <div class="ph-log" id="chLog" role="log" aria-live="polite"></div>
    <div class="ph-in" id="chIn"></div>
   </div>
-  <form id="bk" hidden><input id="fName"><input id="fPhone"><select id="fLevel"><option>Bachelor's</option><option selected>Master's</option><option>MBA</option><option>Diploma</option><option>PhD</option></select><select id="fIntake"></select><select id="fCity"><option>Not sure yet</option></select><p id="ready"></p></form>
+  <form id="bk" method="post" hidden><input id="fName" aria-label="Your name" autocomplete="name" maxlength="80"><input id="fPhone" type="tel" aria-label="Phone or WhatsApp number" autocomplete="tel" inputmode="tel" maxlength="25"><select id="fLevel" aria-label="Study level"><option>Bachelor's</option><option selected>Master's</option><option>MBA</option><option>Diploma</option><option>PhD</option></select><select id="fIntake" aria-label="Intake"></select><select id="fCity" aria-label="City"><option>Not sure yet</option></select><p id="ready" role="status"></p></form>
  </div>
 </section>
 </main>
