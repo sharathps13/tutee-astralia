@@ -1,15 +1,20 @@
+/* India / UAE: <html data-region> comes from the Netlify edge function (netlify/edge-functions/region.js).
+   Without it (local preview) the page is the India version; ?region=ae previews the UAE one. */
+var TCRG=(function(){var h=document.documentElement,r=h.getAttribute('data-region');if(r!=='ae'&&r!=='in'){var q='';try{q=new URLSearchParams(location.search).get('region')||''}catch(e){}r=q==='ae'?'ae':'in';h.setAttribute('data-region',r)}
+ return r==='ae'?{r:'ae',tel:'+971 55 379 9068',telHref:'+971553799068',wa:'971553799068',tz:'Asia/Dubai',hs:'UAE',home:'the UAE',homePoss:'the UAE\u2019s',code:'UAE',name:'United Arab Emirates'}
+  :{r:'in',tel:'+91 7358364959',telHref:'+917358364959',wa:'917358364959',tz:'Asia/Kolkata',hs:'India',home:'India',homePoss:'India\u2019s',code:'IND',name:'India'}})();
 (function(){'use strict';var IM=function(s){return (innerWidth>=768&&(innerWidth<900||matchMedia('(pointer:coarse)').matches))?s.replace(/\.webp$/,'-m.webp'):s};
 var D=document,$=function(s,r){return (r||D).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s))};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* reduced motion: scrolls the script starts (section jumps, carousels, scroll-into-view) jump instead of gliding */
 if(RM)[window,Element.prototype].forEach(function(o){['scrollTo','scrollBy','scrollIntoView'].forEach(function(k){var f=o[k];if(typeof f!=='function')return;o[k]=function(a){if(a&&typeof a==='object'&&a.behavior==='smooth')return f.call(this||window,Object.assign({},a,{behavior:'auto'}));return f.apply(this||window,arguments)}})});
-var CITIES=[['Sydney','NSW','Australia/Sydney','The Harbour City and Australia’s biggest job market, with beaches a bus ride from campus.',['Biggest job market','Harbour & beaches','5 universities'],'harbour'],['Melbourne','VIC','Australia/Melbourne','Laneways, coffee and culture, with two Group of Eight universities and a huge student scene.',['2 Group of Eight unis','Student city','6 universities'],'city'],['Brisbane','QLD','Australia/Brisbane','Sunny subtropical river city, home of UQ and host of the 2032 Olympic Games.',['Subtropical','2032 Olympics','3 universities'],'beach'],['Perth','WA','Australia/Perth','Indian Ocean sunsets and the Australian time zone closest to India.',['Closest to India time','Engineering & mining','4 universities'],'uluru'],['Adelaide','SA','Australia/Adelaide','A relaxed, walkable festival city and home of the newly merged Adelaide University.',['Festival city','Walkable','2 universities'],'campus'],['Canberra','ACT','Australia/Sydney','The national capital: green, safe and research-heavy, home of the Australian National University.',['National capital','Research hub','2 universities'],'campus'],['Hobart','TAS','Australia/Hobart','A calm harbour city with wilderness on the doorstep and a gateway to Antarctic research.',['Nature','Small-city calm','1 university'],'bush'],['Darwin','NT','Australia/Darwin','A tropical Top End city with a close-knit student community and Asia on its doorstep.',['Tropical','Close to Asia','1 university'],'reef']];
+var CITIES=[['Sydney','NSW','Australia/Sydney','The Harbour City and Australia’s biggest job market, with beaches a bus ride from campus.',['Biggest job market','Harbour & beaches','5 universities'],'harbour'],['Melbourne','VIC','Australia/Melbourne','Laneways, coffee and culture, with two Group of Eight universities and a huge student scene.',['2 Group of Eight unis','Student city','6 universities'],'city'],['Brisbane','QLD','Australia/Brisbane','Sunny subtropical river city, home of UQ and host of the 2032 Olympic Games.',['Subtropical','2032 Olympics','3 universities'],'beach'],['Perth','WA','Australia/Perth','Indian Ocean sunsets and the Australian time zone closest to '+TCRG.home+'.',['Closest to '+TCRG.hs+' time','Engineering & mining','4 universities'],'uluru'],['Adelaide','SA','Australia/Adelaide','A relaxed, walkable festival city and home of the newly merged Adelaide University.',['Festival city','Walkable','2 universities'],'campus'],['Canberra','ACT','Australia/Sydney','The national capital: green, safe and research-heavy, home of the Australian National University.',['National capital','Research hub','2 universities'],'campus'],['Hobart','TAS','Australia/Hobart','A calm harbour city with wilderness on the doorstep and a gateway to Antarctic research.',['Nature','Small-city calm','1 university'],'bush'],['Darwin','NT','Australia/Darwin','A tropical Top End city with a close-knit student community and Asia on its doorstep.',['Tropical','Close to Asia','1 university'],'reef']];
 var SV=[['before','Career consultation','A free first session on your profile and the careers Australia opens up.',['Profile review with a senior counsellor','Group of Eight vs technical universities explained','Graduate visa and PR pathway overview for your family']],['before','Language test prep','IELTS, TOEFL iBT, PTE Academic or Cambridge C1 Advanced coaching.',['IELTS Academic 6.0 is the common bachelor’s bar','6.5 for most postgraduate courses','We target your university’s exact score']],['before','University selection','A shortlist matched to your grades, goals, city and budget.',['Only CRICOS-registered courses','AQF level 7+ programs that lead into the graduate visa','Scholarship-friendly options flagged']],['visa','Documentation','Every transcript, reference and statement checked before it’s filed.',['Academic records and references','Financial documents and translations','One clean, consistent file']],['visa','Student visa & Genuine Student','Your subclass 500, with GS answers written the way Home Affairs reads them.',['No routine interview: your written file carries the decision','Visa charge from A$2,500 plus Overseas Student Health Cover','Funds evidence for A$29,710 a year in living costs']],['visa','Scholarships & loans','Merit scholarships, bursaries and education loans through our partners.',['Merit and faculty scholarships','Collateral and non-collateral loans','Funds evidence that meets visa rules']],['visa','Family visas','Partner and children under 18 on your own subclass 500.',['Dependant applications and documents','Extra funds evidence for each family member','School enrolment for your children']],['after','Accommodation & settlement','Housing near campus, pre-departure briefings and arrival checklists.',['Safe student housing through our partners','Briefings on culture, classes and arrival','Airport-to-campus checklist']],['after','Part-time job support','Help finding permitted part-time work once you arrive.',['Up to 48 hours a fortnight in term','Unlimited hours in scheduled breaks','Help with your CV and first applications']]];
 var ST=[['Year 0','Apply & get your visa','Offer, Confirmation of Enrolment and your subclass 500 student visa.',['CRICOS course','Visa from A$2,500','OSHC','A$29,710/yr funds']],['Years 1–4','Study and work part time','Full-time study with permitted part-time work alongside.',['48 hrs/fortnight','Unlimited in breaks','Internships']],['+2–3 years','Temporary Graduate visa (485)','Two years after a bachelor’s or coursework master’s, three after a research master’s or PhD.',['Any employer','No sponsor','Apply within 6 months','Age limit 35']],['Next','Skills in Demand visa','An employer sponsors you in an occupation on the Core Skills Occupation List.',['Employer-sponsored','Income threshold applies']],['After 2 years','Permanent residence','Employer nomination after two years on a Skills in Demand visa, or a points-tested skilled visa.',['Live & work permanently','Family can join']]];
 var INT=[['Semester 1','February 2027','The biggest intake, most courses open',new Date(2027,1,22,9)],['Semester 2','July 2027','Second major intake, wide course choice',new Date(2027,6,19,9)],['Trimester 3','November 2027','Offered by selected universities',new Date(2027,10,1,9)]];
 var U=[['UNSW Sydney','Sydney','19'],['University of Melbourne','Melbourne','=22'],['University of Sydney','Sydney','28'],['Australian National University','Canberra','29'],['Monash University','Melbourne','31'],['University of Queensland','Brisbane','=40'],['University of Western Australia','Perth','=77'],['Adelaide University','Adelaide','79']];
-var Q=[['Ramana S.','Parent of student','My son has gotten the visa for his higher studies at one of the reputed Australian universities. Despite his complicated profile, the team made this happen.'],['Priya K.','Master’s student, Melbourne','They built my Genuine Student responses and funds evidence exactly the way Home Affairs wants them. Approved on the first attempt!'],['Vishal M.','Undergraduate, Sydney','The post-landing support for getting my accommodation in Sydney was a lifesaver.'],['Sneha R.','Graduate student, Adelaide','I had a previous visa refusal and was losing hope. My coordinator turned it around and guided me through every document.'],['Rahul V.','Engineering, Perth','The non-collateral loan help is 100% genuine. They connected me directly with their banking partners.'],['Anita D.','MBA candidate, Melbourne','Their advice on the graduate visa and the residence pathway gave me the clarity I needed before flying out.'],['Karthik N.','Computer Science, Brisbane','The counselling opened my eyes to universities I hadn’t even considered. Loving my semester in Brisbane!'],['Divya P.','Data Science, Canberra','From application essays to final visa prep, the entire journey felt personal. Highly recommended!'],['Siddharth J.','PhD student, Brisbane','Securing a graduate assistantship felt impossible, but with their profile-building strategy I got a full tuition waiver!']];
+var Q=[['Preethi Arumugam','Postgraduate student, Canada','I would like to happily share my experience with Tutee connect. Starting from the scratch the assigned coordinator took care of all the process and made it simple. Now I am happy to pursue my post-graduation in Canada. Thanks for the support.'],['Saravana Kumar','College offer and visa, Canada','Thank you so much for the VISA assistance. Though I had previous VISA rejection history to Canada for TRV, the processing team members in Tutee connect have successfully got me the college offer and visa. So I would personally appreciate their work.'],['Blesson Sam Joyson','Course, university and education loan','I am so glad to congrats tutee connect for their awesome services and handling clients. They helped me to choose proper course and institute and made it so easy. Also I would like to thank you for the financial support to avail education loan without any collateral.'],['Mirza Mustafa Ali','Now studying in the UK','I am writing from UK. Thank you team for making my dream true and an unexpected post-landing service merely helped me to settle down without any big struggles.'],['Murali Krishnan','Parent of a student in the USA','My son has gotten the VISA from USA for his higher studies in one of the reputed American institution. Despite his complicated profile background, the team has significantly worked well to make this happen. I wish the entire team for the best works.']];
 var FQ=[['study','What do I need to study in Australia?','A valid passport, strong academic transcripts, an English test (IELTS Academic 6.0 for a bachelor’s and 6.5 for postgraduate study is the common bar; TOEFL iBT, PTE Academic and Cambridge C1 Advanced are also accepted), academic references and well-prepared Genuine Student responses. Some MBAs also ask for a GMAT score or work experience.'],['visa','How does the student visa work?','Once you accept an offer, your provider issues a Confirmation of Enrolment for a CRICOS-registered course. You apply online for the subclass 500, pay the charge from A$2,500, take out Overseas Student Health Cover, show A$29,710 a year for living costs on top of tuition, and complete health and character checks. There is no routine interview.'],['visa','Can my family come with me?','Yes. Your partner and children under 18 are included in your own subclass 500 application from the start. Your partner can work 48 hours a fortnight, and unlimited hours once you’re enrolled in a master’s or doctorate.'],['work','Can I work while I study?','Yes. On a student visa you can work up to 48 hours a fortnight during term and unlimited hours in scheduled course breaks. We help you find permitted part-time work once you land.'],['work','How long can I work after graduating?','The Temporary Graduate visa (subclass 485) gives you two years after a bachelor’s or coursework master’s, and three after a research master’s or doctorate, with any employer and no sponsor. Apply within six months of completing; the age limit for this stream is 35.'],['money','Can I get a scholarship or education loan?','Yes. We match you to merit scholarships and bursaries and arrange collateral and non-collateral education loans through our banking partners.'],['money','How much money do I need to show?','For the student visa you show A$29,710 a year for living costs, on top of your course fees and travel. Extra amounts apply for each family member. We build funds evidence that meets the rules.'],['life','Do you help with housing and pre-departure?','Yes. We secure safe student housing near campus and run pre-departure briefings on culture, classes, packing and arrival.']];
 var C={ink:'#0D0B1E',ultra:'#7FB2FF',wattle:'#F2A93B',euc:'#2E8B74',coral:'#E8735A',jac:'#C8B6FF',reef:'#9FE3C9',earth:'#F4A6C0',sand:'#F3EBDD',mint:'#9FE3C9',paper:'#F3EBDD'};
 var CC={Sydney:[C.coral,C.ink],Melbourne:[C.jac,C.ink],Brisbane:[C.wattle,C.ink],Perth:[C.earth,C.ink],Adelaide:[C.ultra,C.ink],Canberra:[C.mint,C.ink],Hobart:[C.euc,C.sand],Darwin:[C.sand,C.ink]};
@@ -26,7 +31,7 @@ function art(n,cls){return '<svg class="'+(cls||'')+'" viewBox="0 0 120 120" fil
 
 /* ---- times ---- */
 function tzMin(tz){try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),h=0,m=0;p.forEach(function(x){if(x.type==='hour')h=+x.value;if(x.type==='minute')m=+x.value});return h*60+m}catch(e){return null}}
-function tLabel(tz){var m=tzMin(tz);if(m==null)return '';var i=tzMin('Asia/Kolkata'),d=m-i;if(d<-720)d+=1440;if(d>720)d-=1440;var hh=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),dh=d/60;return hh+' · '+(dh>=0?'+':'')+(Math.round(dh*10)/10)+'h vs India'}
+function tLabel(tz){var m=tzMin(tz);if(m==null)return '';var i=tzMin(TCRG.tz),d=m-i;if(d<-720)d+=1440;if(d>720)d-=1440;var hh=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),dh=d/60;return hh+' · '+(dh>=0?'+':'')+(Math.round(dh*10)/10)+'h vs '+TCRG.hs}
 function tick(){$$('[data-tz]').forEach(function(e){e.textContent=tLabel(e.dataset.tz)})}
 
 
@@ -72,6 +77,22 @@ tiles.forEach(function(t,i){
  t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();var n=(i+1)%4;tiles[n].focus();open(n)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();var p=(i+3)%4;tiles[p].focus();open(p)}});
  t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 open(0);
+/* phones: one steady card under four tabs. In the bento the tapped number jumps to the top and the rest reflow
+   under the finger (and with a mouse in a narrow window, hover keeps reopening whatever slides underneath). */
+(function(){var PW=matchMedia('(max-width:767px)'),mw=null,mi=-1,it=0;
+ function mshow(i){if(!mw)return;mi=i;var f=F[i],p=$('.mx-wxp',mw);clearInterval(it);p.style.setProperty('--c',f.c);
+  p.innerHTML='<div class="bx-hd mono"><span>0'+(i+1)+' / 04</span><span class="bx-tag">'+f.tag+'</span></div><div class="mx-wxn">'+f.n+(f.u?'<small>'+f.u+'</small>':'')+'</div><h3>'+f.t+'</h3><p>'+esc(f.p)+'</p><div class="bx-vis">'+VIS[i]()+'</div>';
+  p.style.animation='none';void p.offsetWidth;p.style.animation='';
+  var v=$('.bx-vis',p);setTimeout(function(){v.classList.add('go')},60);
+  if(i===2){var sm=$('.hsum',v),tot=0,n=0;it=setInterval(function(){if(!sm||n>=HRS.length||mi!==2){clearInterval(it);return}tot+=HRS[n++];sm.textContent=tot},70)}
+  $$('.mx-wxt button',mw).forEach(function(b,k){b.setAttribute('aria-selected',k===i);b.classList.toggle('on',k===i);b.tabIndex=k===i?0:-1})}
+ function build(){if(mw||!PW.matches)return;mw=document.createElement('div');mw.className='mx-wx';
+  mw.innerHTML='<div class="mx-wxt" role="tablist" aria-label="Why Australia in four numbers">'+F.map(function(f,i){return '<button type="button" role="tab" id="mxwt'+i+'" aria-controls="mxwp" style="--c:'+f.c+'"><b>'+f.n+(f.u?'<small>'+f.u+'</small>':'')+'</b><span>'+f.t+'</span></button>'}).join('')+'</div><div class="mx-wxp" id="mxwp" role="tabpanel"></div>';
+  root.appendChild(mw);root.classList.add('mx-wxon');
+  $$('.mx-wxt button',mw).forEach(function(b,k){b.addEventListener('click',function(){if(k!==mi)mshow(k)});
+   b.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?(k+1)%4:e.key==='ArrowLeft'?(k+3)%4:-1;if(n<0)return;e.preventDefault();mshow(n);$$('.mx-wxt button',mw)[n].focus()})});
+  mshow(0)}
+ build();if(PW.addEventListener)PW.addEventListener('change',build)})();
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){tiles.forEach(function(t,k){setTimeout(function(){roll(t)},k*140)});io.disconnect()}},{threshold:.25});io.observe(bx)}else tiles.forEach(roll);
 })();
 
@@ -165,11 +186,11 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches)items.forEach(function
 D.addEventListener('click',function(e){var g=e.target.closest('[data-city]');if(g)setCity(g.dataset.city)});
 
 /* ---- city match ---- */
-var VIBES=[['Beaches & surf',{Brisbane:3,Perth:3,Sydney:2,Darwin:2,Adelaide:1}],['Biggest job markets',{Sydney:3,Melbourne:3,Brisbane:2,Perth:1}],['Coffee, arts & laneways',{Melbourne:3,Sydney:2,Adelaide:2,Hobart:1}],['Nature on the doorstep',{Hobart:3,Canberra:2,Perth:2,Darwin:2,Brisbane:1}],['Lower living costs',{Adelaide:3,Hobart:2,Darwin:2,Perth:1,Canberra:1}],['Closest time to India',{Perth:3,Darwin:2,Adelaide:1}],['Research & Group of Eight',{Canberra:3,Melbourne:2,Sydney:2,Adelaide:1,Brisbane:1,Perth:1}],['Sunshine all year',{Brisbane:3,Darwin:3,Perth:2,Sydney:1}],['Small-city calm',{Hobart:3,Canberra:3,Adelaide:2,Darwin:1}]];
+var VIBES=[['Beaches & surf',{Brisbane:3,Perth:3,Sydney:2,Darwin:2,Adelaide:1}],['Biggest job markets',{Sydney:3,Melbourne:3,Brisbane:2,Perth:1}],['Coffee, arts & laneways',{Melbourne:3,Sydney:2,Adelaide:2,Hobart:1}],['Nature on the doorstep',{Hobart:3,Canberra:2,Perth:2,Darwin:2,Brisbane:1}],['Lower living costs',{Adelaide:3,Hobart:2,Darwin:2,Perth:1,Canberra:1}],['Closest time to '+TCRG.hs,{Perth:3,Darwin:2,Adelaide:1}],['Research & Group of Eight',{Canberra:3,Melbourne:2,Sydney:2,Adelaide:1,Brisbane:1,Perth:1}],['Sunshine all year',{Brisbane:3,Darwin:3,Perth:2,Sydney:1}],['Small-city calm',{Hobart:3,Canberra:3,Adelaide:2,Darwin:1}]];
 /* ---- city match: fill tiles + live leaderboard ---- */
 (function(){
 var mz=$('#mz');if(!mz)return;
-var SHORT=['Beaches & surf','Big job markets','Coffee & laneways','Nature nearby','Lower costs','Close to India time','Research & Go8','Sunshine','Small-city calm'];
+var SHORT=['Beaches & surf','Big job markets','Coffee & laneways','Nature nearby','Lower costs','Close to '+TCRG.hs+' time','Research & Go8','Sunshine','Small-city calm'];
 var ICO=['<path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><circle cx="17" cy="7" r="3"/>',
  '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
  '<path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3c-1 1.5 1 2 0 4M12 3c-1 1.5 1 2 0 4"/>',
@@ -282,9 +303,9 @@ function close(){if(open<0)return;var c=from;open=-1;board.classList.remove('sb-
  G.to(cards,{scale:1,opacity:1,duration:.5,delay:.2,ease:'power2.out',clearProps:'scale,opacity'})}
 var fineP=matchMedia('(hover:hover) and (pointer:fine)').matches,hT=0,cT=0;
 cards.forEach(function(c){var i=+c.dataset.i;
- if(fineP){c.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;clearTimeout(cT);clearTimeout(hT);hT=setTimeout(function(){openAt(i)},260)});c.addEventListener('pointerleave',function(){clearTimeout(hT)})}
- c.addEventListener('click',function(){clearTimeout(hT);openAt(i);if(innerWidth<900){var r=board.getBoundingClientRect();if(r.top<60||r.top>innerHeight*.4)scrollTo({top:scrollY+r.top-90,behavior:'smooth'})}})});
-panel.addEventListener('pointerenter',function(){clearTimeout(cT)});panel.addEventListener('pointerleave',function(e){if(!fineP||e.pointerType!=='mouse')return;clearTimeout(cT);cT=setTimeout(close,220)});
+  c.addEventListener('click',function(){clearTimeout(hT);openAt(i);if(innerWidth<900){var r=board.getBoundingClientRect();if(r.top<60||r.top>innerHeight*.4)scrollTo({top:scrollY+r.top-90,behavior:'smooth'})}})});
+/* services open on click only; a click outside the open card closes it */
+document.addEventListener('click',function(e){if(open<0||!e.target.closest||e.target.closest('#sbPanel')||e.target.closest('.sb-card'))return;close()});
 addEventListener('keydown',function(e){if(open<0)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')swap((open+1)%N);else if(e.key==='ArrowLeft')swap((open+N-1)%N)});
 /* entrance: columns rise, cards deal in, journey lines draw */
 if(G&&STg&&!RM){G.set(cards,{opacity:0,y:50,rotateX:-25,transformPerspective:900});G.set($$('.sb-ch',root),{opacity:0,y:30});
@@ -306,7 +327,7 @@ function sizeRoute(){}function route(){}
 var jr=$('#jr');if(!jr)return;
 var NS='http://www.w3.org/2000/svg';
 jr.innerHTML='<svg class="jr-svg" aria-hidden="true"><path class="jr-base"/><path class="jr-trail"/><g class="jr-plane"><circle r="22" class="jr-halo"/><path d="M24 0C22-3 18-3 14-3L4-3-6-18-11-18-5-3-14-3-19-9-22-9-19-3-21-3-21 3-19 3-22 9-19 9-14 3-5 3-11 18-6 18 4 3 14 3C18 3 22 3 24 0Z"/></g></svg>'+
- '<div class="jr-end jr-a"><i class="jr-pin"></i><b class="mono">IND</b><span>Your home city</span></div>'+
+ '<div class="jr-end jr-a"><i class="jr-pin"></i><b class="mono">'+TCRG.code+'</b><span>Your home city</span></div>'+
  RT.map(function(r,i){return '<article class="jr-st'+(i%2?' jr-odd':'')+'" style="--c:'+r[4][0]+'"><i class="jr-node"><b class="mono">0'+(i+1)+'</b></i><div class="jr-tx"><span class="jr-tg mono">Step 0'+(i+1)+' · '+r[1]+'</span><h3><span class="o">'+r[0]+'.</span><span class="f" aria-hidden="true">'+r[0]+'.</span></h3><p>'+esc(r[2])+'</p><ul class="jr-ck">'+r[3].map(function(b,k){return '<li style="--k:'+k+'"><i><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></i>'+esc(b)+'</li>'}).join('')+'</ul></div></article>'}).join('')+
  '<div class="jr-end jr-b"><i class="jr-pin"></i><b class="mono">AUS</b><span>Campus, week one</span></div>';
 var svg=$('.jr-svg',jr),base=$('.jr-base',jr),trail=$('.jr-trail',jr),plane=$('.jr-plane',jr),steps=$$('.jr-st',jr),nodes=$$('.jr-node',jr),ends=$$('.jr-end',jr);
@@ -453,7 +474,7 @@ box.innerHTML='<div class="dp-grid">'+
  '<p class="dp-note" role="note" hidden>Feb \'27 deadlines have passed for most intakes. Lock your Jul \'27 or Nov \'27 seat early.</p>'+
   '<div class="dp-slot" aria-hidden="true"><i></i></div><div class="dp-pw"><div class="dp-at atropos"><div class="atropos-scale"><div class="atropos-rotate"><div class="atropos-inner"><div class="dp-pass" id="dpPass">'+
   '<div class="dp-ph"><span class="mono">Tutee Connect · Boarding pass</span><span class="dp-seal" data-atropos-offset="6">TC</span></div>'+
-  '<div class="dp-route" data-atropos-offset="3"><div><b>IND</b><small>India</small></div><svg class="dp-arc" viewBox="0 0 320 80" aria-hidden="true"><path class="dp-a0" d="'+ROUTE+'"/><path class="dp-a1" id="dpA1" d="'+ROUTE+'"/><g id="dpPl"><path d="M12 0C11-1.5 9-1.5 7-1.5L2-1.5-3-9-5.5-9-2.5-1.5-7-1.5-9.5-4.5-11-4.5-9.5-1.5-10.5-1.5-10.5 1.5-9.5 1.5-11 4.5-9.5 4.5-7 1.5-2.5 1.5-5.5 9-3 9 2 1.5 7 1.5C9 1.5 11 1.5 12 0Z"/></g></svg><div><b>AUS</b><small>Australia</small></div></div>'+
+  '<div class="dp-route" data-atropos-offset="3"><div><b>'+TCRG.code+'</b><small>'+TCRG.name+'</small></div><svg class="dp-arc" viewBox="0 0 320 80" aria-hidden="true"><path class="dp-a0" d="'+ROUTE+'"/><path class="dp-a1" id="dpA1" d="'+ROUTE+'"/><g id="dpPl"><path d="M12 0C11-1.5 9-1.5 7-1.5L2-1.5-3-9-5.5-9-2.5-1.5-7-1.5-9.5-4.5-11-4.5-9.5-1.5-10.5-1.5-10.5 1.5-9.5 1.5-11 4.5-9.5 4.5-7 1.5-2.5 1.5-5.5 9-3 9 2 1.5 7 1.5C9 1.5 11 1.5 12 0Z"/></g></svg><div><b>AUS</b><small>Australia</small></div></div>'+
   '<dl class="dp-f" data-atropos-offset="2"><div><dt class="mono">Passenger</dt><dd>You</dd></div><div><dt class="mono">Intake</dt><dd id="dpIn"></dd></div><div><dt class="mono">Classes from</dt><dd id="dpCl"></dd></div><div><dt class="mono">Gate</dt><dd id="dpGt"></dd></div><div><dt class="mono">Seat</dt><dd>27A</dd></div><div><dt class="mono">Checked in</dt><dd id="dpCk"></dd></div></dl>'+
   '<div class="dp-stamps" id="dpSt" data-atropos-offset="5"></div>'+
   '<div class="dp-perf" aria-hidden="true"></div>'+
@@ -461,7 +482,7 @@ box.innerHTML='<div class="dp-grid">'+
   '<i class="dp-holo" aria-hidden="true"></i></div></div></div></div></div></div>'+
   '<a class="ip-go dp-cta" href="#book-call">Plan My Timeline <i>→</i></a></div>'+
  '<div class="dp-board" id="dpBoard"><div class="dp-bh"><div class="dp-bt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20M3 15l4 1 3-1-4-8 2-1 7 7 5-1c1 0 2 1 1 2l-15 4-4-1z"/></svg><b>Departures</b><span class="mono">Tutee International</span></div>'+
-  '<div class="dp-clk"><span class="mono">IND</span><span class="dp-c" id="dpCI">'+tiles(5,'sm')+'</span><span class="mono">SYD</span><span class="dp-c" id="dpCS">'+tiles(5,'sm')+'</span></div></div>'+
+  '<div class="dp-clk"><span class="mono">'+TCRG.code+'</span><span class="dp-c" id="dpCI">'+tiles(5,'sm')+'</span><span class="mono">SYD</span><span class="dp-c" id="dpCS">'+tiles(5,'sm')+'</span></div></div>'+
   '<div class="dp-cd" aria-live="polite"><div class="dp-big" id="dpBig">'+tiles(3,'xl')+'</div><div class="dp-cdl"><b>days to day one</b><span class="mono"><span class="dp-c" id="dpWk">'+tiles(2,'sm')+'</span> weeks · <span class="dp-c" id="dpMo">'+tiles(2,'sm')+'</span> months</span></div>'+
   '<div class="dp-prog"><span class="mono">Boarding progress</span><div class="dp-pb">'+MS.map(function(){return '<i></i>'}).join('')+'</div><span class="mono" id="dpPr">0 / 4</span></div></div>'+
   '<div class="dp-th mono" aria-hidden="true"><span>Due</span><span class="dp-hfl">Flight</span><span>Destination</span><span>Status</span><span></span></div>'+
@@ -474,7 +495,7 @@ if(At&&!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches)At({el:$('.dp
 $('.dp-at',box).addEventListener('pointermove',function(e){var r=pass.getBoundingClientRect();pass.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');pass.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
 /* ---------- clocks ---------- */
 function tz(z){try{return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:z}).format(new Date())}catch(_){return '--:--'}}
-function clocks(first){write(cI,tz('Asia/Kolkata'),first?400:0,40);write(cS,tz('Australia/Sydney'),first?520:0,40)}
+function clocks(first){write(cI,tz(TCRG.tz),first?400:0,40);write(cS,tz('Australia/Sydney'),first?520:0,40)}
 /* ---------- state per row ---------- */
 function status(k){if(k===4)return ndone()===MS.length?'BOARDING':'T-'+days()+' DAYS';var d=due(k),n=Math.ceil((d-new Date())/864e5);return ck(k)?'CHECKED IN':n<0?'OVERDUE':n<=30?'FINAL CALL':'ON TIME'}
 function rcls(k){var s=status(k);return s==='CHECKED IN'||s==='BOARDING'?'ok':s==='OVERDUE'?'late':s==='FINAL CALL'?'soon':''}
@@ -482,7 +503,7 @@ function paintRow(k,delay,full){var r=R[k],t=INT[isel];r.el.className='dp-r '+rc
  if(full){write(r.due,k<4?dd(due(k)):dd(t[3]),delay);write(r.fl,FL[k],delay+80);write(r.ds,k<4?DEST[k]:'DAY ONE CLASSES',delay+140,22)}
  write(r.st,pad(status(k),10),delay+(full?260:0),30);
  if(k<4){var b=$('.dp-ck',r.el),d=due(k),e2=new Date(d);e2.setDate(e2.getDate()+1);b.setAttribute('aria-pressed',ck(k));b.setAttribute('aria-label',(ck(k)?'Undo check-in for ':'Check in: ')+MS[k][1]);$('span',b).textContent=ck(k)?'Done':'Check in';
-  $('.dp-cal',r.el).href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(MS[k][1]+' · Tutee Connect')+'&dates='+ds(d)+'/'+ds(e2)+'&details='+encodeURIComponent('Your Australia study plan for '+t[1]+'. Questions? Call +91 7358364959.')}}
+  $('.dp-cal',r.el).href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(MS[k][1]+' · Tutee Connect')+'&dates='+ds(d)+'/'+ds(e2)+'&details='+encodeURIComponent('Your Australia study plan for '+t[1]+'. Questions? Call '+TCRG.tel+'.')}}
 var plP={v:0};
 function route(anim){var p=$('#dpA1'),L=p.getTotalLength(),n=ndone(),to=n/MS.length;p.style.strokeDasharray=L;
  function set(){var v=plP.v,pt=p.getPointAtLength(Math.max(.001,v)*L),pt2=p.getPointAtLength(Math.min(1,v+.01)*L),a=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI;$('#dpPl').setAttribute('transform','translate('+pt.x.toFixed(1)+' '+pt.y.toFixed(1)+') rotate('+a.toFixed(1)+')');p.style.strokeDashoffset=L*(1-v)}
@@ -492,14 +513,23 @@ function stamps(newK){var st=$('#dpSt'),h='';MS.forEach(function(m,k){if(!ck(k))
  var n=$('.dp-stp.new',st);if(n&&G&&!RM){G.fromTo(n,{scale:2.4,opacity:0},{scale:1,opacity:1,duration:.45,ease:'back.out(2.4)'});G.fromTo(pass,{x:0},{x:4,duration:.06,repeat:3,yoyo:true,delay:.32,clearProps:'x'})}
  var big2=$('.dp-big-stp.new',st);if(big2&&G&&!RM)G.fromTo(big2,{scale:3,opacity:0,rotate:-30},{scale:1,opacity:1,rotate:-12,duration:.6,delay:.3,ease:'back.out(2)'})}
 function meta(){var t=INT[isel],n=ndone();$('#dpIn').textContent=t[0];$('#dpCl').textContent=fmt(t[3]);$('#dpGt').textContent=['S1','S2','T3'][isel];$('#dpCk').textContent=n+' of '+MS.length;$('#dpDay').textContent=fmt(t[3]).toUpperCase();
- $('#dpPr').textContent=n+' / '+MS.length;$$('.dp-pb i',box).forEach(function(b,k){b.classList.toggle('on',ck(k))});box.classList.toggle('dp-all',n===MS.length)}
+ $('#dpPr').textContent=n+' / '+MS.length;$$('.dp-pb i',box).forEach(function(b,k){b.classList.toggle('on',ck(k))});box.classList.toggle('dp-all',n===MS.length);mxPaint()}
 function counts(first){var d=days(),now=new Date(),end=INT[isel][3];write(big,lpad(d,3),first?200:0,90);write(wk,lpad(Math.floor(d/7),2),first?600:300,60);write(mo,lpad(Math.max(0,(end.getFullYear()-now.getFullYear())*12+end.getMonth()-now.getMonth()),2),first?700:400,60)}
-var TIPS=['Book your English test early: results take up to two weeks','Most universities want applications 6 months before classes','Accepting an offer needs a deposit and your CoE','Lodge your student visa at least 3 months before day one','Questions? Call +91 7358364959 or write to info@tuteeconnect.com'];
+var TIPS=['Book your English test early: results take up to two weeks','Most universities want applications 6 months before classes','Accepting an offer needs a deposit and your CoE','Lodge your student visa at least 3 months before day one','Questions? Call '+TCRG.tel+' or write to info@tuteeconnect.com'];
 $('#dpTick').innerHTML=TIPS.concat(TIPS).map(function(t){return '<span>'+esc(t)+'</span>'}).join('<i>✈</i>');
+/* phones: countdown + deadline checklist, painted from the same state as the pass and the board */
+var mxB=null;
+function mxPaint(){if(!mxB)return;var t=INT[isel],dl=days(),n=ndone();
+ mxB.innerHTML='<p class="mono mx-cdk">Classes start '+esc(fmt(t[3]))+'</p><div class="mx-cdn" role="img" aria-label="'+Math.floor(dl/7)+' weeks and '+(dl%7)+' days to day one"><div><b>'+Math.floor(dl/7)+'</b><span class="mono">Weeks</span></div><i aria-hidden="true">:</i><div><b>'+(dl%7)+'</b><span class="mono">Days</span></div></div>'+
+  '<div class="mx-dlh"><span class="mono">Your deadlines</span><span class="mono">'+n+' / '+MS.length+' done</span></div><ol class="mx-dl">'+MS.map(function(m,k){var st=status(k),dt=due(k),e2=new Date(dt);e2.setDate(e2.getDate()+1);
+   var cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(m[1]+' · Tutee Connect')+'&dates='+ds(dt)+'/'+ds(e2)+'&details='+encodeURIComponent('Your Australia study plan for '+t[1]+'. Questions? Call '+TCRG.tel+'.');
+   var c=ck(k),tag=c?'Done':st==='OVERDUE'?'Overdue':st==='FINAL CALL'?'Soon':'';
+   return '<li class="'+(c?'ok':st==='OVERDUE'?'late':st==='FINAL CALL'?'soon':'')+'"><button type="button" class="mx-ck" data-k="'+k+'" aria-pressed="'+c+'" aria-label="'+(c?'Undo: ':'Mark done: ')+esc(m[1])+'"><i></i></button><div><b>'+esc(m[1])+'</b><small class="mono">Due '+esc(fmt(dt))+'</small></div>'+(tag?'<span class="mono mx-st">'+tag+'</span>':'<span></span>')+'<a class="mx-cal" href="'+cal+'" target="_blank" rel="noopener" aria-label="Add '+esc(m[1])+' to Google Calendar">+ Cal</a></li>'}).join('')+'</ol>'}
+window.__mxIntake=function(el){mxB=el;el.addEventListener('click',function(e){var b=e.target.closest('.mx-ck');if(!b)return;var r=R[+b.dataset.k],c=r&&$('.dp-ck',r.el);if(c)c.click()});mxPaint()};
 /* ---------- events ---------- */
 rows.forEach(function(r,k){if(k>3)return;$('.dp-ck',r).addEventListener('click',function(){var key=isel+':'+k,was=ck(k);if(was)delete done[key];else done[key]=true;save();
  paintRow(k,0,false);paintRow(4,120,false);meta();route(true);stamps(was?null:k);
- if(!was&&conf&&!RM&&ndone()===MS.length){var b=pass.getBoundingClientRect();conf({particleCount:140,spread:90,startVelocity:40,origin:{x:(b.left+b.width/2)/innerWidth,y:(b.top+b.height/2)/innerHeight},colors:['#F2A93B','#E8735A','#9FE3C9','#7FB2FF','#C8B6FF','#F3EBDD'],disableForReducedMotion:true})}})});
+ if(!was&&conf&&!RM&&ndone()===MS.length){var b=pass.getBoundingClientRect();if(!b.width&&mxB)b=mxB.getBoundingClientRect();conf({particleCount:140,spread:90,startVelocity:40,origin:{x:(b.left+b.width/2)/innerWidth,y:(b.top+b.height/2)/innerHeight},colors:['#F2A93B','#E8735A','#9FE3C9','#7FB2FF','#C8B6FF','#F3EBDD'],disableForReducedMotion:true})}})});
 function indicator(anim){var b=tabs[isel],ind=$('.dp-ind',box);var x=b.offsetLeft,w=b.offsetWidth;if(G&&!RM&&anim)G.to(ind,{x:x,width:w,duration:.55,ease:'expo.out'});else{ind.style.transform='translateX('+x+'px)';ind.style.width=w+'px'}}
 function render(first){var t=INT[isel];(function(){var d=t[3],nt=$('.dp-note'),cta=$('.dp-cta',box),sh=MN[d.getMonth()].charAt(0)+MN[d.getMonth()].slice(1).toLowerCase()+" '"+String(d.getFullYear()).slice(2);if(nt)nt.hidden=d.getMonth()!==1;if(cta)cta.innerHTML='Plan My '+esc(sh)+' Timeline <i>→</i>'})();box.style.setProperty('--ic',COLS[isel]);tabs.forEach(function(b,i){b.setAttribute('aria-selected',i===isel);b.classList.toggle('on',i===isel)});var fi=$('#fIntake');if(fi)fi.selectedIndex=isel;indicator(!first);
  function fill(){meta();stamps(null);route(false)}
@@ -594,7 +624,7 @@ var SC=[[C.coral,C.ink],[C.ultra,C.ink],[C.wattle,C.ink],[C.euc,C.sand],[C.jac,C
 function card(q,i,hid){var k=SC[i%5],ini=q[0].split(' ').map(function(s){return s[0]}).join('');return '<figure class="card"'+(hid?' aria-hidden="true"':'')+' style="margin:0"><p>“'+esc(q[2])+'”</p><figcaption class="who"><b>'+esc(q[0])+'</b><span>'+esc(q[1])+'</span></figcaption><span class="stamp" style="--c:'+k[0]+';--f:'+k[1]+'">'+ini+'</span></figure>'}
 function row(list,off,rev){var h=list.map(function(q,i){return card(q,i+off)}).join('');return '<div class="row'+(rev?' rev':'')+'">'+h+(RM?'':list.map(function(q,i){return card(q,i+off,1)}).join(''))+'</div>'}
 var tbl=$('#tbl'),POS=[[3,6,-4],[27,3,3],[52,8,-2],[75,4,5],[6,48,3],[30,52,-5],[55,46,2],[77,52,-3],[40,27,1]],zt=10,NC=['#FFE68A','#FFB8D2','#B9F0D6','#D8C8FF','#A9D1FF'],TP=['#F2A93B','#E8735A','#2E8B74','#7C5CE8','#3D7FE0'];
-Q.forEach(function(q,i){var n=D.createElement('figure');n.className='note';n.style.margin='0';n.style.left=POS[i][0]+'%';n.style.top=POS[i][1]+'%';n.style.transform='rotate('+POS[i][2]+'deg)';n.style.setProperty('--nc',NC[i%5]);n.style.setProperty('--tape',TP[(i+2)%5]);n.innerHTML='<span class="stars" aria-label="5 stars">★★★★★</span><blockquote>'+esc(q[2])+'</blockquote><figcaption><b>'+esc(q[0])+'</b><small>'+esc(q[1])+'</small></figcaption>';tbl.appendChild(n);
+Q.forEach(function(q,i){var n=D.createElement('figure');n.className='note';n.style.margin='0';n.style.left=POS[i][0]+'%';n.style.top=POS[i][1]+'%';n.style.transform='rotate('+POS[i][2]+'deg)';n.style.setProperty('--nc',NC[i%5]);n.style.setProperty('--tape',TP[(i+2)%5]);n.innerHTML='<span class="stars" role="img" aria-label="Rated 5 out of 5">★★★★★</span><blockquote>'+esc(q[2])+'</blockquote><figcaption><b>'+esc(q[0])+'</b><small>'+esc(q[1])+'</small></figcaption>';tbl.appendChild(n);
  n.addEventListener('pointerdown',function(e){if(innerWidth<=700)return;e.preventDefault();n.setPointerCapture(e.pointerId);n.style.zIndex=++zt;n.classList.add('lift');var tr=tbl.getBoundingClientRect(),nr=n.getBoundingClientRect(),ox=e.clientX-nr.left,oy=e.clientY-nr.top;n.style.transition='none';
   function mv(ev){var x=Math.max(-20,Math.min(tr.width-nr.width+20,ev.clientX-tr.left-ox)),y=Math.max(-10,Math.min(tr.height-nr.height+10,ev.clientY-tr.top-oy));n.style.left=x+'px';n.style.top=y+'px';n.style.transform='rotate('+((ev.movementX||0)*.6)+'deg) scale(1.05)'}
   function up(){n.removeEventListener('pointermove',mv);n.removeEventListener('pointerup',up);n.classList.remove('lift');n.style.transition='transform .35s';n.style.transform='rotate('+(Math.random()*8-4).toFixed(1)+'deg)'}
@@ -608,7 +638,7 @@ $('#qxChips').innerHTML=QT.map(function(t){var n=t[0]==='all'?FQ.length:FQ.filte
 function hl(s){s=esc(s);if(!qterm)return s;qterm.split(/\s+/).filter(function(w){return w.length>1}).forEach(function(w){s=s.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return s}
 function qMatch(f){if(qcat!=='all'&&f[0]!==qcat)return false;if(!qterm)return true;var t=(f[1]+' '+f[2]).toLowerCase();return qterm.toLowerCase().split(/\s+/).filter(Boolean).every(function(w){return t.indexOf(w)>=0})}
 function qList(){var L=FQ.map(function(f,i){return [f,i]}).filter(function(x){return qMatch(x[0])});
- $('#qxList').innerHTML=L.length?L.map(function(x){return '<button type="button" class="qx-q'+(x[1]===qsel?' on':'')+'" role="option" aria-selected="'+(x[1]===qsel)+'" data-i="'+x[1]+'"><span class="mono">Q'+String(x[1]+1).padStart(2,'0')+'</span><b>'+hl(x[0][1])+'</b><i class="mono">'+x[0][0]+'</i></button>'}).join(''):'<div class="qx-none"><b>No match for “'+esc(qterm)+'”.</b><span>Ask us directly on WhatsApp at +91 7358364959, or <a href="#book-call">book a free call</a>.</span><button type="button" class="qx-ai" data-ai-ask="'+esc(qterm)+'">✦ Ask Tutee AI instead</button></div>';
+ $('#qxList').innerHTML=L.length?L.map(function(x){return '<button type="button" class="qx-q'+(x[1]===qsel?' on':'')+'" role="option" aria-selected="'+(x[1]===qsel)+'" data-i="'+x[1]+'"><span class="mono">Q'+String(x[1]+1).padStart(2,'0')+'</span><b>'+hl(x[0][1])+'</b><i class="mono">'+x[0][0]+'</i></button>'}).join(''):'<div class="qx-none"><b>No match for “'+esc(qterm)+'”.</b><span>Ask us directly on WhatsApp at '+TCRG.tel+', or <a href="#book-call">book a free call</a>.</span><button type="button" class="qx-ai" data-ai-ask="'+esc(qterm)+'">✦ Ask Tutee AI instead</button></div>';
  if(L.length&&!L.some(function(x){return x[1]===qsel}))qAns(L[0][1])}
 function qAns(i){qsel=i;var f=FQ[i];$$('#qxList .qx-q').forEach(function(b){var on=+b.dataset.i===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
  $('#qxId').textContent='Q'+String(i+1).padStart(2,'0')+' · '+f[0];$('#qxQ').innerHTML=hl(f[1]);var A=$('#qxA'),st=$('#qxSt'),pan=$('#qxPanel');clearTimeout(qTimer);
@@ -634,7 +664,7 @@ $('#bk').addEventListener('submit',function(e){e.preventDefault();var n=$('#fNam
  /* No name or number in the WhatsApp text: WhatsApp already shows us the sender's number and profile name,
     and a prefilled link is kept in browser history and reaches WhatsApp's servers before the visitor sends it. */
  var msg='Hi Tutee Connect! I’d like a free consultation about studying in Australia.\nLevel: '+$('#fLevel').value+'\nIntake: '+$('#fIntake').value+'\nCity: '+fc.value;
- r.hidden=false;r.innerHTML='Your message is ready. <a href="https://wa.me/917358364959?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Send it on WhatsApp ↗</a> or call +91 7358364959.'});
+ r.hidden=false;r.innerHTML='Your message is ready. <a href="https://wa.me/'+TCRG.wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Send it on WhatsApp ↗</a> or call '+TCRG.tel+'.'});
 $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.copy,ok=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};try{navigator.clipboard.writeText(t).then(ok,function(){sel(b)})}catch(_){sel(b)}})});
 function sel(b){var x=b.previousElementSibling,rg=D.createRange();rg.selectNodeContents(x);var s=getSelection();s.removeAllRanges();s.addRange(rg);b.textContent='Selected'}
 
@@ -662,7 +692,7 @@ tick();setInterval(tick,30000);
   else if(step===3){var pre=$('#fCity').value;say(pre&&pre!=='Not sure yet'?'You were looking at <b>'+esc(pre)+'</b>. Is that the city, or another one?':'Any city in mind?',function(){chips(CT,'city',pre)})}
   else if(step===4)say('Last one: your phone or WhatsApp number, so a counsellor can call you.',function(){field('tel','+91 98xxx xxxxx','phone')});
   else{var msg='Hi Tutee Connect! I’d like a free consultation about studying in Australia.\nLevel: '+A.level+'\nIntake: '+A.intake+'\nCity: '+A.city;
-   say('Perfect, '+esc(n)+'. Here’s your request:<span class="rcard">'+SUM.map(function(s){return '<span><small>'+s[1]+'</small>'+esc(A[s[0]])+'</span>'}).join('')+'</span>',function(){say('Tap below to send it to us on WhatsApp. A senior counsellor will review your profile and call you back.',function(){inb.innerHTML='<div class="done"><a class="btn wa" href="https://wa.me/917358364959?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Send on WhatsApp ↗</a><button type="button" class="again">Edit answers</button></div><p class="alt mono">Or call +91 7358364959</p>';$('.again',inb).addEventListener('click',start)})})}}
+   say('Perfect, '+esc(n)+'. Here’s your request:<span class="rcard">'+SUM.map(function(s){return '<span><small>'+s[1]+'</small>'+esc(A[s[0]])+'</span>'}).join('')+'</span>',function(){say('Tap below to send it to us on WhatsApp. A senior counsellor will review your profile and call you back.',function(){inb.innerHTML='<div class="done"><a class="btn wa" href="https://wa.me/'+TCRG.wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Send on WhatsApp ↗</a><button type="button" class="again">Edit answers</button></div><p class="alt mono">Or call '+TCRG.tel+'</p>';$('.again',inb).addEventListener('click',start)})})}}
  function start(){A={};step=0;log.innerHTML='';inb.innerHTML='';sum();next()}
  $('#chRe').addEventListener('click',start);
  var _sc=setCity;setCity=function(c){_sc(c);if(step===3&&!A.city){inb.innerHTML='';next()}};
@@ -841,7 +871,7 @@ function reelFx(){if(RM)return;var vc=innerWidth/2;pcs.forEach(function(c,i){var
 var reelQ=false;reel.addEventListener('scroll',function(){if(reelQ)return;reelQ=true;requestAnimationFrame(function(){reelQ=false;reelFx()})},{passive:true});reelFx();
 
 /* photo type in footer + booking backdrop */
-var phx=$('#phx');if(PHM.sydney)phx.style.setProperty('--phimg','url('+PHM.sydney.src+')');
+var phx=$('#phx')||D.createElement('i');if(PHM.sydney)phx.style.setProperty('--phimg','url('+PHM.sydney.src+')');
 if(PHM.whitehaven)$('#phb').style.setProperty('--phimg2','url('+PHM.whitehaven.src+')');
 phx.addEventListener('pointermove',function(e){var r=phx.getBoundingClientRect();phx.style.setProperty('--bx',((e.clientX-r.left)/r.width*100).toFixed(0)+'%');phx.style.setProperty('--by',((e.clientY-r.top)/r.height*100).toFixed(0)+'%')});
 
@@ -1217,7 +1247,7 @@ var SYN={permit:'visa',visas:'visa',subclass:'visa','500':'visa',homeaffairs:'vi
  refused:'refusal',rejected:'refusal',rejection:'refusal',denied:'refusal'};
 function tokens(s){return fold(s).split(' ').filter(function(w){return w&&!STOP[w]}).map(function(w){return SYN[w]||stem(w)})}
 function e2(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-var WA_N='917358364959',WA='[WhatsApp us](https://wa.me/'+WA_N+')';
+var WA_N=TCRG.wa,WA='[WhatsApp us](https://wa.me/'+WA_N+')';
 /* markdown subset -> safe HTML: **bold**, *em*, [text](link), "- " bullets. Links only to page sections and our own channels. */
 function render(md){var lines=String(md).split('\n'),out=[],list=false;
  lines.forEach(function(line){var bullet=/^\s*[-•*]\s+/.test(line);if(bullet&&!list){out.push('<ul>');list=true}if(!bullet&&list){out.push('</ul>');list=false}
@@ -1274,13 +1304,13 @@ var KB=[
  {id:'refusal',t:'Previous visa refusal',k:'refusal refused rejected denied previous before history',
   a:"A previous refusal doesn't have to end your plans. One of our students, **Sneha R.**, had a refusal and was approved after her coordinator rebuilt every document. Your history has to be declared honestly and addressed properly, so a counsellor should review your case: "+WA+".",c:['Talk to a counsellor','What is the Genuine Student requirement?'],s:'stories'},
  {id:'climate',t:'Weather',k:'weather climate hot cold season summer winter',
-  a:"Australia is big: **Brisbane and Darwin** are subtropical to tropical, **Sydney and Perth** are warm and coastal, while **Melbourne, Canberra and Hobart** have cooler winters. Seasons are the reverse of India's calendar, so the February intake starts in late summer.",c:['Tell me about the cities'],s:'cities'},
- {id:'timezone',t:'Time difference',k:'time zone difference india call family',
-  a:"Sydney is **4.5–5.5 hours ahead of India** depending on daylight saving, and **Perth is just 2.5 hours ahead**, the Australian time zone closest to India. The [cities](#cities) section shows the live time in each.",c:['Tell me about Perth'],s:'cities'},
+  a:"Australia is big: **Brisbane and Darwin** are subtropical to tropical, **Sydney and Perth** are warm and coastal, while **Melbourne, Canberra and Hobart** have cooler winters. Seasons are the reverse of "+TCRG.homePoss+" calendar, so the February intake starts in late summer.",c:['Tell me about the cities'],s:'cities'},
+ {id:'timezone',t:'Time difference',k:'time zone difference india uae dubai call family',
+  a:(TCRG.r==='ae'?"Sydney is **6–7 hours ahead of the UAE** depending on daylight saving, and **Perth is just 4 hours ahead**, the Australian time zone closest to the UAE.":"Sydney is **4.5–5.5 hours ahead of India** depending on daylight saving, and **Perth is just 2.5 hours ahead**, the Australian time zone closest to India.")+" The [cities](#cities) section shows the live time in each.",c:['Tell me about Perth'],s:'cities'},
  {id:'reviews',t:'Student stories',k:'review reviews stories testimonial students experience',
   a:"From [our students](#stories): Priya got her visa **first time** with GS answers built our way, Rahul's **non-collateral loan** came through our banking partners, and Siddharth won a **full tuition waiver** for his PhD.",c:['Can I get an education loan?','I had a visa refusal before'],s:'stories'},
  {id:'contact',t:'Contact Tutee Connect',k:'contact phone whatsapp email call number reach office',
-  a:"- **Phone / WhatsApp:** +91 7358364959 ("+WA+")\n- **Email:** [info@tuteeconnect.com](mailto:info@tuteeconnect.com)\n- **Web:** [tuteeconnect.com](https://www.tuteeconnect.com/)\n\nOr [book a free call](#book) and a senior counsellor calls you back.",c:['Evaluate my profile'],s:'book'},
+  a:"- **Phone / WhatsApp:** "+TCRG.tel+" ("+WA+")\n- **Email:** [info@tuteeconnect.com](mailto:info@tuteeconnect.com)\n- **Web:** [tuteeconnect.com](https://www.tuteeconnect.com/)\n\nOr [book a free call](#book) and a senior counsellor calls you back.",c:['Evaluate my profile'],s:'book'},
  {id:'evaluation',t:'Free consultation',k:'free consultation evaluation evaluate profile book call counsellor',
   a:"Your first consultation is **free**: a senior counsellor reviews your profile, shortlists courses and maps your visa and PR route. [Book a free call](#book), or I can take your details right here.",c:['Talk to a counsellor'],s:'book'},
  {id:'ai',t:'About Tutee AI',k:'who are you bot ai robot human',
@@ -1348,7 +1378,7 @@ function facts(){var t=[];KB.forEach(function(e){var a=kbAns(e);t.push('## '+e.t
 var FACTS=null;
 function askClaude(hist,q,onText,signal){if(!FACTS)FACTS=facts();
  var convo=hist.slice(-6).map(function(m){return (m.r==='me'?'Student: ':'Tutee AI: ')+m.t.replace(/\n+/g,' ').slice(0,600)}).join('\n');
- var prompt="You are Tutee AI, the assistant on Tutee Connect's \"Study in Australia\" page. Tutee Connect is a study and immigration counselling firm for students from India (phone/WhatsApp +91 7358364959, info@tuteeconnect.com, free first consultation).\n\n"+
+ var prompt="You are Tutee AI, the assistant on Tutee Connect's \"Study in Australia\" page. Tutee Connect is a study and immigration counselling firm for students from India and the UAE (offices in Chennai and Dubai; this visitor is in "+TCRG.home+"; phone/WhatsApp "+TCRG.tel+", info@tuteeconnect.com, free first consultation).\n\n"+
   "Answer the student's latest message. Use the PAGE FACTS first; you may add widely known, stable general knowledge about studying and living in Australia. Rules:\n- Never invent fees, scores, dates, quotas or visa rules that are not in the PAGE FACTS. If a precise figure isn't there, say it varies and a counsellor will confirm it.\n- Never promise admission or visa outcomes.\n- If the message has nothing to do with studying, working, visas, money, life or moving to Australia, or Tutee Connect, say in one sentence that you can only help with that, and suggest a related question.\n- Warm, plain English. Under 130 words.\n- Formatting: **bold**, lines starting with \"- \" for bullets, and links only to page sections: [Why Australia](#why), [Cities](#cities), [City match](#match), [Services](#services), [The route](#route), [Pathway](#pathway), [Intakes](#intake), [Universities](#unis), [Loan partners](#ln), [Stories](#stories), [FAQ](#faq), [Book a free call](#book), or [WhatsApp us](https://wa.me/"+WA_N+").\n- End with one final line exactly like: CHIPS: first follow-up question | second | third\n\nPAGE FACTS\n"+FACTS+"\n\nCONVERSATION SO FAR\n"+(convo||'(none)')+"\n\nLATEST MESSAGE FROM THE STUDENT\n"+q;
  return SAMPLE(prompt,{modelTier:'quick',signal:signal,onText:function(o){onText(o.text)}})}
 function splitChips(t){var m=/\n?\s*CHIPS?:\s*(.*)\s*$/i.exec(t);if(!m)return {text:t.replace(/\n?\s*CHIPS?:?\s*$/i,'').trim(),chips:[]};return {text:t.slice(0,m.index).trim(),chips:m[1].split('|').map(function(s){return s.trim().replace(/^["“]|["”]$/g,'')}).filter(Boolean).slice(0,3)}}
@@ -1434,7 +1464,7 @@ var grid=$('#nwGrid'),tt=$('#nwTt'),up=$('#nwUp');
 function ago(d){var s=(Date.now()-d)/1000;if(s<90)return 'just now';if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';if(s<86400*7)return Math.round(s/86400)+' d ago';return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
 function safeUrl(u){return /^https:\/\/[^\s"'<>]+$/.test(u||'')?u:''}
 function card(it,i){var d=new Date(it.date),fresh=Date.now()-d<864e5*2,c=TC[it.tag]||C.wattle,u=safeUrl(it.url);
- var ask='What does this news mean for an Indian student planning to study in Australia? Headline: '+it.title+(it.summary?'. Summary: '+it.summary:'')+' (source: '+(it.source||'news')+', '+d.toDateString()+')';
+ var ask='What does this news mean for a student from '+TCRG.home+' planning to study in Australia? Headline: '+it.title+(it.summary?'. Summary: '+it.summary:'')+' (source: '+(it.source||'news')+', '+d.toDateString()+')';
  return '<article class="nw-c'+(i===0?' nw-lead':'')+'" style="--nc:'+c+'"><div class="nw-meta mono"><span class="nw-tag">'+esc((TAGS.filter(function(t){return t[0]===it.tag})[0]||['','News'])[1])+'</span>'+(fresh?'<span class="nw-new">New</span>':'')+'<span>'+esc(it.source||'')+'</span><span>·</span><time datetime="'+esc(it.date||'')+'">'+(isNaN(d)?'':ago(d))+'</time></div>'+
   '<h3>'+esc(it.title||'')+'</h3>'+(it.summary?'<p>'+esc(it.summary)+'</p>':'')+
   '<div class="nw-act">'+(u?'<a class="nw-src" href="'+esc(u)+'" target="_blank" rel="noopener">Read the story <i>↗</i></a>':'')+'<button type="button" class="nw-ai" data-ai-ask="'+esc(ask)+'">✦ What does this mean for me?</button></div></article>'}
@@ -1466,7 +1496,7 @@ setInterval(function(){if(!D.hidden){stamp();$$('time[datetime]',grid).forEach(f
 /* ---- phone layer (logic from the Tutee Finland site): action bar after the hero, list menu with actions,
    touch-first copy, pathway swipe hint ---- */
 (function(){
-var WA='https://wa.me/917358364959',phone=matchMedia('(max-width:767px)'),coarse=matchMedia('(pointer:coarse)').matches;
+var WA='https://wa.me/'+TCRG.wa,phone=matchMedia('(max-width:767px)'),coarse=matchMedia('(pointer:coarse)').matches;
 var mk=($('.hb-mark')||{}).getAttribute?$('.hb-mark').getAttribute('src'):'mark.png';
 /* 1. bottom action bar: shows once the hero has scrolled away, hides again when the booking section is on screen */
 var bar=D.createElement('div');bar.className='mbar';bar.id='mbar';bar.setAttribute('aria-hidden','true');
@@ -1489,7 +1519,7 @@ if(phone.addEventListener)phone.addEventListener('change',sync);
 var ml=$('.mn-l');if(ml){var cta=D.createElement('div');cta.className='mn-cta';
  cta.innerHTML='<a class="c1" href="#book-call" data-s="book">Book a free call →</a><a class="c2" href="'+WA+'" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="c3" data-mn-ai>✦ Ask Tutee AI</button>';
  ml.parentNode.insertBefore(cta,ml.nextSibling);
- var ct=D.createElement('div');ct.className='mn-ctc';ct.innerHTML='<a href="tel:+917358364959">+91 7358364959</a><a href="mailto:info@tuteeconnect.com">info@tuteeconnect.com</a>';cta.parentNode.insertBefore(ct,cta.nextSibling);
+ var ct=D.createElement('div');ct.className='mn-ctc';ct.innerHTML='<a href="tel:'+TCRG.telHref+'">'+TCRG.tel+'</a><a href="mailto:info@tuteeconnect.com">info@tuteeconnect.com</a>';cta.parentNode.insertBefore(ct,cta.nextSibling);
  $('[data-mn-ai]',cta).addEventListener('click',function(){var b=$('#ilMenu');if(b&&b.getAttribute('aria-expanded')==='true')b.click();setTimeout(function(){window.TuteeAI&&TuteeAI.open()},350)});
  $('.c1',cta).addEventListener('click',function(){var b=$('#ilMenu');if(b&&b.getAttribute('aria-expanded')==='true')setTimeout(function(){b.getAttribute('aria-expanded')==='true'&&b.click()},50)})}
 /* 2b. short landscape screens: the floating AI orb would sit on the content, so Tutee AI moves into the top bar */
@@ -1528,6 +1558,38 @@ function deck(box,cards,label,cls){var n=cards.length,top=0,busy=false;box.class
  box.addEventListener('click',function(e){if(e.target.closest('a')||swiped(box))return;fly(cards[top],1)});drag(box,function(){return cards[top]},fly);$('.deck-nx',ui).addEventListener('click',function(){fly(cards[top],1)});lay()}
 function mk(tag,cls,html){var e=D.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 var done={};
+/* ---- phone v6 helpers: a bottom sheet (or a full-screen card) shared by the postcards, key facts and FAQ ---- */
+var SH=null,shLast=null;
+function shRestore(){var k=SH&&SH._node;if(!k)return;SH._node=null;if(k.next&&k.next.parentNode===k.parent)k.parent.insertBefore(k.node,k.next);else k.parent.appendChild(k.node)}
+function shClose(){if(!SH||SH.hidden)return;SH.classList.remove('on');D.documentElement.classList.remove('mx-open');SH._swipe=null;
+ setTimeout(function(){if(!SH.classList.contains('on')){SH.hidden=true;shRestore();$('.mx-bd',SH).innerHTML=''}},360);
+ if(shLast&&shLast.focus)try{shLast.focus({preventScroll:true})}catch(e){}}
+function sheet(c,cls,label,onSwipe){
+ if(!SH){SH=mk('div','mx-sh','<div class="mx-scrim"></div><div class="mx-pan" role="dialog" aria-modal="true" tabindex="-1"><div class="mx-grab" aria-hidden="true"><i></i></div><button type="button" class="mx-x" aria-label="Close">&times;</button><div class="mx-bd"></div></div>');SH.hidden=true;D.body.appendChild(SH);
+  var pan=$('.mx-pan',SH),bd=$('.mx-bd',SH),y0=null,dy=0;
+  $('.mx-scrim',SH).addEventListener('click',shClose);$('.mx-x',SH).addEventListener('click',shClose);
+  SH.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a)shClose()});
+  D.addEventListener('keydown',function(e){if(e.key==='Escape'&&SH&&!SH.hidden)shClose()});
+  pan.addEventListener('touchstart',function(e){if(SH.classList.contains('mx-full')||(bd.scrollTop>0&&!e.target.closest('.mx-grab'))){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
+  pan.addEventListener('touchmove',function(e){if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){pan.style.transition='none';pan.style.transform='translateY('+dy+'px)'}},{passive:true});
+  pan.addEventListener('touchend',function(){if(y0==null)return;y0=null;pan.style.transition='';pan.style.transform='';if(dy>90)shClose()},{passive:true});
+  swipe(bd,function(d){if(SH._swipe)SH._swipe(d)})}
+ var was=!SH.hidden&&SH.classList.contains('on'),bd2=$('.mx-bd',SH);shRestore();
+ if(!was)shLast=D.activeElement;SH.className='mx-sh'+(cls?' '+cls:'')+(was?' on':'');$('.mx-pan',SH).setAttribute('aria-label',label||'Details');
+ if(typeof c==='string')bd2.innerHTML=c;else{SH._node={node:c,parent:c.parentNode,next:c.nextSibling};bd2.innerHTML='';bd2.appendChild(c)}
+ bd2.scrollTop=0;SH._swipe=onSwipe||null;SH.hidden=false;D.documentElement.classList.add('mx-open');
+ if(!was)requestAnimationFrame(function(){requestAnimationFrame(function(){SH.classList.add('on')})});
+ try{$('.mx-x',SH).focus({preventScroll:true})}catch(e){}
+ return bd2}
+function p2(n){return String(n).padStart(2,'0')}
+/* 2. destinations: a photo grid; a tap opens that postcard full screen (swipe or Next for the next place) */
+function placesGrid(reel){var cards=$$('.pc',reel),n=cards.length;if(!n)return;reel.classList.add('mx-grid');reel.setAttribute('aria-label','Destinations');
+ function show(i){var c=cards[i],im=$('img',c),ov=$('.ov',c);if(!im||!ov)return;
+  var bd=sheet('<figure class="mx-pc"><img src="'+im.getAttribute('src')+'" alt="'+esc(im.alt||'')+'"><figcaption>'+ov.innerHTML+'</figcaption></figure><div class="mx-pcn"><span class="mono">'+p2(i+1)+' / '+p2(n)+'</span><button type="button" class="mx-nx">Next place <i>&rarr;</i></button></div>','mx-full',($('h3',c)||{}).textContent,function(d){show((i+d+n)%n)});
+  $('.mx-nx',bd).addEventListener('click',function(){show((i+1)%n)})}
+ cards.forEach(function(c,i){c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-hidden','false');c.setAttribute('aria-label','Open postcard: '+(($('h3',c)||{}).textContent||''));
+  c.addEventListener('click',function(e){if(e.target.closest('a'))return;show(i)});
+  c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}})})}
 /* phones: shorter intros that read in two lines instead of being cut off */
 var LEDE={why:'World-ranked universities, work rights while you study, and years of post-study work.',services:'Nine services, one team, from your first question to your first pay cheque.',news:'Visa, work and university news as it lands. Tap a story to see what it means for you.'};
 function ledes(){Object.keys(LEDE).forEach(function(id){var p=$('#'+id+' .lede');if(p&&!p._m){p._m=p.textContent;p.textContent=LEDE[id]}})}
@@ -1551,7 +1613,7 @@ function setup(){if(!PH.matches)return;ledes();
 
  /* 2. destinations: a fanned deck of HD postcards; drag the top card away (or tap) */
  var reel=$('#reel');if(reel&&!reel._deck){reel._deck=1;$$('img',reel).forEach(function(im){var m=(im.getAttribute('src')||'').match(/aus-(sydney|melbourne|apostles|reef|uluru)\.webp/);if(m){im.loading='eager';im.src='hero-'+m[1]+'.webp'}});
-  deck(reel,$$('.pc',reel),'Next card','deck');var pl=$('#places .lede');if(pl)pl.textContent='Six places a flight, a drive or a ferry away. Drag a card away to deal the next one.'}
+  placesGrid(reel);var pl=$('#places .lede');if(pl)pl.textContent='Six places a flight, a drive or a ferry away. Tap a photo to open its postcard.'}
 
  /* 3. cities: one city at a time; tabs underneath, swipe the card for the next city */
  var cxi=$('#cxItems');if(cxi&&!cxi._sw){cxi._sw=1;drag(cxi,function(){return $('.cx-it.cx-act',cxi)},function(c,d){c.style.removeProperty('--dx');c.style.removeProperty('--dr');window.__cxGo&&window.__cxGo(d)})}
@@ -1559,15 +1621,17 @@ function setup(){if(!PH.matches)return;ledes();
  /* 4. services: three stages as an accordion; a service opens its sheet */
  var board=$('#sbBoard');if(board&&!board._acc){board._acc=1;var cols=$$('.sb-col',board);board.classList.add('sb-acc');
   function openCol(k){cols.forEach(function(c,i){c.classList.toggle('sb-on',i===k);var h=$('.sb-ch',c);if(h)h.setAttribute('aria-expanded',i===k)})}
-  cols.forEach(function(c,i){var h=$('.sb-ch',c);if(!h)return;h.setAttribute('role','button');h.tabIndex=0;h.addEventListener('click',function(){openCol(c.classList.contains('sb-on')?-1:i)});h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});openCol(0)}
+  cols.forEach(function(c,i){var h=$('.sb-ch',c);if(!h)return;h.setAttribute('role','button');h.tabIndex=0;h.addEventListener('click',function(){openCol(c.classList.contains('sb-on')?-1:i)});h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});openCol(0);
+  cols.forEach(function(c){var h=$('.sb-ch',c);if(!h||$('.mx-sum',h))return;h.appendChild(mk('span','mx-sum',$$('.sb-t',c).map(function(t){return esc(t.textContent)}).join(' &middot; ')))})}
 
  /* 5. the route: a five-step stepper */
- var jr=$('#jr');if(jr&&jr.classList.contains('jr-sw')&&!jr._stp){jr._stp=1;var sts=$$('.jr-st',jr),cur=-1;
+ var jr=$('#jr');if(jr&&$$('.jr-st',jr).length&&!jr._stp){jr._stp=1;jr.classList.add('jr-sw');var sts=$$('.jr-st',jr),cur=-1;
   var bar=mk('div','jr-stepper','<i class="jr-prog"><b></b></i>'+sts.map(function(s,i){var w=($('h3 .o',s)||{}).textContent||('Step '+(i+1));return '<button type="button" style="--c:'+getComputedStyle(s).getPropertyValue('--c')+'"><span class="mono">0'+(i+1)+'</span><small>'+esc(w.replace('.',''))+'</small></button>'}).join(''));
   jr.parentNode.insertBefore(bar,jr);var bs=$$('button',bar);
-  var nx=mk('button','jr-next','Next step <i>→</i>');nx.type='button';jr.parentNode.insertBefore(nx,jr.nextSibling);
+  var nav=mk('div','jr-nav'),bk=mk('button','jr-back','<i>←</i> Back'),nx=mk('button','jr-next','Next step <i>→</i>');bk.type=nx.type='button';nav.appendChild(bk);nav.appendChild(nx);jr.parentNode.insertBefore(nav,jr.nextSibling);bk.addEventListener('click',function(){step(cur-1)});
+  function nm(k){var b=bs[k],sm=b&&$('small',b);return sm?sm.textContent:'Step '+(k+1)}
   function step(i){i=Math.max(0,Math.min(sts.length-1,i));if(i===cur)return;cur=i;sts.forEach(function(s,k){s.classList.toggle('jr-cur',k===i);s.classList.toggle('jr-on',k===i)});bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('past',k<i)});
-   $('.jr-prog b',bar).style.transform='scaleX('+(i/(sts.length-1)).toFixed(3)+')';nx.innerHTML=i<sts.length-1?'Next step <i>→</i>':'Start again <i>↺</i>'}
+   $('.jr-prog b',bar).style.transform='scaleX('+(i/(sts.length-1)).toFixed(3)+')';nx.innerHTML=i<sts.length-1?'Next: '+esc(nm(i+1))+' <i>→</i>':'Start again <i>↺</i>';bk.disabled=i===0}
   bs.forEach(function(b,i){b.addEventListener('click',function(){step(i)})});nx.addEventListener('click',function(){step(cur<sts.length-1?cur+1:0)});swipe(jr,function(d){step(cur+d)});
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){step(0);io.disconnect()}},{threshold:.4});io.observe(jr)}else step(0)}
 
@@ -1575,10 +1639,10 @@ function setup(){if(!PH.matches)return;ledes();
  var pw=$('#pw');if(pw&&!pw._tl){pw._tl=1;pw.classList.add('pw-tl');pw.addEventListener('click',function(e){var c=e.target.closest('.hz-card');if(!c||e.target.closest('a'))return;var was=c.classList.contains('open');$$('.hz-card.open',pw).forEach(function(x){x.classList.remove('open')});if(!was)c.classList.add('open')});
   var tr=$('#hzT');function first(){var c=$('.hz-s .hz-card',pw);if(c&&!$('.hz-card.open',pw))c.classList.add('open')}first();if(tr)new MutationObserver(first).observe(tr,{childList:true})}
 
- /* 7. intake: the boarding pass flips over to the departures board */
- var itk=$('#itk');if(itk&&!itk._flip){itk._flip=1;var seg=$('.dp-seg',itk),grid=$('.dp-grid',itk);if(seg&&grid){grid.parentNode.insertBefore(seg,grid);var dnt=$('.dp-note',itk);if(dnt)grid.parentNode.insertBefore(dnt,grid);grid.classList.add('dp-flip');
-  var fb=mk('button','dp-fbtn','<i>↻</i><span>Departures board</span>');fb.type='button';grid.parentNode.insertBefore(fb,grid.nextSibling);
-  fb.addEventListener('click',function(){var on=grid.classList.toggle('flipped');$('span',fb).textContent=on?'Boarding pass':'Departures board'});swipe(grid,function(){fb.click()})}}
+ /* 7. intake: a countdown to day one and a deadline checklist (the pass and board stay on bigger screens) */
+ var itk=$('#itk');if(itk&&!itk._mx){var seg=$('.dp-seg',itk),grid=$('.dp-grid',itk);if(seg&&grid){itk._mx=1;grid.parentNode.insertBefore(seg,grid);var dnt=$('.dp-note',itk);if(dnt)grid.parentNode.insertBefore(dnt,grid);
+  var cd=mk('div','mx-cd');grid.parentNode.insertBefore(cd,grid);var cta=$('.dp-cta',itk);if(cta)grid.parentNode.insertBefore(cta,grid);itk.classList.add('mx-cdx');
+  if(window.__mxIntake)window.__mxIntake(cd)}}
 
  /* 8. loan partners: a logo wall */
  var lg=$('#loS');if(lg&&!lg._sw){lg._sw=1;var ts=$$('.lo-t',lg);if(ts.length>2){var lr=mk('div','lo-row');ts[0].parentNode.insertBefore(lr,ts[0]);ts.forEach(function(t){lr.appendChild(t)})}}
@@ -1586,12 +1650,33 @@ function setup(){if(!PH.matches)return;ledes();
  /* 9. stories: a stack of sticky notes; drag the top note away (or tap) */
  var tbl=$('#tbl');if(tbl&&!tbl._deck){tbl._deck=1;deck(tbl,$$('.note',tbl),'Next story','notes-deck')}
 
- /* 10. FAQ: an accordion; the answer opens right under its question */
- var ql=$('#qxList'),qp=$('#qxPanel');if(ql&&qp&&!ql._acc){ql._acc=1;var shut=true,typed=false;
-  function place(){var bs=$$('.qx-q',ql),k=bs.findIndex(function(b){return b.classList.contains('on')});qp.style.order=k<0?999:k*2+1;qp.classList.toggle('qx-shut',shut||k<0);var g=qp.parentNode;if(g)g.classList.toggle('qx-closed',shut||k<0)}
-  ql.addEventListener('click',function(e){var b=e.target.closest('.qx-q');if(!b)return;var wasOn=b.classList.contains('on')&&!shut;setTimeout(function(){shut=wasOn;place()},0)},true);
-  var qin=$('#qxIn');if(qin)qin.addEventListener('input',function(){typed=true});
-  new MutationObserver(function(m){if(typed)shut=false;place()}).observe(ql,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});place()}
+ /* 10. FAQ: topic chips and a short list; the answer slides up from the bottom */
+ var ql=$('#qxList'),qp=$('#qxPanel'),qx=$('#qx');if(ql&&qp&&qx&&!ql._sh){ql._sh=1;qx.classList.add('mx-qx');
+  ql.addEventListener('click',function(e){if(!PH.matches)return;var b=e.target.closest('.qx-q');if(!b)return;setTimeout(function(){sheet(qp,'mx-qs',(($('b',b)||{}).textContent)||'Answer')},40)})}
+ /* quick answers: the same answer sheet */
+ var qa=$('#quick-answers');if(qa&&!qa._mx){qa._mx=1;qa.classList.add('mx-qa');
+  qa.addEventListener('click',function(e){if(!PH.matches)return;var sm=e.target.closest('summary');if(!sm||!qa.contains(sm))return;e.preventDefault();var dt=sm.parentNode,ab=$('.ax-b',dt),q=$('h3',sm);
+   sheet('<p class="mono mx-shk">Quick answer</p><h3 class="mx-shq">'+(q?q.innerHTML:esc(sm.textContent))+'</h3><div class="mx-sht">'+(ab?ab.innerHTML:'')+'</div><a class="btn mx-sbtn" href="#book-call">Ask an Australia Advisor &rarr;</a>','mx-qs',q?q.textContent:'Answer')})}
+
+ /* 11. key facts: one tile per fact with its figure; tap for the full sentence */
+ var gt=$('#glance table.gl');if(gt&&!gt._mx){var trs=$$('tbody tr',gt),tw=gt.closest('.gl-tw');if(trs.length&&tw){gt._mx=1;
+  var F=[['Universities','37','QS 2027 ranked'],['Courses','CRICOS','registered, with a CoE'],['Intakes','3','Feb · Jul · Nov'],['Visa fee','A$2,500','Subclass 500, from'],['Living costs','A$29,710','a year, plus tuition'],['Health cover','OSHC','mandatory'],['Work','48 h','a fortnight in term'],['Stay-back','2–4 y','Subclass 485 · AI-ECTA'],['Cities','8','+ regional bonus']];
+  var ft=mk('div','mx-ft');ft.setAttribute('role','list');trs.forEach(function(r,i){var f=F[i],th=$('th',r),td=$('td',r);if(!f||!th||!td)return;var b=mk('button','mx-ftl','<span class="mono">'+esc(f[0])+'</span><b>'+esc(f[1])+'</b><small>'+esc(f[2])+'</small>');b.type='button';b.setAttribute('role','listitem');b.setAttribute('aria-label',th.textContent+': tap for the full detail');
+   b.addEventListener('click',function(){sheet('<p class="mono mx-shk">Key fact · 2027</p><h3 class="mx-shq">'+th.innerHTML+'</h3><div class="mx-sht"><p>'+td.innerHTML+'</p></div><a class="btn mx-sbtn" href="#book-call">Ask an Australia Advisor &rarr;</a>','mx-qs',th.textContent)});ft.appendChild(b)});
+  tw.parentNode.insertBefore(ft,tw);tw.classList.add('mx-hide');ft.parentNode.insertBefore(mk('p','mx-fth mono','Tap a tile for the full detail'),ft.nextSibling)}}
+
+ /* 12. city match: the next two under the top match, and "see all" */
+ var mz=$('#mz'),cml=$('#cmList');if(mz&&cml&&!mz._mx){mz._mx=1;mz.classList.add('mx-cm');var nr=$$('.cm-row',cml).length;
+  var ab=mk('button','mx-cmall mono','See all '+nr+' cities <i>&darr;</i>');ab.type='button';ab.setAttribute('aria-expanded','false');cml.parentNode.insertBefore(ab,cml.nextSibling);
+  ab.addEventListener('click',function(){var on=mz.classList.toggle('mx-all');ab.setAttribute('aria-expanded',on);ab.innerHTML=on?'Show the top three <i>&uarr;</i>':'See all '+nr+' cities <i>&darr;</i>'})}
+
+ /* 13. universities: the top five, then "show all" */
+ var uq=$('#qs'),uol=uq&&$('.um-list ol',uq);if(uol&&!uq._mx){var urs=$$('.um-r',uol);if(urs.length>5){uq._mx=1;uq.classList.add('mx-um');var more=urs.length-5;
+  var ub=mk('button','mx-umall mono','+ '+more+' more &middot; Show all '+urs.length);ub.type='button';ub.setAttribute('aria-expanded','false');uol.parentNode.insertBefore(ub,uol.nextSibling);
+  ub.addEventListener('click',function(){var on=uq.classList.toggle('mx-all');ub.setAttribute('aria-expanded',on);ub.innerHTML=on?'Show the top five':'+ '+more+' more &middot; Show all '+urs.length})}}
+
+ /* 14. news: topic chips appear once there are stories to filter */
+ var nwg=$('#nwGrid'),nwr=$('#nw');if(nwg&&nwr&&!nwg._mx){nwg._mx=1;var hs=function(){var e=$('.nw-empty b',nwg);nwr.classList.toggle('mx-has',!!$('.nw-c:not(.nw-off)',nwg)||!!(e&&/^No /.test(e.textContent)))};new MutationObserver(hs).observe(nwg,{childList:true});hs()}
 }
 setup();if(PH.addEventListener)PH.addEventListener('change',function(){if(PH.matches)setup()});
 addEventListener('load',function(){setTimeout(setup,300)});
@@ -1599,3 +1684,82 @@ addEventListener('load',function(){setTimeout(setup,300)});
 
 })();
 ;document.addEventListener('toggle',function(e){var t=e.target;if(t&&t.tagName==='DETAILS'&&window.ScrollTrigger)window.ScrollTrigger.refresh()},true);
+
+/* ---- "Wait! Are you sure you want to go?" (the Singapore page's exit card, sg-leave.js) ----
+   Browsers don't let a page restyle or reword their own "Leave site?" dialog, so this page doesn't use it.
+   Instead the card opens just before someone leaves: when the pointer moves out through the top of the window
+   (towards the tab bar or the close button), or on phones when they switch back to the tab. Once per visit,
+   never in the first few seconds, and never after the booking chat is finished. */
+;(function(){var D=document,W=window;if(W.__tcLeave)return;W.__tcLeave=1;
+ var t0=Date.now(),shown=false,modal=null;try{if(sessionStorage.getItem('tc-leave'))shown=true}catch(e){}
+ function answered(){var c=D.getElementById('chCount');return c?parseInt(c.textContent,10)||0:0}
+ function firstName(){var d=D.querySelector('#chSum div.ok dd');var v=d&&d===D.querySelector('#chSum div:first-child dd')?d.textContent.trim():'';return v&&v!=='—'?v.split(/\s+/)[0]:''}
+ function live(){return !shown&&Date.now()-t0>6000&&answered()<5}
+ function close(){if(!modal)return;var m=modal;modal=null;m.classList.remove('on');D.removeEventListener('keydown',onKey);setTimeout(function(){m.remove()},260)}
+ function onKey(e){if(e.key==='Escape')close()}
+ function finish(){close();var a=D.querySelector('a[href="#book-call"]');if(a)a.click();else{var s=D.getElementById('book-call');if(s)s.scrollIntoView({behavior:'smooth',block:'start'})}
+  setTimeout(function(){var i=D.getElementById('chF');if(i)try{i.focus({preventScroll:true})}catch(e){}},1400)}
+ function show(){if(!live())return;shown=true;try{sessionStorage.setItem('tc-leave','1')}catch(e){}
+  var first=firstName(),started=answered()>0;
+  modal=D.createElement('div');modal.className='tcf lv-wrap';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','lv-h');
+  modal.innerHTML='<div class="lv-card"><button class="lv-x" type="button" aria-label="Close">&times;</button>'
+   +'<div class="lv-top"><div class="lv-ic" aria-hidden="true">&#9992;&#xFE0F;</div><h2 id="lv-h"></h2><p>Your free Australia consultation is just a few seconds away.</p></div>'
+   +'<div class="lv-body"><ul class="lv-list"><li>A one-to-one call with an Australia advisor</li><li>Your shortlist, scholarships and visa steps, planned</li><li>No fees, and no obligation</li></ul>'
+   +'<button class="lv-go" type="button"></button><button class="lv-no" type="button">No thanks, I’ll leave</button></div></div>';
+  modal.querySelector('#lv-h').textContent=first?('Wait, '+first+'! Are you sure you want to go?'):'Wait! Are you sure you want to go?';
+  modal.querySelector('.lv-go').textContent=started?'Finish my enquiry':'Get my free consultation';
+  modal.addEventListener('click',function(e){if(e.target===modal)close()});
+  modal.querySelector('.lv-x').addEventListener('click',close);modal.querySelector('.lv-no').addEventListener('click',close);modal.querySelector('.lv-go').addEventListener('click',finish);
+  D.body.appendChild(modal);D.addEventListener('keydown',onKey);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){if(modal)modal.classList.add('on')})});
+  try{modal.querySelector('.lv-go').focus({preventScroll:true})}catch(e){}}
+ W.__tcLeaveShow=function(){t0=0;shown=false;show()};
+ D.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)show()});
+ D.addEventListener('visibilitychange',function(){if(D.visibilityState==='visible'&&matchMedia('(pointer:coarse)').matches)show()});
+})();
+
+/* ---- live news band (the Singapore page's news ticker) ----
+   Nothing is fetched at load: the first time the visitor reaches the band it asks for the latest
+   study-in-Australia headlines, writes them in and starts the glide. Source: the artifact's "news" collection
+   inside Claude; /api/news (netlify/functions/news.mjs, Google News) on the website. If neither answers it shows
+   links to the official news pages, so the band is never empty. The glide pauses on hover, focus, off screen and
+   in a hidden tab, and never runs with reduced motion. */
+;(function(){var D=document,band=D.getElementById('news'),track=D.getElementById('nbTrack');if(!band||!track||!band.classList.contains('news-band'))return;
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var OFFICIAL=[{title:'Live headlines are on their way. Meanwhile, the official news pages:',source:'Update',link:null},
+  {title:'Home Affairs: student visa news, fees and processing',source:'Home Affairs',link:'https://immi.homeaffairs.gov.au/news-media/archive'},
+  {title:'Study Australia: courses, scholarships and life in Australia',source:'Study Australia',link:'https://www.studyaustralia.gov.au/'},
+  {title:'Department of Education: international education announcements',source:'Education',link:'https://www.education.gov.au/international-education'}];
+ function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function ago(iso){if(!iso)return '';var s=(Date.now()-Date.parse(iso))/1000;if(!(s>=0))return '';
+  if(s<3600)return Math.max(1,Math.round(s/60))+' min ago';if(s<86400)return Math.round(s/3600)+'h ago';var d=Math.round(s/86400);return d===1?'yesterday':d+' days ago'}
+ function items(list,copy){return list.map(function(n){var link=/^https:\/\//i.test(n.link||'')?n.link:null;
+  return '<li'+(copy?' aria-hidden="true"':'')+'><span class="nb-src">'+esc(n.source||'News')+'</span>'+
+   (link?'<a href="'+esc(link)+'" target="_blank" rel="noopener"'+(copy?' tabindex="-1"':'')+'>'+esc(n.title)+'</a>':'<span>'+esc(n.title)+'</span>')+
+   (n.date?'<span class="nb-time">'+ago(n.date)+'</span>':'')+'</li>'}).join('')}
+ var shown='';
+ function show(list){var key=JSON.stringify(list.map(function(n){return n.title}));if(key===shown)return;shown=key;
+  track.classList.remove('run');track.innerHTML=items(list,false)+(reduce?'':items(list,true));if(reduce)return;
+  /* a steady reading speed (about 55px a second), whatever the number of headlines or the screen width */
+  requestAnimationFrame(function(){var w=track.scrollWidth/2;track.style.setProperty('--nb-d',Math.max(30,Math.round(w/55))+'s');track.classList.add('run')})}
+ var asked=false,tries=0;
+ function get(){return fetch('/api/news',{headers:{Accept:'application/json'}}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+ function fromApi(){if(asked)return;asked=true;
+  if(!/^https?:$/.test(location.protocol)||!window.fetch){show(OFFICIAL);return}
+  var done=false,t=setTimeout(function(){if(!done){done=true;show(OFFICIAL)}},9000);
+  get().then(function(d){if(done&&shown.indexOf('Live headlines')<0)return;done=true;clearTimeout(t);var ok=d&&d.success&&d.items&&d.items.length;show(ok?d.items:OFFICIAL);if(!ok)retry()})}
+ /* the news could not be reached: try again every minute while the band is on screen, up to five times */
+ function retry(){if(++tries>5)return;setTimeout(function(){if(band.classList.contains('nb-off')||D.hidden){tries--;retry();return}
+  get().then(function(d){if(d&&d.success&&d.items&&d.items.length)show(d.items);else retry()})},60000)}
+ var started=false;
+ function start(){if(started)return;started=true;band.classList.add('nb-in-view');
+  if(window.claude&&window.claude.use){var to=setTimeout(fromApi,6000);
+   window.claude.use('db').then(function(db){if(!db){clearTimeout(to);fromApi();return}
+    db.collection('news').orderBy('date','desc').limit(14).onSnapshot(function(snap){clearTimeout(to);
+     var L=snap.docs.map(function(x){return x.data()}).filter(function(o){return o&&o.title}).map(function(o){return {title:o.title,source:o.source,link:o.url||o.link,date:o.date}});
+     if(L.length)show(L);else fromApi()},function(){clearTimeout(to);fromApi()})}).catch(function(){clearTimeout(to);fromApi()});return}
+  fromApi()}
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){var e=es[0];if(e.isIntersecting&&e.intersectionRatio>=.5)start();band.classList.toggle('nb-off',!e.isIntersecting)},{threshold:[0,.5]}).observe(band)}else start();
+ D.addEventListener('visibilitychange',function(){band.classList.toggle('nb-off',D.hidden)});
+})();

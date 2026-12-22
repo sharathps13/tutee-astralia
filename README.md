@@ -126,6 +126,69 @@ handlers. `netlify.toml` is edited in this repository; don't run
   main site has no study-abroad page yet; change it when one exists.
 - `robots.txt` allows all crawlers, AI crawlers included.
 
+### Footer, exit card, testimonials, India/UAE (December 2026)
+
+- **Footer:** the Singapore page's footer (sgtutee.netlify.app), copied rule for rule. Its CSS is the
+  block after "Footer and exit card" at the end of the `<style>` in `index.html`, scoped to `.tcf` so the
+  light footer and the dark page can't affect each other. Fonts: Quicksand and Fraunces from Google Fonts.
+  Flags: `assets/img/flags/*.svg` (copied from the Singapore site, byte for byte). Logo:
+  `assets/img/brand/tc-logo-320.webp` / `-640.webp`, cut from `assets/img/logo/logo.png`. Every
+  destination chip links to that country's landing page.
+- **Exit card ("Wait! Are you sure you want to go?"):** the Singapore `sg-leave.js` card, at the end of
+  `index.js`. It opens when the pointer leaves through the top of the window (towards the tab bar or
+  close button), or on phones when the visitor comes back to the tab; once per visit, not in the first
+  6 seconds, and never once the booking chat is finished. Browsers don't allow a page to restyle their
+  own "Leave site?" dialog, so the page doesn't trigger that dialog at all.
+- **Student stories:** the five testimonials published on www.tuteeconnect.com (verbatim, `TT` in
+  `index.js`) in the sticky-note wall. Google reviews from `/api/reviews` fill the remaining notes once
+  `GOOGLE_PLACES_API_KEY` is set in Netlify.
+- **India / UAE versions:** `netlify/edge-functions/region.js` reads the visitor's country (Netlify
+  geolocation) and adds `data-region="ae"` to `<html>` for the UAE, `data-region="in"` for everyone else
+  (India, the rest of the world, unknown). In the HTML, wording that differs sits in
+  `<span data-r="in">` / `<span data-r="ae">` pairs; in `index.js`, `TCRG` holds the phone/WhatsApp
+  number, home time zone, the ticket's origin and the Tutee AI wording. UAE visitors get +971 55 379 9068,
+  Dubai first, clocks against Dubai time and a ticket from UAE. Search engines see the India version.
+  To preview: add `?region=ae` (or `?region=in`) to the address.
+- **Students guided:** 10,000+ everywhere (hero, ticker, footer).
+
+### Phone layouts (December 2026)
+
+Chosen per section from three options each; phones only (767px wide or less), the desktop page is unchanged.
+The CSS is the `<style id="mx6">` block before `</head>`; the JS is in the "phone pages" block of `index.js`
+(and `index_au.js`).
+
+| Section | Phone layout |
+|---|---|
+| Hero | Full-screen photo story (unchanged) |
+| Destinations | Two-column photo grid; tap a photo for the full-screen postcard (swipe or "Next place") |
+| Why Australia, Cities, Stories | Unchanged |
+| City match | Tap chips; the top match card and the next two update; "See all 8 cities" |
+| Services | Stage accordion; closed stages list their services |
+| The route | Five-step stepper with Back / Next |
+| Pathway to PR | Timeline with the route switch; every stage shows its years and one line |
+| Intakes | Countdown to day one and a tickable deadline checklist with Google Calendar links (same state as the boarding pass) |
+| Universities | Top five, then "show all"; lender logo wall |
+| News | Stacked list; topic chips appear when there are stories to filter |
+| Key facts | Fact tiles; tap one for the full sentence (the table stays in the HTML for search engines) |
+| FAQ | Topic chips and a short list; the answer and the Quick Answers slide up in a sheet |
+| Book a call | The chat fills the screen |
+
+### Live news band and fixes (December 2026)
+
+- **Live news band:** the old "What's new down under" section is now a slim ticker after Why Australia, like the
+  Singapore page: a red "LIVE · Australia study news" pill and headlines that glide sideways (pause on hover,
+  focus, off screen; no motion with reduced motion). Headlines come from **`netlify/functions/news.mjs`**, served
+  at `/api/news`: it reads Google News' public RSS search for Australia's international-student and student-visa
+  news, keeps the headlines about study, visas or universities in Australia, and returns the newest 14 (cached
+  10 minutes in the browser, 15 at Netlify's CDN). No keys and no environment variables. If it can't be reached the
+  band shows links to Home Affairs, Study Australia and the Department of Education. Inside the Claude preview the
+  band reads the artifact's `news` collection instead.
+- **Why Australia on phones:** four tabs above one steady card (the bento reflowed under the finger).
+- **Services:** a service opens only on click (no hover-to-open); a click outside, the close button or Escape
+  closes it.
+- **The route on phones:** the five-step stepper is built whenever the phone layout is on, so it also appears when
+  the page loads wide and is then narrowed.
+
 Don't run the old `_tooling` builders for Australia (`assemble.py australia`,
 `build_unipage.py australia`): they would overwrite `index.html` and
 `universities.html` with the previous design.
