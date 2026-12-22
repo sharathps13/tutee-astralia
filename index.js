@@ -1437,14 +1437,20 @@ function sheet(c,cls,label,onSwipe){
  try{$('.mx-x',SH).focus({preventScroll:true})}catch(e){}
  return bd2}
 function p2(n){return String(n).padStart(2,'0')}
-/* 2. destinations: a photo grid; a tap opens that postcard full screen (swipe or Next for the next place) */
-function placesGrid(reel){var cards=$$('.pc',reel),n=cards.length;if(!n)return;reel.classList.add('mx-grid');reel.setAttribute('aria-label','Destinations');
- function show(i){var c=cards[i],im=$('img',c),ov=$('.ov',c);if(!im||!ov)return;
-  var bd=sheet('<figure class="mx-pc"><img src="'+im.getAttribute('src')+'" alt="'+esc(im.alt||'')+'"><figcaption>'+ov.innerHTML+'</figcaption></figure><div class="mx-pcn"><span class="mono">'+p2(i+1)+' / '+p2(n)+'</span><button type="button" class="mx-nx">Next place <i>&rarr;</i></button></div>','mx-full',($('h3',c)||{}).textContent,function(d){show((i+d+n)%n)});
-  $('.mx-nx',bd).addEventListener('click',function(){show((i+1)%n)})}
- cards.forEach(function(c,i){c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-hidden','false');c.setAttribute('aria-label','Open postcard: '+(($('h3',c)||{}).textContent||''));
-  c.addEventListener('click',function(e){if(e.target.closest('a'))return;show(i)});
-  c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}})})}
+/* 2. destinations: the same pattern as Why Australia on phones. Six photo tabs stay put; tapping one opens its
+   postcard in the card underneath (swipe the card for the next or previous place). */
+function placesGrid(reel){var cards=$$('.pc',reel),n=cards.length;if(!n||reel._mx)return;reel._mx=1;
+ var Q=cards.map(function(c){var im=$('img',c),ov=$('.ov',c)||c,cr=$('.cr',ov);return {src:im?im.getAttribute('src'):'',alt:im?im.alt:'',st:(($('small',ov)||{}).textContent||''),nm:(($('h3',ov)||{}).textContent||''),p:(($('p',ov)||{}).textContent||''),cr:cr?cr.textContent:'',crh:cr?cr.getAttribute('href'):''}});
+ var w=mk('div','mx-pw');w.innerHTML='<div class="mx-pwt" role="tablist" aria-label="Destinations">'+Q.map(function(q,i){return '<button type="button" role="tab" id="mxpt'+i+'" aria-controls="mxpp"><img src="'+esc(q.src)+'" alt="" loading="lazy" decoding="async"><span>'+esc(q.nm)+'</span></button>'}).join('')+'</div><article class="mx-pwp" id="mxpp" role="tabpanel" aria-live="polite"></article>';
+ reel.parentNode.insertBefore(w,reel);reel.classList.add('mx-pcx');
+ var tabs=$$('.mx-pwt button',w),card=$('.mx-pwp',w),cur=-1;
+ function show(i,fx){i=(i+n)%n;if(i===cur)return;cur=i;var q=Q[i];
+  card.innerHTML='<figure><img src="'+esc(q.src)+'" alt="'+esc(q.alt)+'" decoding="async"><figcaption class="mx-pwh mono"><span>'+p2(i+1)+' / '+p2(n)+'</span>'+(q.st?'<span>'+esc(q.st)+'</span>':'')+'</figcaption></figure><div class="mx-pwb"><h3>'+esc(q.nm)+'</h3><p>'+esc(q.p)+'</p>'+(q.crh&&/^https:\/\//.test(q.crh)?'<a class="cr" href="'+esc(q.crh)+'" target="_blank" rel="noopener">'+esc(q.cr)+'</a>':'')+'</div>';
+  if(fx!==false){card.classList.remove('go');void card.offsetWidth;card.classList.add('go')}
+  tabs.forEach(function(b,k){var on=k===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1})}
+ tabs.forEach(function(b,k){b.addEventListener('click',function(){show(k)});
+  b.addEventListener('keydown',function(e){var t=e.key==='ArrowRight'?k+1:e.key==='ArrowLeft'?k-1:null;if(t==null)return;e.preventDefault();show(t);tabs[(t+n)%n].focus()})});
+ swipe(card,function(dir){show(cur+dir)});show(0,false)}
 /* phones: shorter intros that read in two lines instead of being cut off */
 var LEDE={why:'World-ranked universities, work rights while you study, and years of post-study work.',services:'Nine services, one team, from your first question to your first pay cheque.',news:'Visa, work and university news as it lands. Tap a story to see what it means for you.'};
 function ledes(){Object.keys(LEDE).forEach(function(id){var p=$('#'+id+' .lede');if(p&&!p._m){p._m=p.textContent;p.textContent=LEDE[id]}})}
@@ -1543,8 +1549,9 @@ addEventListener('load',function(){setTimeout(setup,300)});
 
 /* ---- "Wait! Are you sure you want to go?" (the Singapore page's exit card, sg-leave.js) ----
    Browsers don't let a page restyle or reword their own "Leave site?" dialog, so this page doesn't use it.
-   Instead the card opens just before someone leaves: when the pointer moves out through the top of the window
-   (towards the tab bar or the close button), or on phones when they switch back to the tab. Once per visit,
+   Instead the card opens only when someone heads for the tab bar or the close button: the pointer moves up and
+   out through the top edge of the browser window. Browsers give a page no other signal before a tab closes, so it
+   never opens on phones or tablets, when switching back to the tab, or inside a preview frame. Once per visit,
    never in the first few seconds, and never after the booking chat is finished. */
 ;(function(){var D=document,W=window;if(W.__tcLeave)return;W.__tcLeave=1;
  var t0=Date.now(),shown=false,modal=null;try{if(sessionStorage.getItem('tc-leave'))shown=true}catch(e){}
@@ -1570,8 +1577,15 @@ addEventListener('load',function(){setTimeout(setup,300)});
   requestAnimationFrame(function(){requestAnimationFrame(function(){if(modal)modal.classList.add('on')})});
   try{modal.querySelector('.lv-go').focus({preventScroll:true})}catch(e){}}
  W.__tcLeaveShow=function(){t0=0;shown=false;show()};
- D.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)show()});
- D.addEventListener('visibilitychange',function(){if(D.visibilityState==='visible'&&matchMedia('(pointer:coarse)').matches)show()});
+ var top=true;try{top=W.self===W.top}catch(e){top=false}
+ var fine=W.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)'),ly=null,lt=0,vy=0;
+ D.addEventListener('mousemove',function(e){var t=e.timeStamp;if(ly!=null&&t>lt)vy=(e.clientY-ly)/(t-lt);ly=e.clientY;lt=t},{passive:true});
+ D.addEventListener('mouseout',function(e){
+  /* out through the top edge, into the browser's own bar (not into another element, not out of the sides or bottom) */
+  if(e.relatedTarget||e.clientY>0||!top||!fine||!fine.matches)return;
+  /* still moving upwards a moment ago: heading for the tabs or the close button, not a pointer resting at the edge */
+  if(e.timeStamp-lt>250||vy>-0.08)return;
+  show()});
 })();
 
 /* ---- live news band (the Singapore page's news ticker) ----

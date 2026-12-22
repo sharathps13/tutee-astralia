@@ -135,9 +135,9 @@ handlers. `netlify.toml` is edited in this repository; don't run
   `assets/img/brand/tc-logo-320.webp` / `-640.webp`, cut from `assets/img/logo/logo.png`. Every
   destination chip links to that country's landing page.
 - **Exit card ("Wait! Are you sure you want to go?"):** the Singapore `sg-leave.js` card, at the end of
-  `index.js`. It opens when the pointer leaves through the top of the window (towards the tab bar or
-  close button), or on phones when the visitor comes back to the tab; once per visit, not in the first
-  6 seconds, and never once the booking chat is finished. Browsers don't allow a page to restyle their
+  `index.js`. It opens only when the pointer moves up and out through the top of the browser window
+  (towards the tab bar or close button), on desktop only; once per visit, not in the first 6 seconds, and
+  never once the booking chat is finished. Browsers don't allow a page to restyle their
   own "Leave site?" dialog, so the page doesn't trigger that dialog at all.
 - **Student stories:** the five testimonials published on www.tuteeconnect.com (verbatim, `TT` in
   `index.js`) in the sticky-note wall. Google reviews from `/api/reviews` fill the remaining notes once
@@ -160,8 +160,9 @@ The CSS is the `<style id="mx6">` block before `</head>`; the JS is in the "phon
 | Section | Phone layout |
 |---|---|
 | Hero | Full-screen photo story (unchanged) |
-| Destinations | Two-column photo grid; tap a photo for the full-screen postcard (swipe or "Next place") |
-| Why Australia, Cities, Stories | Unchanged |
+| Destinations | Six photo tabs above one postcard card; tap a tab to open it (swipe the card for the next place) |
+| Why Australia | Four number tabs above one steady card |
+| Cities, Stories | Unchanged |
 | City match | Tap chips; the top match card and the next two update; "See all 8 cities" |
 | Services | Stage accordion; closed stages list their services |
 | The route | Five-step stepper with Back / Next |
@@ -183,11 +184,15 @@ The CSS is the `<style id="mx6">` block before `</head>`; the JS is in the "phon
   10 minutes in the browser, 15 at Netlify's CDN). No keys and no environment variables. If it can't be reached the
   band shows links to Home Affairs, Study Australia and the Department of Education. Inside the Claude preview the
   band reads the artifact's `news` collection instead.
-- **Why Australia on phones:** four tabs above one steady card (the bento reflowed under the finger).
+- **Why Australia and Postcards on phones:** a row of tabs (numbers / photos) above one steady card; tapping a tab
+  opens that item in the card, and nothing moves under the finger. The postcard card also swipes to the next place.
 - **Services:** a service opens only on click (no hover-to-open); a click outside, the close button or Escape
   closes it.
 - **The route on phones:** the five-step stepper is built whenever the phone layout is on, so it also appears when
   the page loads wide and is then narrowed.
+- **Exit card:** only on desktop, only when the pointer moves up and out through the top of the browser window
+  (towards the tabs or the close button). Never on phones or tablets, never when switching back to the tab, never
+  inside a preview frame; once per visit.
 
 Don't run the old `_tooling` builders for Australia (`assemble.py australia`,
 `build_unipage.py australia`): they would overwrite `index.html` and
