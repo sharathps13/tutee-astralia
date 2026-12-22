@@ -1,0 +1,52 @@
+/* Tutee Connect Australia: which version of the page a visitor sees, India ("in") or UAE ("ae").
+   Runs in <head>, before the first paint, so the right offices, numbers and copy are on screen from the start
+   (the page's CSS shows <span data-r="in"> or <span data-r="ae"> by <html data-region>).
+
+   Order: ?region=ae / ?region=in in the address, then the visitor's own choice from the
+   "See our UAE page" / "See our India page" links (a cookie, tc_uae or tc_india, kept for 180 days; the edge
+   function netlify/edge-functions/region.js reads the same cookie), then the visitor's country as the edge
+   function found it, then a Dubai time zone, else India.
+
+   The links remember the choice and reload the page in the other version, on phones and computers alike. */
+(function () {
+  var D = document, root = D.documentElement, DAYS_180 = 180 * 24 * 60 * 60;
+  function saved() {
+    try { var m = /(?:^|;\s*)tc_(india|uae)=1/.exec(D.cookie || ''); if (m) return m[1] === 'uae' ? 'ae' : 'in'; } catch (e) {}
+    try { var l = localStorage.getItem('tc-region'); if (l === 'ae' || l === 'in') return l; } catch (e) {}
+    return '';
+  }
+  function byTimeZone() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Dubai' ? 'ae' : 'in'; } catch (e) { return 'in'; }
+  }
+  function remember(r) {
+    var end = '; path=/; samesite=lax' + (location.protocol === 'https:' ? '; secure' : '');
+    try {
+      D.cookie = (r === 'ae' ? 'tc_uae' : 'tc_india') + '=1; max-age=' + DAYS_180 + end;
+      D.cookie = (r === 'ae' ? 'tc_india' : 'tc_uae') + '=; max-age=0' + end;
+    } catch (e) {}
+    try { localStorage.setItem('tc-region', r); } catch (e) {}
+  }
+  var q = '';
+  try { q = new URLSearchParams(location.search).get('region') || ''; } catch (e) {}
+  var server = root.getAttribute('data-region');
+  var region = (q === 'ae' || q === 'in') ? q : (saved() || ((server === 'ae' || server === 'in') ? server : byTimeZone()));
+  root.setAttribute('data-region', region);
+
+  /* "See our UAE page" / "See our India page": remember the choice and open the page again in that version */
+  D.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-set-region]');
+    if (!a) return;
+    var r = a.getAttribute('data-set-region') === 'ae' ? 'ae' : 'in';
+    e.preventDefault();
+    remember(r);
+    root.setAttribute('data-region', r);
+    var framed = true;
+    try { framed = window.self !== window.top; } catch (x) {}
+    if (framed) { location.reload(); return; }   // a preview frame: keep its address exactly as it is
+    var url = location.href;
+    try { var u = new URL(location.href); u.searchParams.delete('region'); u.hash = ''; url = u.href; } catch (x) {}
+    location.replace(url);
+  });
+
+  window.tcRegion = { get: function () { return root.getAttribute('data-region') === 'ae' ? 'ae' : 'in'; } };
+})();

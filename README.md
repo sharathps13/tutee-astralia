@@ -174,7 +174,7 @@ The CSS is the `<style id="mx6">` block before `</head>`; the JS is in the "phon
 | FAQ | Topic chips and a short list; the answer and the Quick Answers slide up in a sheet |
 | Book a call | The chat fills the screen |
 
-### Live news band and fixes (December 2026)
+### Live news band, India / UAE switch and fixes (December 2026)
 
 - **Live news band:** the old "What's new down under" section is now a slim ticker after Why Australia, like the
   Singapore page: a red "LIVE · Australia study news" pill and headlines that glide sideways (pause on hover,
@@ -184,6 +184,12 @@ The CSS is the `<style id="mx6">` block before `</head>`; the JS is in the "phon
   10 minutes in the browser, 15 at Netlify's CDN). No keys and no environment variables. If it can't be reached the
   band shows links to Home Affairs, Study Australia and the Department of Education. Inside the Claude preview the
   band reads the artifact's `news` collection instead.
+- **India / UAE switch** (as on the Ireland page): "In the UAE? See our UAE page" on the India version and
+  "Not in the UAE? See our India page" on the UAE version, in the footer under "We reply within one working day"
+  and in the menu (computer and phone). The link remembers the choice in a cookie (`tc_uae` or `tc_india`,
+  180 days) and reloads the page in that version. **`assets/js/region-boot.js`** (in `<head>`, before the first
+  paint) picks the version: `?region=` in the address, then that cookie, then the country from the edge function,
+  then a Dubai time zone, else India. `netlify/edge-functions/region.js` reads the same cookie before the country.
 - **Why Australia and Postcards on phones:** a row of tabs (numbers / photos) above one steady card; tapping a tab
   opens that item in the card, and nothing moves under the finger. The postcard card also swipes to the next place.
 - **Services:** a service opens only on click (no hover-to-open); a click outside, the close button or Escape
