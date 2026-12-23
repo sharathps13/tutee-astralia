@@ -89,6 +89,7 @@ open(0);
  function build(){if(mw||!PW.matches)return;mw=document.createElement('div');mw.className='mx-wx';
   mw.innerHTML='<div class="mx-wxt" role="tablist" aria-label="Why Australia in four numbers">'+F.map(function(f,i){return '<button type="button" role="tab" id="mxwt'+i+'" aria-controls="mxwp" style="--c:'+f.c+'"><b>'+f.n+(f.u?'<small>'+f.u+'</small>':'')+'</b><span>'+f.t+'</span></button>'}).join('')+'</div><div class="mx-wxp" id="mxwp" role="tabpanel"></div>';
   root.appendChild(mw);root.classList.add('mx-wxon');
+  (function(){var p=$('.mx-wxp',mw),x0=0,y0=0,t0=0;p.style.touchAction='pan-y';p.addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});p.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.3&&Date.now()-t0<700)mshow((mi+(dx<0?1:3))%4)},{passive:true})})();
   $$('.mx-wxt button',mw).forEach(function(b,k){b.addEventListener('click',function(){if(k!==mi)mshow(k)});
    b.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?(k+1)%4:e.key==='ArrowLeft'?(k+3)%4:-1;if(n<0)return;e.preventDefault();mshow(n);$$('.mx-wxt button',mw)[n].focus()})});
   mshow(0)}
@@ -1499,7 +1500,9 @@ function setup(){if(!PH.matches)return;ledes();
 
  /* 6. pathway: a vertical timeline; tap a stage to open it (stages are rebuilt when the route changes) */
  var pw=$('#pw');if(pw&&!pw._tl){pw._tl=1;pw.classList.add('pw-tl');pw.addEventListener('click',function(e){var c=e.target.closest('.hz-card');if(!c||e.target.closest('a'))return;var was=c.classList.contains('open');$$('.hz-card.open',pw).forEach(function(x){x.classList.remove('open')});if(!was)c.classList.add('open')});
-  var tr=$('#hzT');function first(){var c=$('.hz-s .hz-card',pw);if(c&&!$('.hz-card.open',pw))c.classList.add('open')}first();if(tr)new MutationObserver(first).observe(tr,{childList:true})}
+  var tr=$('#hzT');function first(){var c=$('.hz-s .hz-card',pw);if(c&&!$('.hz-card.open',pw))c.classList.add('open')}first();if(tr)new MutationObserver(first).observe(tr,{childList:true});
+  var fq=0;function fill(){fq=0;if(!PH.matches)return;var t=$('#hzT');if(!t)return;var lim=innerHeight*.62,top=t.getBoundingClientRect().top,f0=null,last=null;$$('.hz-s',t).forEach(function(sec){var c=$('.hz-ct',sec);if(!c)return;var r=c.getBoundingClientRect(),y=r.top+r.height/2;if(f0==null)f0=y;sec.classList.toggle('mx-fill',y<lim);last=y});if(f0==null)return;var end=Math.min(Math.max(lim,f0),last);t.style.setProperty('--mxt',(f0-top)+'px');t.style.setProperty('--mxp',Math.max(0,end-f0)+'px')}
+  addEventListener('scroll',function(){if(!fq)fq=requestAnimationFrame(fill)},{passive:true});addEventListener('resize',fill);if(tr)new MutationObserver(fill).observe(tr,{childList:true});fill()}
 
  /* 7. intake: a countdown to day one and a deadline checklist (the pass and board stay on bigger screens) */
  var itk=$('#itk');if(itk&&!itk._mx){var seg=$('.dp-seg',itk),grid=$('.dp-grid',itk);if(seg&&grid){itk._mx=1;grid.parentNode.insertBefore(seg,grid);var dnt=$('.dp-note',itk);if(dnt)grid.parentNode.insertBefore(dnt,grid);

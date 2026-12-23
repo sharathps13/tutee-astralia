@@ -196,6 +196,12 @@ The CSS is the `<style id="mx6">` block before `</head>`; the JS is in the "phon
   closes it.
 - **The route on phones:** the five-step stepper is built whenever the phone layout is on, so it also appears when
   the page loads wide and is then narrowed.
+- **Footer colours:** the footer keeps the Singapore layout but now uses the page's own colours (night ink
+  background, bone text, saffron accents and buttons, the logo on a cream card).
+- **Spacing:** less space between sections (desktop padding about two thirds of before; on phones sections no
+  longer stretch to a full screen each).
+- **Phones:** the Why Australia card also swipes to the next / previous number; on the pathway timeline each
+  stage's circle fills (and the line with it) as it scrolls past, and empties again when scrolling back up.
 - **Exit card:** only on desktop, only when the pointer moves up and out through the top of the browser window
   (towards the tabs or the close button). Never on phones or tablets, never when switching back to the tab, never
   inside a preview frame; once per visit.
