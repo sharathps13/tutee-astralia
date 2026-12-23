@@ -202,6 +202,9 @@ The CSS is the `<style id="mx6">` block before `</head>`; the JS is in the "phon
   longer stretch to a full screen each).
 - **Phones:** the Why Australia card also swipes to the next / previous number; on the pathway timeline each
   stage's circle fills (and the line with it) as it scrolls past, and empties again when scrolling back up.
+- **Phone hero and menu:** the hero is the "magazine cover" (headline on top, place thumbnails, one glass panel
+  with the intro, main button and four numbers); the phone menu uses the UK page's layout (a "Free evaluation"
+  bar, two-column section cards with icon, number and one line, the India / UAE line, Call / Email / WhatsApp).
 - **Exit card:** only on desktop, only when the pointer moves up and out through the top of the browser window
   (towards the tabs or the close button). Never on phones or tablets, never when switching back to the tab, never
   inside a preview frame; once per visit.

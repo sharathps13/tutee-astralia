@@ -1353,7 +1353,7 @@ setInterval(function(){if(!D.hidden){stamp();$$('time[datetime]',grid).forEach(f
    touch-first copy, pathway swipe hint ---- */
 (function(){
 var WA='https://wa.me/'+TCRG.wa,phone=matchMedia('(max-width:767px)'),coarse=matchMedia('(pointer:coarse)').matches;
-var mk=($('.hb-mark')||{}).getAttribute?$('.hb-mark').getAttribute('src'):'mark.png';
+var mk=($('.hb-mark')||{}).getAttribute?$('.hb-mark').getAttribute('src'):'mark-c.png';
 /* 1. bottom action bar: shows once the hero has scrolled away, hides again when the booking section is on screen */
 var bar=D.createElement('div');bar.className='mbar';bar.id='mbar';bar.setAttribute('aria-hidden','true');
 bar.innerHTML='<button type="button" class="mb-ai" aria-label="Ask Tutee AI"><img src="'+mk+'" alt="" width="36" height="36"><b>Tutee AI</b></button>'+
@@ -1378,6 +1378,24 @@ var ml=$('.mn-l');if(ml){var cta=D.createElement('div');cta.className='mn-cta';
  var ct=D.createElement('div');ct.className='mn-ctc';ct.innerHTML='<a href="tel:'+TCRG.telHref+'">'+TCRG.tel+'</a><a href="mailto:info@tuteeconnect.com">info@tuteeconnect.com</a><p class="mn-rg"><span data-r="in"><img src="assets/img/flags/ae.svg" alt="" width="22" height="22" loading="lazy">In the UAE? <a href="?region=ae" data-set-region="ae">See our UAE page</a></span><span data-r="ae"><img src="assets/img/flags/in.svg" alt="" width="22" height="22" loading="lazy">Not in the UAE? <a href="?region=in" data-set-region="in">See our India page</a></span></p>';cta.parentNode.insertBefore(ct,cta.nextSibling);
  $('[data-mn-ai]',cta).addEventListener('click',function(){var b=$('#ilMenu');if(b&&b.getAttribute('aria-expanded')==='true')b.click();setTimeout(function(){window.TuteeAI&&TuteeAI.open()},350)});
  $('.c1',cta).addEventListener('click',function(){var b=$('#ilMenu');if(b&&b.getAttribute('aria-expanded')==='true')setTimeout(function(){b.getAttribute('aria-expanded')==='true'&&b.click()},50)})}
+/* 2a. phone menu: the UK page's layout (a call-to-action bar, two-column cards with icon, number and one line,
+   the India / UAE line, and Call / Email / WhatsApp) */
+(function(){var mn=$('#menu'),inn=mn&&$('.mn-in',mn);if(!inn||$('.mx-mn',mn))return;
+ var I={send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',city:'<path d="M3 21h18M5 21V8l6-4v17M19 21V11l-8-3"/>',match:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',route:'<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/>',path:'<path d="M4 20 10 4l4 10 2-4 4 10"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',cap:'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>',chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',facts:'<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>',faq:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/>',phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',wa:'<path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/>'};
+ function ic(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>'}
+ var L=[['places','Destinations','Six postcards from Australia','pin'],['why','Why Australia','Four numbers that matter','star'],['cities','Cities','Eight cities, live clocks','city'],['match','City match','Find the city that fits you','match'],['services','Services','Nine services, one team','grid'],['route','The route','Five steps, home to campus','route'],['pathway','Pathway to PR','From student visa to PR','path'],['intake','Intakes','Feb, Jul and Nov deadlines','cal'],['unis','Universities','QS top eight and loans','cap'],['stories','Stories','What our students say','chat'],['glance','Key facts','2027 figures at a glance','facts'],['faq','FAQ','Visa, money, work, life','faq']];
+ var rg=$('.mn-ctc .mn-rg',inn)||$('.mn-r .mn-rg',inn);
+ var box=D.createElement('div');box.className='mx-mn';box.innerHTML=('<p class="mx-mnk">Menu</p><a class="mx-mncta" href="#book-call" data-s="book"><i>'+ic('send')+'</i><span><b>Free evaluation</b><small>Book your consultation</small></span><em>→</em></a>'+
+  '<nav class="mx-mng" aria-label="Sections">'+L.map(function(x,i){return '<a href="#'+x[0]+'" data-s="'+x[0]+'"><span class="t"><i>'+ic(x[3])+'</i><b>'+x[1]+'</b></span><span class="n">'+String(i+1).padStart(2,'0')+'</span><small>'+x[2]+'</small></a>'}).join('')+'</nav>'+
+  (rg?rg.outerHTML:'')+
+  '<div class="mx-mnc"><a href="tel:'+TCRG.telHref+'"><i>'+ic('phone')+'</i>Call</a><a href="mailto:info@tuteeconnect.com"><i>'+ic('mail')+'</i>Email</a><a class="wa" href="'+WA+'" target="_blank" rel="noopener"><i>'+ic('wa')+'</i>WhatsApp</a></div>');
+ inn.insertBefore(box,inn.firstChild);
+ function sync(){mn.classList.toggle('mx-mnon',phone.matches)}sync();if(phone.addEventListener)phone.addEventListener('change',sync);
+ /* a tap on a card or the bar closes the menu (the page scrolls to the section as before) */
+ box.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var b=$('#ilMenu');if(b&&b.getAttribute('aria-expanded')==='true')setTimeout(function(){b.getAttribute('aria-expanded')==='true'&&b.click()},50)});
+ /* the section on screen is marked, like the old list */
+ var cur=function(){var y=innerHeight*.4,best=null;L.forEach(function(x){var el=D.getElementById(x[0]);if(el&&el.getBoundingClientRect().top<y)best=x[0]});$$('.mx-mng a',box).forEach(function(a){a.classList.toggle('on',a.dataset.s===best)})};
+ new MutationObserver(cur).observe(mn,{attributes:true,attributeFilter:['class','aria-hidden']})})();
 /* 2b. short landscape screens: the floating AI orb would sit on the content, so Tutee AI moves into the top bar */
 var mb=$('#ilMenu');if(mb){var ai=D.createElement('button');ai.type='button';ai.className='il-ai';ai.setAttribute('aria-label','Ask Tutee AI');ai.innerHTML='<img src="'+mk+'" alt="" width="28" height="28"><span>AI</span>';mb.parentNode.insertBefore(ai,mb);ai.addEventListener('click',function(){window.TuteeAI&&TuteeAI.open()})}
 /* 3. touch copy: say "tap"/"swipe" where the desktop copy says "hover"/"cursor" */
@@ -1471,6 +1489,8 @@ function setup(){if(!PH.matches)return;ledes();
   var stats=$('.stats',copy);if(stats&&!stats._mq){stats._mq=1;var kids=[].slice.call(stats.children),trk=mk('div','hx-mq');kids.forEach(function(k){trk.appendChild(k)});var cl=kids.map(function(k){var c=k.cloneNode(true);c.setAttribute('aria-hidden','true');trk.appendChild(c);return c});stats.appendChild(trk);stats.classList.add('hx-ticker');
    function sync(){kids.forEach(function(k,i){cl[i].innerHTML=k.innerHTML})}setTimeout(sync,2500);setTimeout(sync,5000)}
   var up=mk('a','hx-up','<span>Explore</span><i></i><i></i>');up.href='#places';hero.appendChild(up);
+  /* magazine cover: thumbnails and one glass panel (intro, main button, the four numbers) at the bottom */
+  if(!copy._mx){copy._mx=1;hero.classList.add('mx-cover');var hp=mk('div','mx-hp');['.lede','.acts','.stats'].forEach(function(q){var e=$(q,copy);if(e)hp.appendChild(e)});copy.appendChild(hp);if(th)copy.insertBefore(th,hp)}
   var rot=$('#rot');function split(b){if(b._sp)return;b._sp=1;var t=b.textContent;b.setAttribute('aria-label',t);b.innerHTML=t.split('').map(function(ch,i){return '<span aria-hidden="true" style="--i:'+i+'">'+esc(ch)+'</span>'}).join('')}
   if(rot){$$('b',rot).forEach(split);new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(nd){if(nd.tagName==='B')split(nd)})})}).observe(rot,{childList:true})}}}
 
