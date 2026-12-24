@@ -49,4 +49,11 @@
   });
 
   window.tcRegion = { get: function () { return root.getAttribute('data-region') === 'ae' ? 'ae' : 'in'; } };
+
+  /* While the page's script sets the sections up, they stay hidden behind the intro curtain, so nothing jumps on
+     screen as they take their final shape: tc-hx holds the hero on phones until it is built, tc-boot holds the
+     sections below it until the script has finished (index.js removes both; the curtain itself waits for the
+     script, as it always has). The timer matches the curtain's own 2.6 s, in case the script is slow or fails. */
+  root.classList.add('tc-boot', 'tc-hx');
+  setTimeout(function () { root.classList.remove('tc-boot', 'tc-hx'); }, 2600);
 })();

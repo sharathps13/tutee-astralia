@@ -209,6 +209,28 @@ The CSS is the `<style id="mx6">` block before `</head>`; the JS is in the "phon
   (towards the tabs or the close button). Never on phones or tablets, never when switching back to the tab, never
   inside a preview frame; once per visit.
 
+### Speed and smoothness (24 December 2026)
+
+Nothing on screen changed; the same layout was checked element by element at phone, tablet, 4:3, 16:10, 16:9 and
+5:4 sizes.
+- **Start-up in short pieces:** `index.js` / `index_au.js` used to set every section up in one go (well over a
+  second on a mid-range phone, during which the page could not scroll or respond). The start-up now runs the same
+  steps in the same order in slices of about 10 ms, letting the browser paint and respond between them; the hero
+  (and the lite-mode switch it reads) is set up first because it shares nothing with the other sections. The
+  steps are generated: the readable source sits in each function as before, and the queue wrapper is the
+  `__tcQ.push(function(){ ... })` lines. The intro curtain still lifts only when every section is ready.
+- **Nothing jumps while it starts:** `assets/js/region-boot.js` adds two classes to `<html>` before the first
+  paint: `tc-hx` keeps the phone hero hidden until it has its final shape, `tc-boot` keeps the sections below it
+  hidden until the start-up has finished (both behind the curtain; a 2.6 s timer clears them if the script fails).
+- **Pictures:** the next hero photo loads while the current one shows instead of all five at once; the place
+  thumbnails use the small `-m` copies and load right after the hero is painted; the city photos still load as
+  the city story comes near. `logo.png`, `mark.png` and `mark-c.png` were recompressed without changing a pixel.
+- **Smoother frames:** the route's flight path is worked out from its curve instead of about 750 slow browser
+  measurements; the departure board no longer forces a full style update for every flipping tile; a `body:has()`
+  rule that made the browser recheck the whole page after every text change is now a class on `<body>`
+  (`sb-board-open`); the hero's frame loop sleeps while the hero is off screen; animations that loop forever pause
+  while their section is off screen; two scroll handlers no longer re-read the scroll position after writing styles.
+
 Don't run the old `_tooling` builders for Australia (`assemble.py australia`,
 `build_unipage.py australia`): they would overwrite `index.html` and
 `universities.html` with the previous design.
