@@ -231,6 +231,21 @@ Nothing on screen changed; the same layout was checked element by element at pho
   (`sb-board-open`); the hero's frame loop sleeps while the hero is off screen; animations that loop forever pause
   while their section is off screen; two scroll handlers no longer re-read the scroll position after writing styles.
 
+### University shortlist (28 December 2026)
+
+Copied from the Ireland page's directory (irelandtutee.netlify.app/universities), in this site's colours.
+- **University Explorer (`universities.html` / `universities.js`):** every card has a **Shortlist** button next
+  to "Full breakdown" (shortlisted cards get a saffron border); the details panel has "Add to My Shortlist", and
+  the comparison table a "Your shortlist" row; "Get advice on these options" also shortlists the universities
+  being compared. A saffron tray at the bottom shows the count, "Added: <name>" for a moment, a clear button and
+  **Book Free Consultation**, which goes to the main page's booking section. The compare bar moves up above it.
+- **Main page (`index.html` / `index.js`, not the scenes page):** a floating **"N shortlisted · Review & check
+  in"** button leads to the booking section (it steps aside while that section is on screen), and "Your request"
+  there lists the shortlisted universities as chips (× removes one everywhere, "+ Add universities" opens the
+  explorer). The booking chat's WhatsApp brief adds a "Shortlisted universities: …" line.
+- One list of names in the browser's localStorage (`tcShortlist`, up to 20), shared by both pages and kept in step
+  across tabs; nothing is sent anywhere until the visitor sends the WhatsApp brief.
+
 Don't run the old `_tooling` builders for Australia (`assemble.py australia`,
 `build_unipage.py australia`): they would overwrite `index.html` and
 `universities.html` with the previous design.

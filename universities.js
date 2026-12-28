@@ -34,15 +34,15 @@ function selOf(i){for(var k=0;k<uxSel.length;k++)if(uxSel[k].i===i)return uxSel[
 function freeColor(){for(var k=0;k<SC.length;k++){if(!uxSel.some(function(s){return s.c===SC[k];}))return SC[k];}return null;}
 function ring(o){var c=2*Math.PI*27;return '<div class="ux-ring"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" stroke="rgba(243,235,221,.1)"/><circle cx="32" cy="32" r="27" stroke="url(#uxg)" stroke-dasharray="'+(c*o/100).toFixed(1)+' '+c.toFixed(1)+'"/></svg><span>'+o.toFixed(1)+'</span><small>Overall</small></div>';}
 function card(u,i,n){var s=selOf(i),srt=SORTS.filter(function(x){return x[0]===uxSort;})[0],ks=[3,4,0];if(srt[2]>=0&&ks.indexOf(srt[2])<0)ks=[srt[2],3,4];
-  return '<article class="ux-card in'+(s?' sel':'')+'" tabindex="0" aria-label="'+esc(u.f)+', open full breakdown" data-i="'+i+'" style="animation-delay:'+(n*25)+'ms'+(s?';--sc:'+s.c:'')+'">'+
+  return '<article class="ux-card in'+(s?' sel':'')+(shortlist.has(u.s)?' is-on':'')+'" tabindex="0" aria-label="'+esc(u.f)+', open full breakdown" data-i="'+i+'" style="animation-delay:'+(n*25)+'ms'+(s?';--sc:'+s.c:'')+'">'+
   '<div class="ux-top"><div class="ux-rk"><b>#'+(u.au<10?'0':'')+u.au+'</b><small>in Australia<br>'+wr(u)+' world</small></div><button type="button" class="ux-add" data-add="'+i+'" aria-pressed="'+(!!s)+'"'+(!s&&uxSel.length>=3?' disabled':'')+' style="'+(s?'--sc:'+s.c:'')+'"><i aria-hidden="true">'+(s?'✓':'+')+'</i>'+(s?'Comparing':'Compare')+'</button></div>'+
   '<div class="ux-nm"><h3>'+esc(u.s)+'</h3><p>'+esc(u.c)+', '+u.st+(u.g8?' <span class="g8">Group of Eight</span>':'')+'</p></div>'+
   '<div class="ux-mid">'+ring(u.o)+'<div class="ux-bars">'+ks.map(function(k){return '<div class="'+(srt[2]===k?'hl':'')+'"><span>'+IS[k]+'</span><span class="t"><b style="--w:'+u.v[k]+'%"></b></span><em>'+u.v[k]+'</em></div>';}).join('')+'</div></div>'+
-  '<button type="button" class="ux-more" data-open="'+i+'">Full breakdown <span aria-hidden="true">→</span></button></article>';}
+  '<div class="ux-foot"><button type="button" class="ux-more" data-open="'+i+'">Full breakdown <span aria-hidden="true">→</span></button>'+pickHtml(u.s,false,n)+'</div></article>';}
 function uxRender(){var q=$('#uxQ').value.trim().toLowerCase(),srt=SORTS.filter(function(x){return x[0]===uxSort;})[0];
   uxList=UD.map(function(u,i){return i;}).filter(function(i){var u=UD[i];return (uxCity==='all'||u.k===uxCity)&&(!uxG8||u.g8)&&(!q||(u.s+' '+u.f+' '+u.c+' '+u.st).toLowerCase().indexOf(q)>-1);});
   if(srt[2]>=0)uxList.sort(function(a,b){return UD[b].v[srt[2]]-UD[a].v[srt[2]]||a-b;});
-  $('#uxGrid').innerHTML=uxList.length?uxList.map(function(i,n){return card(UD[i],i,n);}).join(''):'<p class="ux-empty">No universities match. Try another city or clear the search.</p>';
+  $('#uxGrid').innerHTML=uxList.length?uxList.map(function(i,n){return card(UD[i],i,n);}).join(''):'<p class="ux-empty">No universities match. Try another city or clear the search.</p>';slWatch();
   $('#uxCount').textContent=uxList.length+' of '+UD.length+' universities'+(srt[2]>=0?' · sorted by '+srt[1].toLowerCase():'');}
 function uxTray(){var t=$('#uxTray');t.classList.toggle('on',uxSel.length>0);
   var h=uxSel.map(function(s){return '<span class="ux-slot" style="--sc:'+s.c+'"><i></i><span class="nm">'+esc(UD[s.i].s)+'</span><button type="button" data-rm="'+s.i+'" aria-label="Remove '+esc(UD[s.i].s)+'">×</button></span>';}).join('');
@@ -67,7 +67,7 @@ function openUni(i,keep){uxCur=i;var u=UD[i],s=selOf(i),cg=(UCG[u.k]||UCG.region
    '<div class="ux-db"><div class="ux-kpis"><div class="ux-kpi"><b>'+u.o.toFixed(1)+'</b><small>Overall QS score</small></div><div class="ux-kpi"><b>'+u.v[3]+'</b><small>Employer reputation</small></div><div class="ux-kpi"><b>'+above+'/9</b><small>indicators above the Australian median</small></div></div>'+
    '<div class="ux-sec"><h4>Indicator profile</h4>'+radar([{v:u.v,c:'#7FB2FF',n:u.s}],360)+'</div>'+
    '<div class="ux-sec"><h4>Breakdown vs Australian median</h4><div class="ux-ind">'+LENS.map(function(L){return '<div class="ux-lens"><b>'+L[0]+'</b>'+L[1].map(function(k){var df=u.v[k]-MED[k];return '<div class="row"><span>'+IL[k]+'</span><span class="t"><b style="--w:'+u.v[k]+'%"></b><i style="--m:'+MED[k]+'%" title="Australian median"></i></span><em>'+u.v[k]+'</em><span class="d '+(df>=0?'up':'dn')+'">'+(df>=0?'+':'−')+Math.abs(df).toFixed(1)+'</span></div>';}).join('')+'</div>';}).join('')+'</div><p class="ux-note" style="margin-top:10px">The white tick on each bar marks the median across these 30 universities.</p></div>'+
-   '<div class="ux-acts"><button type="button" class="btn btn-ghost" data-add="'+i+'"'+(!s&&uxSel.length>=3?' disabled':'')+'>'+(s?'✓ In comparison':'+ Add to compare')+'</button>'+(city?'<button type="button" class="btn btn-ghost" data-map="'+u.k+'">See '+city.n+' on the map</button>':'')+'<a class="btn btn-pri" href="./#book" data-book="'+i+'">Talk to us about '+esc(u.s)+' <span aria-hidden="true">→</span></a></div>'+
+   '<div class="ux-acts">'+pickHtml(u.s,true)+'<button type="button" class="btn btn-ghost" data-add="'+i+'"'+(!s&&uxSel.length>=3?' disabled':'')+'>'+(s?'✓ In comparison':'+ Add to compare')+'</button>'+(city?'<button type="button" class="btn btn-ghost" data-map="'+u.k+'">See '+city.n+' on the map</button>':'')+'<a class="btn btn-pri" href="./#book" data-book="'+i+'">Talk to us about '+esc(u.s)+' <span aria-hidden="true">→</span></a></div>'+
    '<p class="ux-note">Source: QS World University Rankings 2027 (published 18 June 2026). Indicator scores are out of 100. Rankings are one input; we match you on course, budget and goals.</p></div>';
   d.hidden=false;lock(true);if(!keep)d.scrollTop=0;var x=$('.x',d);if(x&&!keep)x.focus();}
 function closeAll(){$('#uxDrawer').hidden=true;$('#uxModal').hidden=true;lock(false);uxCur=-1;$('#uxTip').hidden=true;if(uxLastFocus&&uxLastFocus.focus)uxLastFocus.focus();}
@@ -85,7 +85,7 @@ function openCmp(){if(uxSel.length<2){closeAll();return;}var m=$('#uxModal'),S=u
    '<tr><th scope="row">QS world rank</th>'+S.map(function(s){return '<td><div class="ux-cell'+(s===S[bo]?' win':'')+'"><em>'+s.u.w+(s===S[bo]?' <span class="best">Best</span>':'')+'</em></div></td>';}).join('')+'</tr>'+
    '<tr><th scope="row">Overall score</th>'+S.map(function(s){return '<td><div class="ux-cell'+(s===S[bo]?' win':'')+'" style="--sc:'+s.c+'"><em>'+s.u.o.toFixed(1)+'</em><span class="t"><b style="--w:'+s.u.o+'%"></b></span></div></td>';}).join('')+'</tr>'+
    LENS.map(function(L){return '<tr class="grp"><th colspan="'+(S.length+1)+'">'+L[0]+'</th></tr>'+L[1].map(function(k){var bw=bests(k);return '<tr><th scope="row">'+IL[k]+'</th>'+S.map(function(s,j){return '<td><div class="ux-cell'+(bw.indexOf(j)>-1?' win':'')+'" style="--sc:'+s.c+'"><em>'+s.u.v[k]+(bw.indexOf(j)>-1?' <span class="best">Best</span>':'')+'</em><span class="t"><b style="--w:'+s.u.v[k]+'%"></b></span></div></td>';}).join('')+'</tr>';}).join('');}).join('')+
-   '<tr><th scope="row">Location</th>'+S.map(function(s){return '<td>'+esc(s.u.c)+', '+s.u.st+'</td>';}).join('')+'</tr><tr><th scope="row">Group of Eight</th>'+S.map(function(s){return '<td>'+(s.u.g8?'Yes':'No')+'</td>';}).join('')+'</tr>'+
+   '<tr><th scope="row">Location</th>'+S.map(function(s){return '<td>'+esc(s.u.c)+', '+s.u.st+'</td>';}).join('')+'</tr><tr><th scope="row">Group of Eight</th>'+S.map(function(s){return '<td>'+(s.u.g8?'Yes':'No')+'</td>';}).join('')+'</tr>'+'<tr class="sl-row"><th scope="row">Your shortlist</th>'+S.map(function(s){return '<td>'+pickHtml(s.u.s,false)+'</td>';}).join('')+'</tr>'+
    '</tbody></table><p class="ux-note" style="margin-top:12px">Source: QS World University Rankings 2027. "Best" marks the highest score in each row; no badge means a tie across all.</p><div class="ux-acts" style="margin-top:16px"><a class="btn btn-pri" href="./#book" data-bookc="1">Get advice on these options <span aria-hidden="true">→</span></a></div></div></div>';
   m.hidden=false;lock(true);$('.x',m).focus();}
 /* events */
@@ -93,22 +93,69 @@ $('#uxCity').addEventListener('click',function(e){var b=e.target.closest('button
 $('#uxG8').addEventListener('click',function(){uxG8=!uxG8;this.setAttribute('aria-pressed',String(uxG8));uxRender();});
 $('#uxSort').addEventListener('change',function(){uxSort=this.value;uxRender();});
 $('#uxQ').addEventListener('input',uxRender);
-$('#uxGrid').addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(a){e.stopPropagation();toggleSel(+a.dataset.add);return;}var c=e.target.closest('.ux-card');if(c)openUni(+c.dataset.i);});
+$('#uxGrid').addEventListener('click',function(e){var p=e.target.closest('[data-pick]');if(p){e.stopPropagation();shortlist.toggle(p.getAttribute('data-pick'));return;}var a=e.target.closest('[data-add]');if(a){e.stopPropagation();toggleSel(+a.dataset.add);return;}var c=e.target.closest('.ux-card');if(c)openUni(+c.dataset.i);});
 $('#uxGrid').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('ux-card')){e.preventDefault();openUni(+e.target.dataset.i);}});
 if(FINE)$('#uxGrid').addEventListener('pointermove',function(e){var c=e.target.closest('.ux-card');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});
 $('#uxSlots').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(b)toggleSel(+b.dataset.rm);});
 $('#uxGo').addEventListener('click',openCmp);
-function modalClick(e){var t=e.target;if(t.closest('[data-close]')){closeAll();return;}var st=t.closest('[data-step]');if(st){var p=uxList.indexOf(uxCur)+(+st.dataset.step);if(p>=0&&p<uxList.length)openUni(uxList[p],true);return;}
+function modalClick(e){var t=e.target;var pk=t.closest('[data-pick]');if(pk){shortlist.toggle(pk.getAttribute('data-pick'));return;}if(t.closest('[data-close]')){closeAll();return;}var st=t.closest('[data-step]');if(st){var p=uxList.indexOf(uxCur)+(+st.dataset.step);if(p>=0&&p<uxList.length)openUni(uxList[p],true);return;}
   var a=t.closest('[data-add]');if(a){toggleSel(+a.dataset.add);return;}var rm=t.closest('[data-rm]');if(rm){toggleSel(+rm.dataset.rm);return;}
   var mp=t.closest('[data-map]');if(mp){var k=mp.dataset.map;closeAll();goMain('./?city='+k+'#cities','Back to the map','Flying you to '+(CN2[k]||'the city')+'…');return;}
   var bk=t.closest('[data-book]');if(bk){e.preventDefault();var u=UD[+bk.dataset.book];closeAll();goMain('./?uni='+encodeURIComponent(u.f)+'&ucity='+encodeURIComponent(u.c)+'#book','Free consultation','Taking you to the booking form…');return;}
-  if(t.closest('[data-bookc]')){e.preventDefault();var nm=uxSel.map(function(s){return UD[s.i].f;}).join(', ');closeAll();goMain('./?cmp='+encodeURIComponent(nm)+'#book','Free consultation','Taking you to the booking form…');}}
+  if(t.closest('[data-bookc]')){e.preventDefault();var nm=uxSel.map(function(s){return UD[s.i].f;}).join(', ');uxSel.forEach(function(s){shortlist.add(UD[s.i].s);});closeAll();goMain('./?cmp='+encodeURIComponent(nm)+'#book','Free consultation','Taking you to the booking form…');}}
 $('#uxDrawer').addEventListener('click',modalClick);$('#uxModal').addEventListener('click',modalClick);$('#uxScrim').addEventListener('click',closeAll);
 addEventListener('keydown',function(e){if(e.key==='Escape'&&(!$('#uxDrawer').hidden||!$('#uxModal').hidden))closeAll();});
 var tip=$('#uxTip');
 document.addEventListener('pointerover',function(e){var h=e.target.closest&&e.target.closest('[data-tip]');if(!h){tip.hidden=true;return;}var p=h.getAttribute('data-tip').split('|');tip.innerHTML='<b>'+esc(p[0])+'</b>'+esc(p[1])+': '+esc(p[2]);tip.hidden=false;});
 document.addEventListener('pointermove',function(e){if(tip.hidden)return;tip.style.left=Math.min(innerWidth-250,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';});
 document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="uxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8B6FF"/><stop offset=".6" stop-color="#7FB2FF"/><stop offset="1" stop-color="#E8735A"/></linearGradient></defs></svg>');
+/* ---- University shortlist, as on irelandtutee.netlify.app/universities: one list of names in localStorage
+   (tcShortlist), shared by the explorer's cards, details, comparison and tray, and by the main page's floating
+   button and booking chips. Every change goes through here so they stay in step; other tabs (the explorer opens
+   in its own tab) follow through the storage event. Listeners get (list, namesJustAdded). ---- */
+var shortlist=(function(){var KEY='tcShortlist',MAX=20,fns=[];
+ function clean(l){return Array.isArray(l)?l.filter(function(x){return typeof x==='string'&&x&&x.length<200;}).slice(0,MAX):[];}
+ function load(){try{return clean(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch(e){return [];}}
+ var list=load();
+ function emit(before){var added=list.filter(function(n){return before.indexOf(n)<0;}),gone=before.filter(function(n){return list.indexOf(n)<0;});if(!added.length&&!gone.length)return;fns.forEach(function(fn){fn(list.slice(),added);});}
+ function save(next){var before=list;list=clean(next);try{if(list.length)localStorage.setItem(KEY,JSON.stringify(list));else localStorage.removeItem(KEY);}catch(e){/* storage off: this page still works */}emit(before);}
+ addEventListener('storage',function(e){if(e.key!==KEY&&e.key!==null)return;var before=list;list=load();emit(before);});
+ return {all:function(){return list.slice();},has:function(n){return list.indexOf(n)>-1;},
+  add:function(n){if(list.indexOf(n)<0)save(list.concat([n]));},remove:function(n){save(list.filter(function(x){return x!==n;}));},
+  toggle:function(n){if(list.indexOf(n)>-1)this.remove(n);else this.add(n);},clear:function(){save([]);},onChange:function(fn){fns.push(fn);}};})();
+function slShort(n){return String(n).split(/,| - /)[0];}
+function slIcon(id){return '<svg aria-hidden="true"><use href="#sl-'+id+'"/></svg>';}
+/* restart a notice animation (clearing an earlier one, whose rule would otherwise win) */
+function slReplay(el,cls){el.classList.remove('is-enter','is-bump','is-flip','is-settle');void el.offsetWidth;el.classList.add(cls);}
+/* The floating shortlist (main page) and the explorer's tray announce changes the same way: a pop, a flipping
+   count and a ripple on every add, the label reading "Added: <name>" for a moment, a small settle on a removal,
+   and a soft glow every ~10 s until the visitor first clicks it. Returns the function to call with (list, added). */
+function slNotice(box,countEl,paintLabel,entrance){var last=-1,timer=null,seen=false;
+ try{seen=sessionStorage.getItem('tc_au_sl_seen')==='1';}catch(e){}
+ box.addEventListener('click',function(){seen=true;box.classList.remove('is-idle');try{sessionStorage.setItem('tc_au_sl_seen','1');}catch(e){}});
+ return function(list,added){var n=list.length,name=added&&added.length?added[added.length-1]:'',appearing=n>0&&last<=0;
+  countEl.textContent=n;box.classList.toggle('is-idle',n>0&&!seen&&!SLRM);clearTimeout(timer);
+  paintLabel(n,name);if(name)timer=setTimeout(function(){paintLabel(n,'');},2500);
+  if(!SLRM){if(appearing&&entrance)slReplay(box,'is-enter');else if(name&&last>0){slReplay(box,'is-bump');slReplay(countEl,'is-flip');}else if(n&&n<last)slReplay(countEl,'is-settle');}
+  last=n;};}
+var SLSPRITE='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sl-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol><symbol id="sl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="sl-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="sl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol></svg>';
+var SLRM=RM;
+function pickLabel(on,lg){return on?'Shortlisted':(lg?'Add to My Shortlist':'Shortlist');}
+function pickHtml(name,lg,n){var on=shortlist.has(name);return '<button type="button" class="ux-pick'+(lg?' ux-pick--lg':'')+'" data-pick="'+esc(name)+'" aria-pressed="'+on+'" aria-label="Shortlist '+esc(name)+'"'+(n!=null?' style="--i:'+(n%12)+'"':'')+'><i>'+slIcon(on?'check':'plus')+'</i>'+pickLabel(on,lg)+'</button>';}
+/* only buttons whose state changed are redrawn, so the others' attention cue keeps its rhythm */
+function paintPick(b){var on=shortlist.has(b.getAttribute('data-pick'));if(b.getAttribute('aria-pressed')===String(on))return;b.setAttribute('aria-pressed',on);b.innerHTML='<i>'+slIcon(on?'check':'plus')+'</i>'+pickLabel(on,b.classList.contains('ux-pick--lg'));var c=b.closest('.ux-card');if(c)c.classList.toggle('is-on',on);}
+document.body.insertAdjacentHTML('beforeend',SLSPRITE+'<div class="sl-tray" id="slTray" inert><span class="sl-tray__count" id="slCount">0</span><div class="sl-tray__names" id="slNames" aria-live="polite"><small>0 universities shortlisted</small></div><button type="button" class="sl-tray__clear" id="slClear" aria-label="Clear shortlist">'+slIcon('x')+'</button><button type="button" class="sl-tray__go" id="slGo">Book Free Consultation '+slIcon('arrow')+'</button></div>');
+var slTray=$('#slTray'),slNames=$('#slNames');
+var slCue=slNotice(slTray,$('#slCount'),function(n,added){var L=shortlist.all();slNames.innerHTML=(added?'<span class="sl-tray__added">Added: '+esc(slShort(added))+'</span>':esc(L.slice(-2).join(', '))+(n>2?' +'+(n-2)+' more':''))+'<small>'+n+(n===1?' university':' universities')+' shortlisted</small>';},false);
+function slPaint(added){var n=shortlist.all().length;slTray.classList.toggle('is-on',n>0);if(n)slTray.removeAttribute('inert');else slTray.setAttribute('inert','');document.body.classList.toggle('has-sl',n>0);slCue(shortlist.all(),added||[]);}
+$('#slClear').addEventListener('click',function(){shortlist.clear();});
+/* the shortlist is already saved: the main page's booking section shows it */
+$('#slGo').addEventListener('click',function(){goMain('./#book-call','Free consultation','Taking you to the booking form…');});
+shortlist.onChange(function(list,added){$$('[data-pick]').forEach(paintPick);slPaint(added);});
+/* the attention cue pauses on cards that are off screen */
+var slIO='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-off',!e.isIntersecting);});}):null;
+function slWatch(){if(!slIO)return;slIO.disconnect();$$('#uxGrid .ux-card').forEach(function(c){slIO.observe(c);});}
+slPaint([]);
 uxRender();uxTray();
 
 

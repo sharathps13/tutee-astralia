@@ -1981,3 +1981,69 @@ __tcRun();
   new IntersectionObserver(function(es){var e=es[0];if(e.isIntersecting&&e.intersectionRatio>=.5)start();band.classList.toggle('nb-off',!e.isIntersecting)},{threshold:[0,.5]}).observe(band)}else start();
  D.addEventListener('visibilitychange',function(){band.classList.toggle('nb-off',D.hidden)});
 })();
+
+/* ================= the university shortlist on the main page =================
+   The University Explorer (universities.html) lets visitors shortlist universities, as on
+   irelandtutee.netlify.app. Here the shortlist shows as a floating "N shortlisted · Review & check in" button
+   that leads to the booking section (it steps aside while that section is on screen), and as chips in
+   "Your request" there (× takes one off everywhere; "+ Add universities" opens the explorer). The booking chat's
+   WhatsApp brief lists the shortlisted universities. Not on the scenes page. */
+(function(){'use strict';
+var D=document,SLRM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(s,r){return (r||D).querySelector(s)}function $$(s,r){return [].slice.call((r||D).querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* ---- University shortlist, as on irelandtutee.netlify.app/universities: one list of names in localStorage
+   (tcShortlist), shared by the explorer's cards, details, comparison and tray, and by the main page's floating
+   button and booking chips. Every change goes through here so they stay in step; other tabs (the explorer opens
+   in its own tab) follow through the storage event. Listeners get (list, namesJustAdded). ---- */
+var shortlist=(function(){var KEY='tcShortlist',MAX=20,fns=[];
+ function clean(l){return Array.isArray(l)?l.filter(function(x){return typeof x==='string'&&x&&x.length<200;}).slice(0,MAX):[];}
+ function load(){try{return clean(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch(e){return [];}}
+ var list=load();
+ function emit(before){var added=list.filter(function(n){return before.indexOf(n)<0;}),gone=before.filter(function(n){return list.indexOf(n)<0;});if(!added.length&&!gone.length)return;fns.forEach(function(fn){fn(list.slice(),added);});}
+ function save(next){var before=list;list=clean(next);try{if(list.length)localStorage.setItem(KEY,JSON.stringify(list));else localStorage.removeItem(KEY);}catch(e){/* storage off: this page still works */}emit(before);}
+ addEventListener('storage',function(e){if(e.key!==KEY&&e.key!==null)return;var before=list;list=load();emit(before);});
+ return {all:function(){return list.slice();},has:function(n){return list.indexOf(n)>-1;},
+  add:function(n){if(list.indexOf(n)<0)save(list.concat([n]));},remove:function(n){save(list.filter(function(x){return x!==n;}));},
+  toggle:function(n){if(list.indexOf(n)>-1)this.remove(n);else this.add(n);},clear:function(){save([]);},onChange:function(fn){fns.push(fn);}};})();
+function slShort(n){return String(n).split(/,| - /)[0];}
+function slIcon(id){return '<svg aria-hidden="true"><use href="#sl-'+id+'"/></svg>';}
+/* restart a notice animation (clearing an earlier one, whose rule would otherwise win) */
+function slReplay(el,cls){el.classList.remove('is-enter','is-bump','is-flip','is-settle');void el.offsetWidth;el.classList.add(cls);}
+/* The floating shortlist (main page) and the explorer's tray announce changes the same way: a pop, a flipping
+   count and a ripple on every add, the label reading "Added: <name>" for a moment, a small settle on a removal,
+   and a soft glow every ~10 s until the visitor first clicks it. Returns the function to call with (list, added). */
+function slNotice(box,countEl,paintLabel,entrance){var last=-1,timer=null,seen=false;
+ try{seen=sessionStorage.getItem('tc_au_sl_seen')==='1';}catch(e){}
+ box.addEventListener('click',function(){seen=true;box.classList.remove('is-idle');try{sessionStorage.setItem('tc_au_sl_seen','1');}catch(e){}});
+ return function(list,added){var n=list.length,name=added&&added.length?added[added.length-1]:'',appearing=n>0&&last<=0;
+  countEl.textContent=n;box.classList.toggle('is-idle',n>0&&!seen&&!SLRM);clearTimeout(timer);
+  paintLabel(n,name);if(name)timer=setTimeout(function(){paintLabel(n,'');},2500);
+  if(!SLRM){if(appearing&&entrance)slReplay(box,'is-enter');else if(name&&last>0){slReplay(box,'is-bump');slReplay(countEl,'is-flip');}else if(n&&n<last)slReplay(countEl,'is-settle');}
+  last=n;};}
+var SLSPRITE='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sl-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol><symbol id="sl-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="sl-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="sl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol></svg>';
+
+window.tcShortlist=shortlist;
+var book=$('#book'),sum=book&&$('.ch-sum',book);
+D.body.insertAdjacentHTML('beforeend',SLSPRITE+'<a class="slfab" href="#book-call" data-slfab hidden><span class="slfab__n">0</span><span class="slfab__txt"><b aria-live="polite">0 shortlisted</b><small>Review &amp; check in</small></span>'+slIcon('arrow').replace('<svg','<svg class="slfab__go"')+'</a>');
+var fab=$('[data-slfab]'),label=$('b',fab);
+var cue=slNotice(fab,$('.slfab__n',fab),function(n,added){label.textContent=added?'Added: '+slShort(added):n+' shortlisted'},true);
+function sync(list,added){fab.hidden=!list.length;fab.setAttribute('aria-label',list.length+(list.length===1?' university':' universities')+' shortlisted. Review and check in');cue(list,added||[])}
+if(book&&'IntersectionObserver' in window)new IntersectionObserver(function(es){fab.classList.toggle('is-away',es[0].isIntersecting)},{threshold:.15}).observe(book);
+shortlist.onChange(sync);sync(shortlist.all(),[]);
+/* "Your request": the shortlisted universities as chips. Hidden until there is one; once shown it stays for the
+   visit, so removing the last chip leaves the "+ Add universities" link to land on. */
+if(sum){sum.insertAdjacentHTML('beforeend','<div class="sl-prefs" hidden><span class="sl-prefs__lab mono" id="slPrefsLab">Your shortlisted universities</span><ul class="sl-prefs__list" aria-labelledby="slPrefsLab"></ul><p class="sl-prefs__foot"><span class="sl-prefs__none">None yet, and it’s optional.</span><a class="sl-prefs__edit" href="universities.html" target="_blank" rel="noopener">+ Add universities</a></p></div>');
+ var box=$('.sl-prefs',sum),ul=$('ul',box),edit=$('.sl-prefs__edit',box),shown=false;
+ var paint=function(list){if(list.length)shown=true;box.hidden=!shown;box.classList.toggle('is-empty',!list.length);ul.hidden=!list.length;
+  ul.innerHTML=list.map(function(n){return '<li><span>'+esc(n)+'</span><button type="button" data-sl-rm="'+esc(n)+'" aria-label="Remove '+esc(n)+' from your shortlist">'+slIcon('x')+'</button></li>'}).join('')};
+ ul.addEventListener('click',function(e){var b=e.target.closest('[data-sl-rm]');if(!b)return;var at=$$('[data-sl-rm]',ul).indexOf(b);shortlist.remove(b.getAttribute('data-sl-rm'));
+  var left=$$('[data-sl-rm]',ul);(left[Math.min(at,left.length-1)]||edit).focus({preventScroll:true})});
+ /* opens the explorer the way the universities section's button does: its own tab, or a pop-up inside the Claude preview */
+ edit.addEventListener('click',function(e){var xp=$('#xp');if(xp){e.preventDefault();xp.click()}});
+ shortlist.onChange(paint);paint(shortlist.all())}
+/* the booking chat's "Send on WhatsApp" brief carries the shortlist as it is when the button is tapped */
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#chIn a.wa');if(!a)return;
+ var h=a.getAttribute('href')||'',k=h.indexOf('?text=');if(k<0)return;
+ try{var t=decodeURIComponent(h.slice(k+6)).replace(/\nShortlisted universities: [^\n]*$/,''),L=shortlist.all();if(L.length)t+='\nShortlisted universities: '+L.join(', ');a.setAttribute('href',h.slice(0,k)+'?text='+encodeURIComponent(t))}catch(_){}},true);
+})();
