@@ -246,6 +246,36 @@ Copied from the Ireland page's directory (irelandtutee.netlify.app/universities)
 - One list of names in the browser's localStorage (`tcShortlist`, up to 20), shared by both pages and kept in step
   across tabs; nothing is sent anywhere until the visitor sends the WhatsApp brief.
 
+### Google Ads landing pages (30 December 2026)
+
+Ad URLs: India / Chennai office `https://australiatutee.netlify.app/`, UAE / Dubai office
+`https://australiatutee.netlify.app/?region=ae`. Main page only (not the scenes page).
+- **One office per page.** Every WhatsApp and phone link goes to the page version's office (Chennai
+  +91 73583 64959, Dubai +971 55 379 9068, from `TCRG` at the top of `index.js`). The footer no longer lists the
+  other office's number (the "See our UAE/India page" links stay). `?region=` now holds for the whole visit
+  (sessionStorage `tc-region-q` in `assets/js/region-boot.js`), so the explorer and back keep the ad's version;
+  the region links clear it.
+- **Direct route:** beside the five-question chat, "What your free evaluation gives you" (course and university
+  options for the profile, budget and intake; fees; Tutee Connect's services and charges) with **Message our
+  Chennai/Dubai counsellor** (WhatsApp, prefilled "Hi Tutee Connect Dubai, I'm interested in studying in
+  Australia. Could you help me compare courses and fees?") and "or answer 5 quick questions". The same message is
+  used by the mobile bar, menu, contact sheet and Tutee AI links. A short evaluation line sits under the hero buttons.
+- **Chat's last step:** "Open WhatsApp and send my Australia enquiry", "To: Tutee Connect Dubai/Chennai" and the
+  number, a note that nothing reaches us until the student taps Send, and if WhatsApp doesn't open: **Copy my
+  enquiry**, the office number and a call link. The answers stay on screen. The message carries
+  "Destination: Australia" and "Office: …" (still no name or phone number), plus the shortlist and a
+  "Ref: Google Ads · <campaign>" line when the visit came from an ad (utm_campaign; the gclid is never copied).
+- **Hours:** `HOURS` near the end of `index.js` (10 AM–7 PM IST = 8:30 AM–5:30 PM Dubai, six days,
+  `DAY_OFF` = 0 Sunday, to be confirmed). The chat header says "Counsellors online now" only inside those hours,
+  otherwise "Counsellors back … at 10 AM IST / 8:30 AM Dubai time". Response promise: "within one working day".
+- **Claims:** "99% Visa Approval Rate" (hero stats) and "99% visa success" (marquee) removed (no source); the hero
+  says "your Subclass 500 visa application" instead of "visa approval". Replaced by "3 Intakes a Year" and
+  "free profile evaluation".
+- **Events (no tag installed yet):** `window.dataLayer` gets `au_chat_start`, `au_chat_complete`,
+  `au_whatsapp_open`, `au_copy_brief`, `au_call_click`, each with `destination`, `office`, `page_region`,
+  `placement`, and never a name, number or message text. None of them is a lead: opening WhatsApp does not mean
+  the message was sent. Installing Google Ads / GA4 needs its tag ID and a CSP change in `netlify.toml`.
+
 Don't run the old `_tooling` builders for Australia (`assemble.py australia`,
 `build_unipage.py australia`): they would overwrite `index.html` and
 `universities.html` with the previous design.

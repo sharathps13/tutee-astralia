@@ -1,8 +1,8 @@
 /* India / UAE: <html data-region> comes from the Netlify edge function (netlify/edge-functions/region.js).
    Without it (local preview) the page is the India version; ?region=ae previews the UAE one. */
 var TCRG=(function(){var h=document.documentElement,r=h.getAttribute('data-region');if(r!=='ae'&&r!=='in'){var q='';try{q=new URLSearchParams(location.search).get('region')||''}catch(e){}r=q==='ae'?'ae':'in';h.setAttribute('data-region',r)}
- return r==='ae'?{r:'ae',tel:'+971 55 379 9068',telHref:'+971553799068',wa:'971553799068',tz:'Asia/Dubai',hs:'UAE',home:'the UAE',homePoss:'the UAE\u2019s',code:'UAE',name:'United Arab Emirates'}
-  :{r:'in',tel:'+91 7358364959',telHref:'+917358364959',wa:'917358364959',tz:'Asia/Kolkata',hs:'India',home:'India',homePoss:'India\u2019s',code:'IND',name:'India'}})();
+ return r==='ae'?{r:'ae',office:'Dubai',tel:'+971 55 379 9068',telHref:'+971553799068',wa:'971553799068',tz:'Asia/Dubai',hs:'UAE',home:'the UAE',homePoss:'the UAE\u2019s',code:'UAE',name:'United Arab Emirates'}
+  :{r:'in',office:'Chennai',tel:'+91 7358364959',telHref:'+917358364959',wa:'917358364959',tz:'Asia/Kolkata',hs:'India',home:'India',homePoss:'India\u2019s',code:'IND',name:'India'}})();
 (function(){
 'use strict';
 var __tcQ=[],__tcI=0,IM,D,$,$$,RM,CITIES,SV,ST,INT,U,FQ,C,CC,ART,FACTS,FINE,MOBW,root,PH,PHM,introEl,MOOD,NAMES,acc,accT,glowEl,curSec,mode,prevMode,fade,mo,cv,cx,CW,CH,mx,my,tmx,tmy,DPRb,R0,STARS,i,CROSS,shoot,V,cell,BL,FL,RS,RP,BK,bks,SCN,lastBg,isl,ilP,menu,mBtn,mnPh,phShown,stack,dcur,dcards,dn,cap,dots,SLOT,drag,dAuto,dHover,HX,hxStage,hxI,hxLayer,hxCopy,hxT,hxHover,lx,ly,tlx,tly,pmx,pmy,tpmx,tpmy,hero,pinT,hxW,hxHh,hxKb,hxLast,hxRun,hxVis,hxSlept,AMB,CXTOPO,CXGRAIN,VIBES,SVC,PALS,SZ,SVN,RT,isel,MS,LC,FRAMED,EXP,SC,tbl,POS,zt,NC,TP,TT,stSec,stDone,stGo,stIo,FTAG,QT,qcat,qterm,qsel,qTimer,qIn,PHS,phI,phC,phDel,fc,q,reel,rd,lab,rT,pcs,reelQ,phx,cur,dot,cxp,cyp,px,py,GL,RVS,revs,splits,fold,ro,rot,RW,ri,heroEl,heroB,lastY,lastPr,hbOn,qxS,bands,vel,prevY,phs,decks,phb,bookS,bandW,bandOn,bookTop,bookH,reelVis,offIO;
@@ -362,7 +362,7 @@ function setup(h){if(!PH.matches)return;if(h!==1)ledes();
    function sync(){kids.forEach(function(k,i){cl[i].innerHTML=k.innerHTML})}setTimeout(sync,2500);setTimeout(sync,5000)}
   var up=mk('a','hx-up','<span>Explore</span><i></i><i></i>');up.href='#places';hero.appendChild(up);
   /* magazine cover: thumbnails and one glass panel (intro, main button, the four numbers) at the bottom */
-  if(!copy._mx){copy._mx=1;hero.classList.add('mx-cover');var hp=mk('div','mx-hp');['.lede','.acts','.stats'].forEach(function(q){var e=$(q,copy);if(e)hp.appendChild(e)});copy.appendChild(hp);if(th)copy.insertBefore(th,hp)}
+  if(!copy._mx){copy._mx=1;hero.classList.add('mx-cover');var hp=mk('div','mx-hp');['.lede','.acts','.hx-ev','.stats'].forEach(function(q){var e=$(q,copy);if(e)hp.appendChild(e)});copy.appendChild(hp);if(th)copy.insertBefore(th,hp)}
   var rot=$('#rot');function split(b){if(b._sp)return;b._sp=1;var t=b.textContent;b.setAttribute('aria-label',t);b.innerHTML=t.split('').map(function(ch,i){return '<span aria-hidden="true" style="--i:'+i+'">'+esc(ch)+'</span>'}).join('')}
   if(rot){$$('b',rot).forEach(split);new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(nd){if(nd.tagName==='B')split(nd)})})}).observe(rot,{childList:true})}}}
 
@@ -464,7 +464,7 @@ hero.addEventListener('click',function(e){var p=e.target.closest('.hx-pin');$$('
 __tcQ.push(function(){
 pinT=0;
 });
-function pinCheck(){if(!hxLayer)return;var hr,M,blocks=[];$$('.hx-copy h1,.hx-copy .lede,.hx-copy .k').forEach(function(e){var rg=D.createRange();rg.selectNodeContents(e);[].forEach.call(rg.getClientRects(),function(r){blocks.push(r)})});$$('.hx-copy .acts a,.hx-copy .stats>div,.hx-bar>*').forEach(function(e){blocks.push(e.getBoundingClientRect())});blocks=blocks.filter(function(r){return r.width&&r.height}),hr=hero.getBoundingClientRect(),M=46;
+function pinCheck(){if(!hxLayer)return;var hr,M,blocks=[];$$('.hx-copy h1,.hx-copy .lede,.hx-copy .k').forEach(function(e){var rg=D.createRange();rg.selectNodeContents(e);[].forEach.call(rg.getClientRects(),function(r){blocks.push(r)})});$$('.hx-copy .acts a,.hx-copy .hx-ev,.hx-copy .stats>div,.hx-bar>*').forEach(function(e){blocks.push(e.getBoundingClientRect())});blocks=blocks.filter(function(r){return r.width&&r.height}),hr=hero.getBoundingClientRect(),M=46;
  $$('.hx-pin',hxLayer).forEach(function(p){var r=$('i',p).getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,hit=cx<hr.left+30||cx>hr.right-70||cy<hr.top+90||cy>hr.bottom-30;
   if(!hit)for(var k=0;k<blocks.length;k++){var b=blocks[k];if(cx>b.left-M&&cx<b.right+M&&cy>b.top-M&&cy<b.bottom+M){hit=true;break}}
   p.classList.toggle('hx-off',hit);p.tabIndex=hit?-1:0;if(hit)p.classList.remove('open')})}
@@ -1239,16 +1239,17 @@ __tcQ.push(function(){
  function say(html,cb,cls){var t=bub('<span class="dots"><i></i><i></i><i></i></span>','bot','typing');setTimeout(function(){t.remove();bub(html,'bot',cls);if(cb)cb()},RM?0:650)}
  function chips(list,key,pre){inb.innerHTML='<div class="chips">'+list.map(function(v){return '<button type="button"'+(v===pre?' class="pre"':'')+'>'+esc(v)+'</button>'}).join('')+'</div>';$$('button',inb).forEach(function(b){b.addEventListener('click',function(){answer(key,b.textContent)})})}
  function field(type,ph,key){inb.innerHTML='<form class="fld"><label class="sr" for="chF">'+ph+'</label><input id="chF" type="'+type+'" placeholder="'+ph+'" autocomplete="'+(type==='tel'?'tel':'name')+'"'+(type==='tel'?' inputmode="tel"':'')+' maxlength="'+(type==='tel'?25:80)+'" aria-required="true"><button type="submit" aria-label="Send">➤</button></form>';var f=$('form',inb),i=$('input',inb);setTimeout(function(){if(log.getBoundingClientRect().top<innerHeight&&D.activeElement&&D.activeElement.closest&&D.activeElement.closest('.phone'))i.focus()},50);
-  f.addEventListener('submit',function(e){e.preventDefault();var v=i.value.trim();if(!v)return;if(key==='phone'&&v.replace(/\D/g,'').length<7){bub(esc(v),'me');say('That number looks a little short. Could you check it? Include your country code, like +91.');i.value='';return}answer(key,v)})}
- function answer(k,v){A[k]=v;inb.innerHTML='';bub(esc(v),'me');sum();if(k==='name')$('#fName').value=v;if(k==='phone')$('#fPhone').value=v;step++;next()}
+  f.addEventListener('submit',function(e){e.preventDefault();var v=i.value.trim();if(!v)return;if(key==='phone'&&v.replace(/\D/g,'').length<7){bub(esc(v),'me');say('That number looks a little short. Could you check it? Include your country code, like '+(TCRG.r==='ae'?'+971':'+91')+'.');i.value='';return}answer(key,v)})}
+ function answer(k,v){if(k==='name'&&window.tcTrack)tcTrack('au_chat_start',{placement:'chat'});A[k]=v;inb.innerHTML='';bub(esc(v),'me');sum();if(k==='name')$('#fName').value=v;if(k==='phone')$('#fPhone').value=v;step++;next()}
  function next(){var n=A.name?A.name.split(' ')[0]:'';
   if(step===0)say('Hi! 👋 I’m the Tutee Connect desk. What’s your name?',function(){field('text','Your name','name')});
   else if(step===1)say('Nice to meet you, '+esc(n)+'. What would you like to study?',function(){chips(LV,'level')});
   else if(step===2)say('When would you like to start?',function(){chips(IN,'intake')});
   else if(step===3){var pre=$('#fCity').value;say(pre&&pre!=='Not sure yet'?'You were looking at <b>'+esc(pre)+'</b>. Is that the city, or another one?':'Any city in mind?',function(){chips(CT,'city',pre)})}
-  else if(step===4)say('Last one: your phone or WhatsApp number, so a counsellor can call you.',function(){field('tel','+91 98xxx xxxxx','phone')});
-  else{var msg='Hi Tutee Connect! I’d like a free consultation about studying in Australia.\nLevel: '+A.level+'\nIntake: '+A.intake+'\nCity: '+A.city;
-   say('Perfect, '+esc(n)+'. Here’s your request:<span class="rcard">'+SUM.map(function(s){return '<span><small>'+s[1]+'</small>'+esc(A[s[0]])+'</span>'}).join('')+'</span>',function(){say('Tap below to send it to us on WhatsApp. A senior counsellor will review your profile and call you back.',function(){inb.innerHTML='<div class="done"><a class="btn wa" href="https://wa.me/'+TCRG.wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Send on WhatsApp ↗</a><button type="button" class="again">Edit answers</button></div><p class="alt mono">Or call '+TCRG.tel+'</p>';$('.again',inb).addEventListener('click',start)})})}}
+  else if(step===4)say('Last one: your phone or WhatsApp number, so a counsellor can call you.',function(){field('tel',TCRG.r==='ae'?'+971 5x xxx xxxx':'+91 98xxx xxxxx','phone')});
+  else{var off=TCRG.office,msg='Hi Tutee Connect '+off+'! I’d like a free Australia study evaluation.\nDestination: Australia\nOffice: '+off+'\nLevel: '+A.level+'\nIntake: '+A.intake+'\nCity: '+A.city;
+   if(window.tcTrack)tcTrack('au_chat_complete',{placement:'chat'});
+   say('Perfect, '+esc(n)+'. Here’s your request:<span class="rcard">'+SUM.map(function(s){return '<span><small>'+s[1]+'</small>'+esc(A[s[0]])+'</span>'}).join('')+'</span>',function(){say('Last step: open WhatsApp and tap <b>Send</b> there. Your enquiry goes to our <b>'+off+' office</b>; nothing reaches us until you send it.',function(){inb.innerHTML='<div class="done"><a class="btn wa" href="https://wa.me/'+TCRG.wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Open WhatsApp and send my Australia enquiry ↗</a><p class="wa-to mono">To: Tutee Connect '+off+'<br>WhatsApp '+TCRG.tel+'</p><button type="button" class="again">Edit answers</button></div><p class="alt">WhatsApp didn’t open? <button type="button" class="cpy">Copy my enquiry</button> and send it to '+TCRG.tel+' on WhatsApp, or <a href="tel:'+TCRG.telHref+'">call '+TCRG.tel+'</a>.</p>';log.scrollTop=log.scrollHeight;$('.again',inb).addEventListener('click',start)})})}}
  function start(){A={};step=0;log.innerHTML='';inb.innerHTML='';sum();next()}
  $('#chRe').addEventListener('click',start);
  var _sc=setCity;setCity=function(c){_sc(c);if(step===3&&!A.city){inb.innerHTML='';next()}};
@@ -1585,7 +1586,7 @@ var SYN={permit:'visa',visas:'visa',subclass:'visa','500':'visa',homeaffairs:'vi
  refused:'refusal',rejected:'refusal',rejection:'refusal',denied:'refusal'};
 function tokens(s){return fold(s).split(' ').filter(function(w){return w&&!STOP[w]}).map(function(w){return SYN[w]||stem(w)})}
 function e2(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-var WA_N=TCRG.wa,WA='[WhatsApp us](https://wa.me/'+WA_N+')';
+var WA_N=TCRG.wa,WA='[WhatsApp us](https://wa.me/'+WA_N+'?text='+encodeURIComponent('Hi Tutee Connect '+TCRG.office+', I’m interested in studying in Australia. Could you help me compare courses and fees?')+')';
 /* markdown subset -> safe HTML: **bold**, *em*, [text](link), "- " bullets. Links only to page sections and our own channels. */
 function render(md){var lines=String(md).split('\n'),out=[],list=false;
  lines.forEach(function(line){var bullet=/^\s*[-•*]\s+/.test(line);if(bullet&&!list){out.push('<ul>');list=true}if(!bullet&&list){out.push('</ul>');list=false}
@@ -1747,7 +1748,7 @@ function open(q){if(!seeded){seeded=true;bubble('ai',WELCOME);chips(['How does t
 function close(){if(ctl)ctl.abort();panel.classList.remove('on');panel.setAttribute('aria-hidden','true');fab.setAttribute('aria-expanded','false');D.body.classList.remove('tai-open')}
 function reset(){if(ctl)ctl.abort();$$('.tai-m,.tai-next',list).forEach(function(n){n.remove()});hist=[];stage='idle';lead={};ctx={city:null};busy=false;setT(false);seeded=false;open()}
 var LEAD=/^(evaluate my profile|talk to a counsell?or|book a (free )?(consultation|call)|call me( back)?|i want to (talk|speak) to)/i,PHONE=/^\+?\d[\d\s-]{8,15}$/;
-function waLink(){var m='Hi Tutee Connect! I’d like a free consultation about studying in Australia. (Sent from Tutee AI)';return 'https://wa.me/'+WA_N+'?text='+encodeURIComponent(m)}
+function waLink(){var m='Hi Tutee Connect '+TCRG.office+', I’m interested in studying in Australia. Could you help me compare courses and fees? (Sent from Tutee AI)';return 'https://wa.me/'+WA_N+'?text='+encodeURIComponent(m)}
 function send(text,forceClaude){if(!text||!text.trim()||busy)return;text=text.trim();bubble('me',text);inp.value='';sync();$$('.tai-next',list).forEach(function(n){n.remove()});
  if(stage!=='idle'&&/^(cancel|stop|no thanks|never ?mind|skip)\b/i.test(text)){stage='idle';return later(function(){bubble('ai','No problem, I\'ve stopped. What else would you like to know?');chips(FALLBACK.slice(0,3))},400)}
  if(stage!=='idle'&&/\?$/.test(text))stage='idle';
@@ -1827,7 +1828,7 @@ setInterval(function(){if(!D.hidden){stamp();$$('time[datetime]',grid).forEach(f
 });
 __tcQ.push(function(){
 (function(){
-var WA='https://wa.me/'+TCRG.wa,phone=matchMedia('(max-width:767px)'),coarse=matchMedia('(pointer:coarse)').matches;
+var WA='https://wa.me/'+TCRG.wa+'?text='+encodeURIComponent('Hi Tutee Connect '+TCRG.office+', I’m interested in studying in Australia. Could you help me compare courses and fees?'),phone=matchMedia('(max-width:767px)'),coarse=matchMedia('(pointer:coarse)').matches;
 var mk=($('.hb-mark')||{}).getAttribute?$('.hb-mark').getAttribute('src'):'mark-c.png';
 /* 1. bottom action bar: shows once the hero has scrolled away, hides again when the booking section is on screen */
 var bar=D.createElement('div');bar.className='mbar';bar.id='mbar';bar.setAttribute('aria-hidden','true');
@@ -1987,7 +1988,7 @@ __tcRun();
    irelandtutee.netlify.app. Here the shortlist shows as a floating "N shortlisted · Review & check in" button
    that leads to the booking section (it steps aside while that section is on screen), and as chips in
    "Your request" there (× takes one off everywhere; "+ Add universities" opens the explorer). The booking chat's
-   WhatsApp brief lists the shortlisted universities. Not on the scenes page. */
+   WhatsApp brief lists the shortlisted universities (tcWaText, further down). Not on the scenes page. */
 (function(){'use strict';
 var D=document,SLRM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $(s,r){return (r||D).querySelector(s)}function $$(s,r){return [].slice.call((r||D).querySelectorAll(s))}
@@ -2042,8 +2043,71 @@ if(sum){sum.insertAdjacentHTML('beforeend','<div class="sl-prefs" hidden><span c
  /* opens the explorer the way the universities section's button does: its own tab, or a pop-up inside the Claude preview */
  edit.addEventListener('click',function(e){var xp=$('#xp');if(xp){e.preventDefault();xp.click()}});
  shortlist.onChange(paint);paint(shortlist.all())}
-/* the booking chat's "Send on WhatsApp" brief carries the shortlist as it is when the button is tapped */
-D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#chIn a.wa');if(!a)return;
- var h=a.getAttribute('href')||'',k=h.indexOf('?text=');if(k<0)return;
- try{var t=decodeURIComponent(h.slice(k+6)).replace(/\nShortlisted universities: [^\n]*$/,''),L=shortlist.all();if(L.length)t+='\nShortlisted universities: '+L.join(', ');a.setAttribute('href',h.slice(0,k)+'?text='+encodeURIComponent(t))}catch(_){}},true);
+/* the WhatsApp brief adds the shortlist when it is opened: see the contact block below (tcWaText) */
+})();
+
+/* ================= contact: office, hours, WhatsApp text and intent events (Google Ads round) =================
+   Every WhatsApp and phone link on this page goes to the office of the page's version (TCRG: Chennai on the India
+   page, Dubai on the UAE page). Nothing on this page sends an enquiry by itself: the chat and the buttons only
+   open WhatsApp with a message ready, and the student has to tap Send there. So the events below are intent
+   events only (au_chat_start, au_chat_complete, au_whatsapp_open, au_copy_brief, au_call_click); none of them
+   means a counsellor received anything. They go to window.dataLayer with no name, phone or message text. */
+(function(){'use strict';
+var D=document;
+/* Office hours. Both teams work 10 AM–7 PM India time (8:30 AM–5:30 PM in Dubai), six days a week.
+   DAY_OFF is the weekly day off: 0 = Sunday … 6 = Saturday. TO CONFIRM (Sunday assumed). */
+var HOURS={tz:'Asia/Kolkata',open:600,close:1140,DAY_OFF:0};
+var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var AE=TCRG.r==='ae',OFFICE=TCRG.office;
+function track(ev,p){try{var o={event:ev,destination:'Australia',office:OFFICE,page_region:TCRG.r};for(var k in p)o[k]=p[k];(window.dataLayer=window.dataLayer||[]).push(o)}catch(_){}}
+window.tcTrack=track;
+/* campaign tags from the landing address, kept for the visit (the explorer and back drop the query string).
+   Only the source, medium and campaign name are kept, never the click id itself. */
+var CAMP=null;
+(function(){var safe=function(v){return String(v||'').replace(/[^\w .-]/g,'').slice(0,40)};
+ try{var q=new URLSearchParams(location.search),ads=!!(q.get('gclid')||q.get('gbraid')||q.get('wbraid')),s=q.get('utm_source'),m=q.get('utm_medium'),c=q.get('utm_campaign');
+  if(ads||s||c){CAMP={ads:ads,src:safe(s),med:safe(m),camp:safe(c)};sessionStorage.setItem('tc-camp',JSON.stringify(CAMP))}
+  else CAMP=JSON.parse(sessionStorage.getItem('tc-camp')||'null')}catch(_){}})();
+function refLine(){if(!CAMP)return '';var g=CAMP.ads||(/google/i.test(CAMP.src)&&/cpc|ppc|paid/i.test(CAMP.med));
+ var t=g?'Google Ads':(CAMP.src+(CAMP.med?'/'+CAMP.med:''));if(CAMP.camp)t+=(t?' · ':'')+CAMP.camp;return t?'Ref: '+t:''}
+var OFF_BY_NUM={'971553799068':'Dubai','917358364959':'Chennai'};
+function hi(off){return 'Hi Tutee Connect '+off+', I’m interested in studying in Australia. Could you help me compare courses and fees?'}
+/* the message as it should leave: the shortlisted universities and the campaign tag at the end, never twice */
+function waText(t){t=String(t||'').replace(/\nShortlisted universities: [^\n]*/g,'').replace(/\nRef: [^\n]*/g,'');
+ var L=window.tcShortlist?window.tcShortlist.all():[];if(L.length)t+='\nShortlisted universities: '+L.join(', ');var r=refLine();if(r)t+='\n'+r;return t}
+window.tcWaText=waText;
+function place(a){return a.closest('#chIn')?'chat':a.id==='evWa'?'direct':a.closest('.mbar')?'mobile_bar':a.closest('.tai-panel,.tai,[class*="tai-"]')?'ai_chat':a.closest('#menu,.mn-ctc')?'menu':a.closest('.tcf,footer')?'footer':a.closest('#book')?'booking':'other'}
+/* WhatsApp links: the office's prefilled message if the link has none, the tags added, one intent event */
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');
+ if(a){var h=a.getAttribute('href')||'',m=h.match(/wa\.me\/(\d+)/);if(!m)return;var num=m[1],off=OFF_BY_NUM[num]||OFFICE,k=h.indexOf('?text='),t=hi(off);
+  if(k>-1){try{t=decodeURIComponent(h.slice(k+6).replace(/\+/g,'%20'))}catch(_){}}
+  a.setAttribute('href','https://wa.me/'+num+'?text='+encodeURIComponent(waText(t)));
+  track('au_whatsapp_open',{office:off,placement:place(a)});return}
+ var c=e.target.closest&&e.target.closest('a[href^="tel:"]');if(c){var n=(c.getAttribute('href')||'').replace(/\D/g,'');track('au_call_click',{office:OFF_BY_NUM[n]||OFFICE,placement:place(c)})}},true);
+/* the booking chat: "Copy my enquiry" when WhatsApp doesn't open */
+D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#chIn .cpy');if(!b)return;var a=D.querySelector('#chIn a.wa');if(!a)return;
+ var h=a.getAttribute('href'),k=h.indexOf('?text='),t='';try{t=waText(decodeURIComponent(h.slice(k+6)))}catch(_){}
+ t+='\n(To Tutee Connect '+OFFICE+', WhatsApp '+TCRG.tel+')';
+ var ok=function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy my enquiry'},2500)};
+ var fb=function(){var x=D.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';D.body.appendChild(x);x.select();try{D.execCommand('copy');ok()}catch(_){b.textContent='Select and copy the request above'}x.remove()};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+ track('au_copy_brief',{placement:'chat'})});
+/* the direct route beside the chat */
+var ev=D.getElementById('evWa');if(ev)ev.setAttribute('href','https://wa.me/'+TCRG.wa+'?text='+encodeURIComponent(hi(OFFICE)));
+var q=D.getElementById('evQ');if(q)q.addEventListener('click',function(e){var ph=D.querySelector('#book .phone');if(!ph)return;e.preventDefault();
+ ph.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){var i=D.getElementById('chF');if(i)try{i.focus({preventScroll:true})}catch(_){}},700)});
+/* hours, and an "online" line that agrees with them */
+function fmt(min){var h=Math.floor(min/60),m=min%60,ap=h>=12?'PM':'AM',h12=h%12||12;return h12+(m?':'+(m<10?'0':'')+m:'')+' '+ap}
+var SHIFT=AE?-90:0,ZONE=AE?'Dubai time':'IST';
+function span(){var a=(HOURS.DAY_OFF+1)%7,b=(HOURS.DAY_OFF+6)%7;return DAYS[a]+'–'+DAYS[b]}
+function hoursText(){return span()+', '+fmt(HOURS.open+SHIFT)+'–'+fmt(HOURS.close+SHIFT)+' '+ZONE+(AE?' · calls 9 AM–5:30 PM':'')}
+function now(){try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:HOURS.tz,weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return {d:DAYS.indexOf(o.weekday),m:(+o.hour%24)*60+(+o.minute)}}catch(_){return null}}
+function status(){var t=now();if(!t||t.d<0)return null;var work=function(d){return d!==HOURS.DAY_OFF};
+ if(work(t.d)&&t.m>=HOURS.open&&t.m<HOURS.close)return {on:true,text:'Counsellors online now'};
+ var d=t.d,today=work(d)&&t.m<HOURS.open;if(!today){do{d=(d+1)%7}while(!work(d))}
+ return {on:false,text:'Counsellors back '+(today?'today':d===(t.d+1)%7?'tomorrow':LONG[d])+' at '+fmt(HOURS.open+SHIFT)+' '+ZONE}}
+var dot=D.getElementById('chOn'),evH=D.getElementById('evH');
+function paint(){var s=status();if(dot&&s){dot.classList.toggle('off',!s.on);var sp=dot.querySelector('span');if(sp)sp.textContent=s.text}
+ if(evH)evH.textContent='We reply within one working day · '+hoursText()}
+paint();setInterval(function(){if(!D.hidden)paint()},60000);
 })();

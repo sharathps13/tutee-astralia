@@ -2,7 +2,7 @@
    Runs in <head>, before the first paint, so the right offices, numbers and copy are on screen from the start
    (the page's CSS shows <span data-r="in"> or <span data-r="ae"> by <html data-region>).
 
-   Order: ?region=ae / ?region=in in the address, then the visitor's own choice from the
+   Order: ?region=ae / ?region=in in the address (or earlier in the same visit), then the visitor's own choice from the
    "See our UAE page" / "See our India page" links (a cookie, tc_uae or tc_india, kept for 180 days; the edge
    function netlify/edge-functions/region.js reads the same cookie), then the visitor's country as the edge
    function found it, then a Dubai time zone, else India.
@@ -25,9 +25,16 @@
       D.cookie = (r === 'ae' ? 'tc_india' : 'tc_uae') + '=; max-age=0' + end;
     } catch (e) {}
     try { localStorage.setItem('tc-region', r); } catch (e) {}
+    try { sessionStorage.removeItem('tc-region-q'); } catch (e) {}
   }
   var q = '';
   try { q = new URLSearchParams(location.search).get('region') || ''; } catch (e) {}
+  /* an ad's ?region= holds for the whole visit, also after the universities explorer and back (those links carry no
+     query string); the region links clear it */
+  try {
+    if (q === 'ae' || q === 'in') sessionStorage.setItem('tc-region-q', q);
+    else { var sq = sessionStorage.getItem('tc-region-q'); if (sq === 'ae' || sq === 'in') q = sq; }
+  } catch (e) {}
   var server = root.getAttribute('data-region');
   var region = (q === 'ae' || q === 'in') ? q : (saved() || ((server === 'ae' || server === 'in') ? server : byTimeZone()));
   root.setAttribute('data-region', region);
