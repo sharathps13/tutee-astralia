@@ -1,7 +1,7 @@
 /* India / UAE: <html data-region> comes from the Netlify edge function (netlify/edge-functions/region.js).
    Without it (local preview) the page is the India version; ?region=ae previews the UAE one. */
 var TCRG=(function(){var h=document.documentElement,r=h.getAttribute('data-region');if(r!=='ae'&&r!=='in'){var q='';try{q=new URLSearchParams(location.search).get('region')||''}catch(e){}r=q==='ae'?'ae':'in';h.setAttribute('data-region',r)}
- return r==='ae'?{r:'ae',tel:'+971 55 379 9068',telHref:'+971553799068',wa:'971553799068',tz:'Asia/Dubai',hs:'UAE',home:'the UAE',homePoss:'the UAE\u2019s',code:'UAE',name:'United Arab Emirates'}
+ return r==='ae'?{r:'ae',tel:'+971 50 208 8099',telHref:'+971502088099',wa:'971502088099',tz:'Asia/Dubai',hs:'UAE',home:'the UAE',homePoss:'the UAE\u2019s',code:'UAE',name:'United Arab Emirates'}
   :{r:'in',tel:'+91 7358364959',telHref:'+917358364959',wa:'917358364959',tz:'Asia/Kolkata',hs:'India',home:'India',homePoss:'India\u2019s',code:'IND',name:'India'}})();
 (function(){
 'use strict';

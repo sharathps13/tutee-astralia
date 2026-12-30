@@ -146,7 +146,7 @@ handlers. `netlify.toml` is edited in this repository; don't run
   geolocation) and adds `data-region="ae"` to `<html>` for the UAE, `data-region="in"` for everyone else
   (India, the rest of the world, unknown). In the HTML, wording that differs sits in
   `<span data-r="in">` / `<span data-r="ae">` pairs; in `index.js`, `TCRG` holds the phone/WhatsApp
-  number, home time zone, the ticket's origin and the Tutee AI wording. UAE visitors get +971 55 379 9068,
+  number, home time zone, the ticket's origin and the Tutee AI wording. UAE visitors get +971 50 208 8099,
   Dubai first, clocks against Dubai time and a ticket from UAE. Search engines see the India version.
   To preview: add `?region=ae` (or `?region=in`) to the address.
 - **Students guided:** 10,000+ everywhere (hero, ticker, footer).
@@ -251,7 +251,7 @@ Copied from the Ireland page's directory (irelandtutee.netlify.app/universities)
 Ad URLs: India / Chennai office `https://australiatutee.netlify.app/`, UAE / Dubai office
 `https://australiatutee.netlify.app/?region=ae`. Main page only (not the scenes page).
 - **One office per page.** Every WhatsApp and phone link goes to the page version's office (Chennai
-  +91 73583 64959, Dubai +971 55 379 9068, from `TCRG` at the top of `index.js`). The footer no longer lists the
+  +91 73583 64959, Dubai +971 50 208 8099, from `TCRG` at the top of `index.js`). The footer no longer lists the
   other office's number (the "See our UAE/India page" links stay). `?region=` now holds for the whole visit
   (sessionStorage `tc-region-q` in `assets/js/region-boot.js`), so the explorer and back keep the ad's version;
   the region links clear it.
@@ -275,6 +275,18 @@ Ad URLs: India / Chennai office `https://australiatutee.netlify.app/`, UAE / Dub
   `au_whatsapp_open`, `au_copy_brief`, `au_call_click`, each with `destination`, `office`, `page_region`,
   `placement`, and never a name, number or message text. None of them is a lead: opening WhatsApp does not mean
   the message was sent. Installing Google Ads / GA4 needs its tag ID and a CSP change in `netlify.toml`.
+
+### UAE number and UAE bar (30 December 2026)
+
+- UAE / Dubai number is now **+971 50 208 8099** (WhatsApp 971502088099) on the main page, the scenes page and in
+  the JSON-LD.
+- India version of the main page: a bottom bar "In the UAE? **See our UAE page →**" with a × (remembered in
+  localStorage `tc-rgbar-x`). Desktop: a pill at the bottom right. Phones: a strip on top of the bottom action bar,
+  shown with it once the hero has scrolled away. The link uses the same switch as the footer/menu links (cookie
+  tc_uae, reloads in the UAE version). Not shown on the UAE version or to visitors who chose the India page.
+- UAE version of the main page: the same bottom bar with the Dubai office: "Dubai office" (desktop only),
+  **WhatsApp +971 50 208 8099** (opens WhatsApp with the Dubai message) and a call button, plus × (localStorage
+  `tc-rgbar-ae-x`). Same places as the India bar.
 
 Don't run the old `_tooling` builders for Australia (`assemble.py australia`,
 `build_unipage.py australia`): they would overwrite `index.html` and

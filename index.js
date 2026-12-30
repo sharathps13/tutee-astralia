@@ -1,7 +1,7 @@
 /* India / UAE: <html data-region> comes from the Netlify edge function (netlify/edge-functions/region.js).
    Without it (local preview) the page is the India version; ?region=ae previews the UAE one. */
 var TCRG=(function(){var h=document.documentElement,r=h.getAttribute('data-region');if(r!=='ae'&&r!=='in'){var q='';try{q=new URLSearchParams(location.search).get('region')||''}catch(e){}r=q==='ae'?'ae':'in';h.setAttribute('data-region',r)}
- return r==='ae'?{r:'ae',office:'Dubai',tel:'+971 55 379 9068',telHref:'+971553799068',wa:'971553799068',tz:'Asia/Dubai',hs:'UAE',home:'the UAE',homePoss:'the UAE\u2019s',code:'UAE',name:'United Arab Emirates'}
+ return r==='ae'?{r:'ae',office:'Dubai',tel:'+971 50 208 8099',telHref:'+971502088099',wa:'971502088099',tz:'Asia/Dubai',hs:'UAE',home:'the UAE',homePoss:'the UAE\u2019s',code:'UAE',name:'United Arab Emirates'}
   :{r:'in',office:'Chennai',tel:'+91 7358364959',telHref:'+917358364959',wa:'917358364959',tz:'Asia/Kolkata',hs:'India',home:'India',homePoss:'India\u2019s',code:'IND',name:'India'}})();
 (function(){
 'use strict';
@@ -2070,13 +2070,13 @@ var CAMP=null;
   else CAMP=JSON.parse(sessionStorage.getItem('tc-camp')||'null')}catch(_){}})();
 function refLine(){if(!CAMP)return '';var g=CAMP.ads||(/google/i.test(CAMP.src)&&/cpc|ppc|paid/i.test(CAMP.med));
  var t=g?'Google Ads':(CAMP.src+(CAMP.med?'/'+CAMP.med:''));if(CAMP.camp)t+=(t?' · ':'')+CAMP.camp;return t?'Ref: '+t:''}
-var OFF_BY_NUM={'971553799068':'Dubai','917358364959':'Chennai'};
+var OFF_BY_NUM={'971502088099':'Dubai','917358364959':'Chennai'};
 function hi(off){return 'Hi Tutee Connect '+off+', I’m interested in studying in Australia. Could you help me compare courses and fees?'}
 /* the message as it should leave: the shortlisted universities and the campaign tag at the end, never twice */
 function waText(t){t=String(t||'').replace(/\nShortlisted universities: [^\n]*/g,'').replace(/\nRef: [^\n]*/g,'');
  var L=window.tcShortlist?window.tcShortlist.all():[];if(L.length)t+='\nShortlisted universities: '+L.join(', ');var r=refLine();if(r)t+='\n'+r;return t}
 window.tcWaText=waText;
-function place(a){return a.closest('#chIn')?'chat':a.id==='evWa'?'direct':a.closest('.mbar')?'mobile_bar':a.closest('.tai-panel,.tai,[class*="tai-"]')?'ai_chat':a.closest('#menu,.mn-ctc')?'menu':a.closest('.tcf,footer')?'footer':a.closest('#book')?'booking':'other'}
+function place(a){return a.closest('#chIn')?'chat':a.id==='evWa'?'direct':a.closest('.rgbar')?'bottom_bar':a.closest('.mbar')?'mobile_bar':a.closest('.tai-panel,.tai,[class*="tai-"]')?'ai_chat':a.closest('#menu,.mn-ctc')?'menu':a.closest('.tcf,footer')?'footer':a.closest('#book')?'booking':'other'}
 /* WhatsApp links: the office's prefilled message if the link has none, the tags added, one intent event */
 D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');
  if(a){var h=a.getAttribute('href')||'',m=h.match(/wa\.me\/(\d+)/);if(!m)return;var num=m[1],off=OFF_BY_NUM[num]||OFFICE,k=h.indexOf('?text='),t=hi(off);
@@ -2110,4 +2110,23 @@ var dot=D.getElementById('chOn'),evH=D.getElementById('evH');
 function paint(){var s=status();if(dot&&s){dot.classList.toggle('off',!s.on);var sp=dot.querySelector('span');if(sp)sp.textContent=s.text}
  if(evH)evH.textContent='We reply within one working day · '+hoursText()}
 paint();setInterval(function(){if(!D.hidden)paint()},60000);
+})();
+
+/* India page: bottom bar "In the UAE? See our UAE page". The link uses region-boot.js's data-set-region switch
+   (remembers the choice and reloads in the UAE version). Not shown to visitors who chose the India page, or after ×. */
+/* UAE page: the same bottom bar with the Dubai office's WhatsApp and call buttons (dismissed separately). */
+(function(){var D=document,bar=D.getElementById('rgBarAe');if(!bar)return;var KEY='tc-rgbar-ae-x';
+ try{if(localStorage.getItem(KEY)==='1')return}catch(_){}
+ if(D.documentElement.getAttribute('data-region')!=='ae')return;
+ bar.hidden=false;D.body.classList.add('rg-on');
+ bar.querySelector('.rg-x').addEventListener('click',function(){bar.classList.add('is-off');D.body.classList.remove('rg-on');try{localStorage.setItem(KEY,'1')}catch(_){}setTimeout(function(){bar.hidden=true},400)});
+})();
+(function(){var D=document,bar=D.getElementById('rgBar');if(!bar)return;
+ var KEY='tc-rgbar-x';
+ function chosenIndia(){try{return /(?:^|;\s*)tc_india=1/.test(D.cookie||'')}catch(_){return false}}
+ function hidden(){try{return localStorage.getItem(KEY)==='1'}catch(_){return false}}
+ if(D.documentElement.getAttribute('data-region')!=='in'||chosenIndia()||hidden())return;
+ bar.hidden=false;D.body.classList.add('rg-on');
+ bar.querySelector('.rg-x').addEventListener('click',function(){bar.classList.add('is-off');D.body.classList.remove('rg-on');try{localStorage.setItem(KEY,'1')}catch(_){}setTimeout(function(){bar.hidden=true},400)});
+ bar.querySelector('.rg-go').addEventListener('click',function(){if(window.tcTrack)tcTrack('au_region_switch',{placement:'bottom_bar',to:'ae'})},true);
 })();
