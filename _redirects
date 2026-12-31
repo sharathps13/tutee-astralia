@@ -1,0 +1,33 @@
+# Tutee Connect Australia: one page, two versions (31 Dec 2026).
+#   /in   India version (Chennai office): India and every other country
+#   /uae  UAE version (Dubai office)
+# Both are index.html: netlify/edge-functions/region.js reads the address and marks the page
+# data-region="in" or "ae", and sets that version's canonical link, title and description.
+# Rules run top to bottom; the first match wins. "!" applies the rule even though index.html exists.
+
+# The home page goes to a version: the old ?region= links first, then the visitor's own choice from
+# "See our UAE page" / "See our India page" (cookie, 180 days), then the visitor's country.
+/              region=ae   /uae   302!
+/              region=in   /in    302!
+/              /uae   302!  Cookie=tc_uae
+/              /in    302!  Cookie=tc_india
+/              /uae   302!  Country=ae
+/              /in    302!
+/index.html    region=ae   /uae   302!
+/index.html    region=in   /in    302!
+/index.html    /uae   302!  Cookie=tc_uae
+/index.html    /in    302!  Cookie=tc_india
+/index.html    /uae   302!  Country=ae
+/index.html    /in    302!
+
+# Other names people may type.
+/india         /in    301!
+/dubai         /uae   301!
+
+# The two versions themselves.
+/in            /index.html   200!
+/uae           /index.html   200!
+
+# The Australian scenes version was removed on 31 Dec 2026: old links go to the home page.
+/scenes.html   /      301!
+/index_au.js   /404.html     404!

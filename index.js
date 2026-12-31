@@ -1851,7 +1851,7 @@ if(phone.addEventListener)phone.addEventListener('change',sync);
 var ml=$('.mn-l');if(ml){var cta=D.createElement('div');cta.className='mn-cta';
  cta.innerHTML='<a class="c1" href="#book-call" data-s="book">Book a free call →</a><a class="c2" href="'+WA+'" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="c3" data-mn-ai>✦ Ask Tutee AI</button>';
  ml.parentNode.insertBefore(cta,ml.nextSibling);
- var ct=D.createElement('div');ct.className='mn-ctc';ct.innerHTML='<a href="tel:'+TCRG.telHref+'">'+TCRG.tel+'</a><a href="mailto:info@tuteeconnect.com">info@tuteeconnect.com</a><p class="mn-rg"><span data-r="in"><img src="assets/img/flags/ae.svg" alt="" width="22" height="22" loading="lazy">In the UAE? <a href="?region=ae" data-set-region="ae">See our UAE page</a></span><span data-r="ae"><img src="assets/img/flags/in.svg" alt="" width="22" height="22" loading="lazy">Not in the UAE? <a href="?region=in" data-set-region="in">See our India page</a></span></p>';cta.parentNode.insertBefore(ct,cta.nextSibling);
+ var ct=D.createElement('div');ct.className='mn-ctc';ct.innerHTML='<a href="tel:'+TCRG.telHref+'">'+TCRG.tel+'</a><a href="mailto:info@tuteeconnect.com">info@tuteeconnect.com</a><p class="mn-rg"><span data-r="in"><img src="assets/img/flags/ae.svg" alt="" width="22" height="22" loading="lazy">In the UAE? <a href="/uae" data-set-region="ae">See our UAE page</a></span><span data-r="ae"><img src="assets/img/flags/in.svg" alt="" width="22" height="22" loading="lazy">Not in the UAE? <a href="/in" data-set-region="in">See our India page</a></span></p>';cta.parentNode.insertBefore(ct,cta.nextSibling);
  $('[data-mn-ai]',cta).addEventListener('click',function(){var b=$('#ilMenu');if(b&&b.getAttribute('aria-expanded')==='true')b.click();setTimeout(function(){window.TuteeAI&&TuteeAI.open()},350)});
  $('.c1',cta).addEventListener('click',function(){var b=$('#ilMenu');if(b&&b.getAttribute('aria-expanded')==='true')setTimeout(function(){b.getAttribute('aria-expanded')==='true'&&b.click()},50)})}
 /* 2a. phone menu: the UK page's layout (a call-to-action bar, two-column cards with icon, number and one line,
@@ -2076,7 +2076,7 @@ function hi(off){return 'Hi Tutee Connect '+off+', I’m interested in studying 
 function waText(t){t=String(t||'').replace(/\nShortlisted universities: [^\n]*/g,'').replace(/\nRef: [^\n]*/g,'');
  var L=window.tcShortlist?window.tcShortlist.all():[];if(L.length)t+='\nShortlisted universities: '+L.join(', ');var r=refLine();if(r)t+='\n'+r;return t}
 window.tcWaText=waText;
-function place(a){return a.closest('#chIn')?'chat':a.id==='evWa'?'direct':a.closest('.rgbar')?'bottom_bar':a.closest('.mbar')?'mobile_bar':a.closest('.tai-panel,.tai,[class*="tai-"]')?'ai_chat':a.closest('#menu,.mn-ctc')?'menu':a.closest('.tcf,footer')?'footer':a.closest('#book')?'booking':'other'}
+function place(a){return a.closest('#chIn')?'chat':a.id==='evWa'?'direct':a.closest('.rgbar')?'bottom_bar':a.closest('.dock')?'dock':a.closest('#lead')?'form':a.closest('.mbar')?'mobile_bar':a.closest('.tai-panel,.tai,[class*="tai-"]')?'ai_chat':a.closest('#menu,.mn-ctc')?'menu':a.closest('.tcf,footer')?'footer':a.closest('#book')?'booking':'other'}
 /* WhatsApp links: the office's prefilled message if the link has none, the tags added, one intent event */
 D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');
  if(a){var h=a.getAttribute('href')||'',m=h.match(/wa\.me\/(\d+)/);if(!m)return;var num=m[1],off=OFF_BY_NUM[num]||OFFICE,k=h.indexOf('?text='),t=hi(off);
@@ -2110,17 +2110,11 @@ var dot=D.getElementById('chOn'),evH=D.getElementById('evH');
 function paint(){var s=status();if(dot&&s){dot.classList.toggle('off',!s.on);var sp=dot.querySelector('span');if(sp)sp.textContent=s.text}
  if(evH)evH.textContent='We reply within one working day · '+hoursText()}
 paint();setInterval(function(){if(!D.hidden)paint()},60000);
+window.tcStatus=status;window.tcHoursText=hoursText;
 })();
 
 /* India page: bottom bar "In the UAE? See our UAE page". The link uses region-boot.js's data-set-region switch
    (remembers the choice and reloads in the UAE version). Not shown to visitors who chose the India page, or after ×. */
-/* UAE page: the same bottom bar with the Dubai office's WhatsApp and call buttons (dismissed separately). */
-(function(){var D=document,bar=D.getElementById('rgBarAe');if(!bar)return;var KEY='tc-rgbar-ae-x';
- try{if(localStorage.getItem(KEY)==='1')return}catch(_){}
- if(D.documentElement.getAttribute('data-region')!=='ae')return;
- bar.hidden=false;D.body.classList.add('rg-on');
- bar.querySelector('.rg-x').addEventListener('click',function(){bar.classList.add('is-off');D.body.classList.remove('rg-on');try{localStorage.setItem(KEY,'1')}catch(_){}setTimeout(function(){bar.hidden=true},400)});
-})();
 (function(){var D=document,bar=D.getElementById('rgBar');if(!bar)return;
  var KEY='tc-rgbar-x';
  function chosenIndia(){try{return /(?:^|;\s*)tc_india=1/.test(D.cookie||'')}catch(_){return false}}
@@ -2129,4 +2123,152 @@ paint();setInterval(function(){if(!D.hidden)paint()},60000);
  bar.hidden=false;D.body.classList.add('rg-on');
  bar.querySelector('.rg-x').addEventListener('click',function(){bar.classList.add('is-off');D.body.classList.remove('rg-on');try{localStorage.setItem(KEY,'1')}catch(_){}setTimeout(function(){bar.hidden=true},400)});
  bar.querySelector('.rg-go').addEventListener('click',function(){if(window.tcTrack)tcTrack('au_region_switch',{placement:'bottom_bar',to:'ae'})},true);
+})();
+
+/* ================= UK-page features (31 Dec 2026): new tabs, /in and /uae, the consultation form, Botim =================
+   Modelled on uk.tuteeconnect.com/in and /uae, in this page's colours. */
+(function(){'use strict';
+var D=document,root=D.documentElement;
+var AE=root.getAttribute('data-region')==='ae';
+var OFFICE=AE?'Dubai':'Chennai',NUM=AE?'+971 50 208 8099':'+91 73583 64959';
+var FRAMED=true;try{FRAMED=window.self!==window.top}catch(_){}
+function track(ev,p){if(window.tcTrack)window.tcTrack(ev,p||{})}
+
+/* ---------- 1. Links to another page open in a new tab ----------
+   Every link that leads away from this page opens in a new tab: the other Tutee Connect sites, tuteeconnect.com,
+   WhatsApp, Google reviews, the universities page, the other office's version (/in or /uae). Links to a part of this
+   page stay in it, so the free consultation links (#book-call) keep the visitor here; so do phone and email links.
+   Applied when the page is ready and again at every click, so links built later follow the same rule. */
+function key(u){var p=u.pathname.replace(/\/index\.html$/,'/');return p==='/'?keyHere():p.replace(/(.)\/$/,'$1')}
+function keyHere(){var p=location.pathname.replace(/\/index\.html$/,'/');return p.replace(/(.)\/$/,'$1')}
+function mark(a){var h=a.getAttribute('href'),u;
+ if(!h||h.charAt(0)==='#'||a.hasAttribute('download')||a.hasAttribute('data-same-tab'))return;
+ if(a.hasAttribute('data-set-region')&&FRAMED)return;            // the preview switches version in place
+ try{u=new URL(h,location.href)}catch(_){return}
+ if(!/^https?:$/.test(u.protocol)||/\.vcf$/i.test(u.pathname))return;
+ var ours=u.host===location.host;
+ if(ours&&key(u)===keyHere()&&!a.hasAttribute('data-set-region'))return;   // this page, another section
+ if(a.target!=='_blank'){a.target='_blank';a.rel=ours?'opener':'noopener'}
+ if(!/new tab/i.test(a.textContent+(a.getAttribute('aria-label')||''))&&!a.hasAttribute('aria-describedby'))a.setAttribute('aria-describedby','tc-new-tab')}
+(function(){var s=D.createElement('span');s.id='tc-new-tab';s.hidden=true;s.textContent='Opens in a new tab';D.body.appendChild(s);
+ function all(){[].forEach.call(D.querySelectorAll('a[href]'),mark)}all();
+ // sections are built in short steps after this runs (menus, footer, news): mark them too once the page has settled
+ window.addEventListener('load',function(){setTimeout(all,300);setTimeout(all,3000)});
+ ['click','auxclick'].forEach(function(t){window.addEventListener(t,function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a)mark(a)},true)})})();
+
+/* ---------- 2. "Your request" now shows the shortlist only ---------- */
+(function(){var box=D.querySelector('#book .ch-sum');if(!box)return;
+ function paint(){var n=window.tcShortlist?window.tcShortlist.all().length:0;box.classList.toggle('has-sl',n>0)}
+ if(window.tcShortlist&&window.tcShortlist.onChange)window.tcShortlist.onChange(paint);paint()})();
+
+/* ---------- 3. The consultation form ("Tell us about you") ----------
+   Sent to /api/enquiry (netlify/functions/enquiry.mjs), which emails it to business@tuteeconnect.com through Resend
+   and, when configured, stores it in Supabase. A lead is counted (au_lead_submitted) only after the server says so. */
+var form=D.getElementById('lfForm'),lead=D.getElementById('lead');
+var DONE='tc_au_lead_done';
+var RULES={'+91':[10,10,/^[6-9]/,'Indian mobile numbers start with 6, 7, 8 or 9.'],'+971':[8,9,/^[2-9]/,'UAE numbers have 8 or 9 digits after +971 (mobiles start with 5).'],
+ '+44':[9,10],'+1':[10,10],'+61':[9,9],'+65':[8,8],'+60':[9,10],'+64':[8,10],'+966':[9,9],'+974':[8,8],'+965':[8,8],'+968':[8,8],'+973':[8,8],
+ '+92':[10,10],'+94':[9,9],'+977':[10,10],'+880':[10,10],'+63':[10,10],'+62':[9,12],'+86':[11,11],'+27':[9,9],'+234':[10,10],'+254':[9,9],'+20':[10,10]};
+function checkName(v){v=v.trim();if(!v)return 'Enter your full name.';if(v.replace(/[^A-Za-z\u00C0-\u024F\u0900-\u097F\u0600-\u06FF]/g,'').length<2)return 'Enter your full name using letters.';if(/\d/.test(v))return 'Names can’t contain numbers.';return ''}
+function checkEmail(v){v=v.trim();if(!v)return 'Enter your email address.';if(!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v)||/\.\./.test(v))return 'Enter an email like name@example.com.';
+ if(/@(example\.(com|org|net)|test\.com|mailinator\.com|yopmail\.com|tempmail\.[a-z]+)$/i.test(v))return 'Please use an email address you check.';return ''}
+function phoneDigits(code,raw){var d=String(raw||'').replace(/\D/g,''),cc=code.slice(1);if(d.length>10&&d.indexOf(cc)===0)d=d.slice(cc.length);if(d.charAt(0)==='0')d=d.slice(1);return d}
+function checkPhone(code,raw){var d=phoneDigits(code,raw);if(!d)return 'Enter your phone number.';var r=RULES[code]||[6,14];
+ if(d.length<r[0]||d.length>r[1])return 'Numbers for '+code+' have '+(r[0]===r[1]?r[0]:r[0]+'–'+r[1])+' digits; this has '+d.length+'.';
+ if(r[2]&&!r[2].test(d))return r[3]||'That doesn’t look like a valid '+code+' number.';if(/^(\d)\1+$/.test(d))return 'Please enter a real phone number.';return ''}
+function setErr(f,msg){var w=f.closest('.lf-f'),e=w&&w.querySelector('.lf-err');if(!w)return;w.classList.toggle('is-bad',!!msg);f.setAttribute('aria-invalid',msg?'true':'false');if(e)e.textContent=msg||''}
+function camp(){try{return JSON.parse(sessionStorage.getItem('tc-camp')||'null')||{}}catch(_){return {}}}
+function stored(){try{var d=JSON.parse(localStorage.getItem(DONE)||'null');return d&&Date.now()-d.at<7*864e5?d:null}catch(_){return null}}
+function promise(how){if(how==='WhatsApp me')return 'WhatsApp you within one working day';if(how==='Botim')return 'message you on Botim within one working day';
+ if(how==='Direct Call'){var s=window.tcStatus&&window.tcStatus();if(s&&s.on)return 'call you shortly';if(s)return 'call you '+s.text.replace(/^Counsellors back /,'');}
+ return 'call or WhatsApp you within one working day'}
+if(form&&lead){
+ var $=function(s){return form.querySelector(s)};
+ var code=$('#lfCode'),home=$('#lfHome'),body=lead.querySelector('.lf-body'),done=lead.querySelector('.lf-done'),btn=$('.lf-go'),err=$('.lf-msg'),btnHTML=btn.innerHTML;
+ // the office's country first: country code and "Where do you live?"
+ code.value=AE?'+971':'+91';
+ if(AE){var gs=home.querySelectorAll('optgroup');if(gs.length>1)home.insertBefore(gs[1],gs[0])}
+ // Botim is offered on the UAE version only
+ if(!AE)[].forEach.call(form.querySelectorAll('[data-reach-ae]'),function(l){l.remove()});
+ var started=false;form.addEventListener('input',function(){if(!started){started=true;track('au_form_start',{placement:'form'})}});
+ var checks={lfName:function(f){return checkName(f.value)},lfEmail:function(f){return checkEmail(f.value)},lfPhone:function(f){return checkPhone(code.value,f.value)}};
+ Object.keys(checks).forEach(function(id){var f=$('#'+id),seen=false;
+  f.addEventListener('blur',function(){if(f.value.trim()){seen=true;setErr(f,checks[id](f))}});
+  f.addEventListener('input',function(){if(seen)setErr(f,checks[id](f))})});
+ code.addEventListener('change',function(){var f=$('#lfPhone');if(f.value.trim())setErr(f,checks.lfPhone(f))});
+ function showDone(d,fresh){var first=String(d.name||'').trim().split(/\s+/)[0];
+  done.querySelector('.lf-done-h').textContent='Thank you'+(first?', '+first:'')+'.';
+  done.querySelector('.lf-done-p').textContent='Your enquiry has reached our '+(d.office||OFFICE)+' team. A counsellor will '+promise(d.reach)+'.';
+  body.hidden=true;done.hidden=false;if(fresh){try{done.querySelector('.lf-done-h').focus({preventScroll:true})}catch(_){}}}
+ var was=stored();if(was)showDone(was,false);
+ form.addEventListener('submit',function(e){e.preventDefault();if(btn.disabled)return;err.textContent='';err.classList.remove('on');
+  var bad=null;Object.keys(checks).forEach(function(id){var f=$('#'+id),m=checks[id](f);setErr(f,m);if(m&&!bad)bad=f});
+  if(bad){bad.focus();return}
+  var reach=form.querySelector('input[name="reach"]:checked'),c=camp(),list=window.tcShortlist?window.tcShortlist.all():[];
+  var val=function(s){var f=$(s);return f?f.value.trim():''};
+  var data={name:val('#lfName'),email:val('#lfEmail'),phone:code.value+' '+phoneDigits(code.value,val('#lfPhone')),
+   destination:'Australia – free consultation',from_name:'Tutee Connect Australia website',page:location.origin+location.pathname,
+   botcheck:$('[name="botcheck"]').checked?'1':'',
+   study_level:val('#lfLevel'),course:val('#lfCourse').slice(0,120),intake:val('#lfIntake'),preferred_contact:reach?reach.value:'',
+   lives_in:home.value,office:OFFICE,shortlist:list.slice(0,10).join(', '),form_location:'Booking section',
+   utm_source:c.src||'',utm_medium:c.med||'',utm_campaign:c.camp||'',ads_click:c.ads?'yes':''};
+  if(FRAMED){err.textContent='This is the preview: on the live site your enquiry goes straight to our '+OFFICE+' team. Nothing was sent.';err.classList.add('on');return}
+  btn.disabled=true;btn.innerHTML='<span>Sending…</span>';
+  fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+   .then(function(r){return r.json().catch(function(){return {success:false}})})
+   .then(function(res){if(res&&res.success){var d={name:data.name.split(/\s+/)[0],reach:data.preferred_contact,office:OFFICE,at:Date.now()};
+     try{localStorage.setItem(DONE,JSON.stringify(d))}catch(_){}
+     form.reset();code.value=AE?'+971':'+91';showDone(d,true);track('au_lead_submitted',{placement:'form',preferred_contact:d.reach||'not given'})}
+    else fail(res&&res.message)})
+   .catch(function(){fail('The connection dropped. Check your internet and try again.')})
+   .then(function(){btn.disabled=false;btn.innerHTML=btnHTML})});
+ function fail(m){err.innerHTML='';err.appendChild(D.createTextNode((m||'Your details were not sent.')+' You can also WhatsApp us on '));
+  var a=D.createElement('a');a.href='https://wa.me/'+NUM.replace(/\D/g,'');a.target='_blank';a.rel='noopener';a.textContent=NUM;err.appendChild(a);err.appendChild(D.createTextNode('.'));err.classList.add('on')}
+ lead.querySelector('.lf-again').addEventListener('click',function(){try{localStorage.removeItem(DONE)}catch(_){}done.hidden=true;body.hidden=false;var f=$('#lfName');if(f)f.focus()});
+}
+
+/* ---------- 4. Botim (UAE version) ----------
+   Botim has no link that opens a chat with a phone number or carries a message, so, as on the UK page, a card copies
+   the message and says where to paste it; on a phone it also saves our number as a contact (Botim finds people through
+   the phone's contacts), and on Android "Open Botim" opens the app. Nothing here leads to Botim's website. */
+var ANDROID=/Android/i.test(navigator.userAgent),PHONE=ANDROID||/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var BT_NUM='+971 50 208 8099',CONTACT='assets/tutee-connect-dubai.vcf',CONTACT_NAME='Tutee Connect Dubai';
+var BT_SVG='<svg viewBox="-6 -3.2 34 34" aria-hidden="true"><path fill="currentColor" d="M12.396 27.0848L9.66683 27.0704C4.34178 27.0691 0 22.7169 0 17.3683V3.26177C0 1.7379 1.23137 0.5 2.75524 0.5C4.2791 0.5 5.51047 1.73398 5.51047 3.26307V17.3748C5.51047 19.6757 7.38038 21.5508 9.67336 21.5508L12.4025 21.5652C14.6929 21.5652 16.5654 19.7109 16.5654 17.4349C16.5654 15.1589 14.6955 13.3047 12.3907 13.3047H11.0431C9.52189 13.3047 8.28791 12.0707 8.28791 10.5416C8.28791 9.01251 9.51928 7.77852 11.0431 7.77852H12.3907C17.7301 7.77852 22.0719 12.1059 22.0719 17.4297C22.0719 22.7534 17.7314 27.0808 12.3907 27.0808V27.0861L12.3946 27.0822L12.396 27.0848Z"/><path fill="#b3bcf2" d="M2.7461 6.05343C4.26343 6.05343 5.49219 4.82076 5.49219 3.2995C5.49219 1.77824 4.26343 0.546875 2.7461 0.546875C1.22876 0.546875 0 1.77955 0 3.30081C0 4.82206 1.22876 6.05474 2.7461 6.05474V6.05343Z"/><path fill="#b3bcf2" d="M11.0391 13.295C12.5564 13.295 13.7852 12.0623 13.7852 10.541C13.7852 9.01978 12.5564 7.78711 11.0391 7.78711C9.52173 7.78711 8.29297 9.01978 8.29297 10.541C8.29297 12.0623 9.52173 13.295 11.0391 13.295Z"/></svg>';
+window.tcBotimSvg=BT_SVG;
+[].forEach.call(D.querySelectorAll('[data-botim-ic]'),function(s){s.innerHTML=BT_SVG});
+function btMessage(){var L=['Hi Tutee Connect Dubai, I’m interested in studying in Australia. Could you help me compare courses and fees?',''],add=function(k,v){if(v)L.push('• '+k+': '+v)};
+ add('Study destination','Australia');
+ var list=window.tcShortlist?window.tcShortlist.all():[];add('Shortlisted universities',list.length?list.slice(0,8).join(', '):'');
+ if(form){var g=function(s){var f=form.querySelector(s);return f&&f.value?f.value.trim():''};add('Study level',g('#lfLevel'));add('Course',g('#lfCourse').slice(0,80));add('Start',g('#lfIntake'));add('I live in',g('#lfHome'))}
+ var c=camp();if(c.ads||c.camp)L.push('','Ref: '+(c.ads?'Google Ads':c.src||'')+(c.camp?' · '+c.camp:''));
+ L.push('','Sent from the Australia page (Dubai office)');return L.join('\n')}
+function copy(t){function old(){var x=D.createElement('textarea'),ok=false;x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:0;left:0;opacity:0';(card||D.body).appendChild(x);x.select();try{ok=D.execCommand('copy')}catch(_){}x.remove();return ok?Promise.resolve():Promise.reject()}
+ return navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).catch(old):old()}
+var card=null,back=null;
+function closeCard(){if(!card)return;var c=card;card=null;c.classList.remove('on');D.removeEventListener('keydown',onKey,true);setTimeout(function(){c.remove()},260);if(back&&D.body.contains(back))try{back.focus({preventScroll:true})}catch(_){}}
+function onKey(e){if(e.key==='Escape'){e.stopPropagation();closeCard();return}if(e.key!=='Tab'||!card)return;var f=card.querySelectorAll('button,a[href]'),a=f[0],z=f[f.length-1];
+ if(e.shiftKey&&D.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}}
+function openCard(from){if(card)return;back=from;var text=btMessage();
+ var find=PHONE?'Save our number, open Botim and choose '+CONTACT_NAME+', then paste your message.':'Find our number in Botim, then paste your message.';
+ card=D.createElement('div');card.className='bt-wrap';
+ card.innerHTML='<div class="bt-card" role="dialog" aria-modal="true" aria-labelledby="btH" aria-describedby="btP"><span class="bt-ic">'+BT_SVG+'</span>'
+  +'<h2 id="btH">Chat with our Dubai team on Botim</h2><p id="btP" role="status">'+find+'</p>'
+  +'<div class="bt-step"><span>1. Our number<b>'+BT_NUM+'</b></span>'+(PHONE?'<a class="bt-copy" href="'+CONTACT+'" data-same-tab>Save contact</a>':'<button class="bt-copy" type="button" data-copy="number">Copy</button>')+'</div>'
+  +'<div class="bt-step"><span>2. Your message</span><button class="bt-copy" type="button" data-copy="message">Copy</button></div>'
+  +'<div class="bt-msg" tabindex="0" role="group" aria-label="Your message"></div>'
+  +(ANDROID?'<a class="bt-go" href="intent://botim.me/main/chatlist#Intent;scheme=bot;package=im.thebot.messenger;end">Open Botim</a>':'')
+  +'<button class="bt-x" type="button" aria-label="Close">×</button></div>';
+ card.querySelector('.bt-msg').textContent=text;var says=card.querySelector('#btP');
+ [].forEach.call(card.querySelectorAll('[data-copy]'),function(b){var t=0;b.addEventListener('click',function(){copy(b.getAttribute('data-copy')==='message'?text:BT_NUM.replace(/\s/g,'')).then(function(){b.textContent='Copied'},function(){b.textContent='Not copied'});clearTimeout(t);t=setTimeout(function(){b.textContent='Copy'},2500)})});
+ card.querySelector('.bt-x').addEventListener('click',closeCard);card.addEventListener('click',function(e){if(e.target===card)closeCard()});
+ D.addEventListener('keydown',onKey,true);D.body.appendChild(card);
+ copy(text).then(function(){says.textContent='Your message is copied. '+find.replace('paste your message','paste it')},function(){});
+ void card.offsetWidth;card.classList.add('on');try{card.querySelector('.bt-copy').focus({preventScroll:true})}catch(_){}
+ track('au_botim_open',{placement:from.closest('.dock')?'dock':from.closest('footer,.tcf')?'footer':from.closest('#book')?'booking':'other'})}
+D.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('[data-botim]');if(!a)return;e.preventDefault();if(root.getAttribute('data-region')!=='ae')return;openCard(a)});
+D.addEventListener('keydown',function(e){var a=(e.key==='Enter'||e.key===' ')&&e.target&&e.target.closest&&e.target.closest('[data-botim]');if(a&&a.tagName!=='BUTTON'){e.preventDefault();a.click()}});
+
+/* ---------- 5. Floating Botim + WhatsApp buttons (UAE version) ---------- */
+(function(){var dock=D.getElementById('dock');if(!dock||!AE)return;dock.hidden=false;D.body.classList.add('dock-on');
+ function sl(){var n=window.tcShortlist?window.tcShortlist.all().length:0;D.body.classList.toggle('sl-has',n>0)}if(window.tcShortlist&&window.tcShortlist.onChange)window.tcShortlist.onChange(sl);sl()})();
 })();

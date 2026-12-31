@@ -3,8 +3,8 @@
 The Australia landing page for Tutee Connect (Study | Immigration): a dark
 "midnight" one-page site with live city clocks, a city-match tool, the 5-step
 route, the post-study pathway, intake planner, QS 2027 universities, loan
-partners, stories, FAQ, the Tutee AI chat and a "book a free call" chat that
-turns into a WhatsApp message. Plain static files: no build step, nothing to
+partners, stories, FAQ, the Tutee AI chat and a free-consultation form
+("Tell us about you", sent to /api/enquiry). Plain static files: no build step, nothing to
 install.
 
 ## Files
@@ -16,18 +16,21 @@ libs.js                       bundled libraries (GSAP + ScrollTrigger + Flip, Sp
                               canvas-confetti, Atropos, Lenis, CountUp, simplex-noise)
 tsparticles.slim.bundle.min.js  star background, loaded only on capable desktops
 universities.html             University Explorer (QS 2027, top 30) + universities.js
-scenes.html                   alternative version with animated Australian scenes in the
-                              background (uses index_au.js instead of index.js)
-logo.png, mark.png            Tutee Connect logo and round mark (also the favicon)
+logo.png, mark.png            Tutee Connect logo and round mark
+assets/img/icons/              favicons (favicon.ico, 32/192 px PNG, apple-touch-icon)
+assets/tutee-connect-dubai.vcf the Dubai contact card the Botim card offers on phones
 hero-*.webp, city-*.webp      photos; the -m.webp files are smaller copies for phones
 img/aus-*.webp                Destinations reel photos
 partners/                     loan partner logos
 netlify.toml                  Netlify settings and security headers
+_redirects                    /in and /uae, and the home page's routing by choice and country
+netlify/edge-functions/region.js  marks the page India or UAE and sets the /uae head tags
+netlify/functions/enquiry.mjs the enquiry form's endpoint (/api/enquiry)
 serve.py                      local preview server
 ```
 
-`assets/` and `netlify/functions/enquiry.mjs` belong to the previous version of
-the page. The new pages don't use them; they are left in place so nothing else
+`assets/` (apart from `assets/js/region-boot.js`, `assets/js/tc-reviews.js`, `assets/img/` and the
+.vcf) belongs to the previous version of the page. The new pages don't use them; they are left in place so nothing else
 breaks and can be removed later.
 
 ## Preview locally
@@ -64,8 +67,6 @@ handlers. `netlify.toml` is edited in this repository; don't run
   the domain is final.
 - **Social image:** `img/og-study-in-australia.jpg`, a 1200×630 logo card. The site's photos are
   CC BY / CC BY-SA and need a visible credit, which a share card can't show.
-- **Not indexed:** `scenes.html` is served with `X-Robots-Tag: noindex, follow`, because it
-  is a near-copy of the main page.
 - **Preview page not published:** `tutee-australia-preview.html` returns the 404 page in
   production. Its form needs an inline script, which the CSP blocks, so the browser fell
   back to a plain GET submission that put the visitor's name, email, phone number and
@@ -103,8 +104,7 @@ handlers. `netlify.toml` is edited in this repository; don't run
   and Tutee AI open `wa.me` with a generic greeting; the booking message adds only the study
   level, intake and city. WhatsApp already shows us the sender's number and profile name,
   and a prefilled link is kept in browser history and reaches WhatsApp's servers before it's
-  sent. The chat still asks for a name and number, which now stay on the page. The same
-  change is in `index_au.js`, which `scenes.html` uses.
+  sent. The chat still asks for a name and number, which now stay on the page.
 
 ### Answer engines (AEO / GEO), December 2026
 
@@ -114,7 +114,7 @@ handlers. `netlify.toml` is edited in this repository; don't run
   8-year pathway (both routes). Below the Tutee Answers panel, `#quick-answers` holds 9 more
   `<details>` questions. The interactive widgets are unchanged; this copy is generated from the
   same data as `index.js` (`CITIES`, `U`, `SV`, `ST`, `VS`), so **when you change those arrays or a
-  visa figure, update `index.html` too** (same text in `scenes.html`).
+  visa figure, update `index.html` too**.
 - **Structured data:** `FAQPage` and `HowTo` JSON-LD are plain `<script type="application/ld+json">`
   blocks in the head (no URLs needed). The `WebSite`/`WebPage`, `EducationalOrganization` (Chennai
   and Dubai offices, numbers as on tuteeconnect.com), `Service` and `BreadcrumbList` blocks use
@@ -155,7 +155,7 @@ handlers. `netlify.toml` is edited in this repository; don't run
 
 Chosen per section from three options each; phones only (767px wide or less), the desktop page is unchanged.
 The CSS is the `<style id="mx6">` block before `</head>`; the JS is in the "phone pages" block of `index.js`
-(and `index_au.js`).
+
 
 | Section | Phone layout |
 |---|---|
@@ -213,7 +213,7 @@ The CSS is the `<style id="mx6">` block before `</head>`; the JS is in the "phon
 
 Nothing on screen changed; the same layout was checked element by element at phone, tablet, 4:3, 16:10, 16:9 and
 5:4 sizes.
-- **Start-up in short pieces:** `index.js` / `index_au.js` used to set every section up in one go (well over a
+- **Start-up in short pieces:** `index.js` used to set every section up in one go (well over a
   second on a mid-range phone, during which the page could not scroll or respond). The start-up now runs the same
   steps in the same order in slices of about 10 ms, letting the browser paint and respond between them; the hero
   (and the lite-mode switch it reads) is set up first because it shares nothing with the other sections. The
@@ -239,7 +239,7 @@ Copied from the Ireland page's directory (irelandtutee.netlify.app/universities)
   the comparison table a "Your shortlist" row; "Get advice on these options" also shortlists the universities
   being compared. A saffron tray at the bottom shows the count, "Added: <name>" for a moment, a clear button and
   **Book Free Consultation**, which goes to the main page's booking section. The compare bar moves up above it.
-- **Main page (`index.html` / `index.js`, not the scenes page):** a floating **"N shortlisted · Review & check
+- **Main page (`index.html` / `index.js`):** a floating **"N shortlisted · Review & check
   in"** button leads to the booking section (it steps aside while that section is on screen), and "Your request"
   there lists the shortlisted universities as chips (× removes one everywhere, "+ Add universities" opens the
   explorer). The booking chat's WhatsApp brief adds a "Shortlisted universities: …" line.
@@ -249,7 +249,7 @@ Copied from the Ireland page's directory (irelandtutee.netlify.app/universities)
 ### Google Ads landing pages (30 December 2026)
 
 Ad URLs: India / Chennai office `https://australiatutee.netlify.app/`, UAE / Dubai office
-`https://australiatutee.netlify.app/?region=ae`. Main page only (not the scenes page).
+`https://australiatutee.netlify.app/?region=ae`. Main page only.
 - **One office per page.** Every WhatsApp and phone link goes to the page version's office (Chennai
   +91 73583 64959, Dubai +971 50 208 8099, from `TCRG` at the top of `index.js`). The footer no longer lists the
   other office's number (the "See our UAE/India page" links stay). `?region=` now holds for the whole visit
@@ -278,8 +278,7 @@ Ad URLs: India / Chennai office `https://australiatutee.netlify.app/`, UAE / Dub
 
 ### UAE number and UAE bar (30 December 2026)
 
-- UAE / Dubai number is now **+971 50 208 8099** (WhatsApp 971502088099) on the main page, the scenes page and in
-  the JSON-LD.
+- UAE / Dubai number is now **+971 50 208 8099** (WhatsApp 971502088099) on the page and in the JSON-LD.
 - India version of the main page: a bottom bar "In the UAE? **See our UAE page →**" with a × (remembered in
   localStorage `tc-rgbar-x`). Desktop: a pill at the bottom right. Phones: a strip on top of the bottom action bar,
   shown with it once the hero has scrolled away. The link uses the same switch as the footer/menu links (cookie
@@ -356,3 +355,47 @@ The section is marked with `data-tc-reviews`, once per page. Its `data-place-id`
 4. Redeploy.
 
 Never put the key in the repository or in browser code.
+
+### UK-page features: /in and /uae, the form, Botim, new tabs (31 December 2026)
+
+Modelled on uk.tuteeconnect.com/in and /uae. **The Australian scenes version was removed**: delete
+`scenes.html` and `index_au.js` from the repository (`_redirects` already sends `/scenes.html` to the home page).
+
+- **Two addresses, one page.** `/in` is the India version (Chennai office, also the rest of the world) and `/uae` the
+  UAE version (Dubai office). Both serve `index.html` (`_redirects`); `netlify/edge-functions/region.js` marks the
+  page `data-region="in"` or `"ae"` by the address, and on `/uae` sets the canonical link, og:url, title and
+  descriptions for the UAE. The home page `/` sends visitors on with a 302: old `?region=` links first, then their own
+  choice (cookie `tc_uae` / `tc_india`), then their country (UAE → `/uae`, everyone else → `/in`). `/india` and
+  `/dubai` also work. Ads: use `https://<site>/in` and `https://<site>/uae` as final URLs.
+  `assets/js/region-boot.js` reads the address too, so the page is right before the edge function's attribute
+  arrives, and keeps it for the visit (the universities page links back to the same version).
+  `scripts/netlify-build.sh` lists `/in`, `/uae` and `/universities.html` in sitemap.xml; the HTML has hreflang
+  alternates (en-IN `/in`, en-AE `/uae`, x-default `/in`).
+- **"See our UAE page" / "See our India page"** (footer, menus, the India page's bottom bar) open the other version in
+  a new tab and remember the choice for the home page.
+- **New tabs.** Every link to another page or site opens in a new tab (other Tutee Connect sites, tuteeconnect.com,
+  WhatsApp, Google reviews, the universities page, the other version). Links to a part of this page stay in it, so
+  the free-consultation links (`#book-call`) keep the visitor here; phone and email links too. The rule (end of
+  `index.js`) is applied when the page has loaded and again at every click, so links added later follow it.
+- **The consultation form** replaces the booking chat: full name, email, country code + phone (required), course,
+  study level, start date, "How should our counsellor reach you?" (WhatsApp me / Direct Call, plus Botim on the UAE
+  version) and "Where do you live?" (Indian states and the emirates, the page's own country first). Checks the name,
+  email and phone (digits per country code) as you go. It posts JSON to `/api/enquiry`
+  (`netlify/functions/enquiry.mjs`), which emails it to business@tuteeconnect.com through Resend and, if configured,
+  stores it in Supabase. Sent with it: destination "Australia – free consultation", the office (Chennai/Dubai), page
+  address, shortlist, utm source/medium/campaign and whether the visit came from a Google Ads click (never the click
+  id). **Needs `RESEND_API_KEY`** in this Netlify site's environment variables (optionally `SUPABASE_URL`,
+  `SUPABASE_SERVICE_ROLE_KEY`, `SITE_COUNTRY=Australia`; `MAIL_FROM` must be on a domain verified in Resend). The
+  old forced 404 for `/api/enquiry` in netlify.toml is gone. After a confirmed send the form shows a thank-you with
+  the promise that matches the answer (WhatsApp / Botim within one working day; a call "shortly" in office hours,
+  otherwise when the office opens) and pushes `au_lead_submitted` to `dataLayer` (no personal details). Inside the
+  Claude preview nothing is sent.
+- **Botim (UAE version only):** floating Botim and WhatsApp buttons at the bottom right (phones: Botim only, above the
+  action bar, as WhatsApp is in the bar), a Botim row in the footer's "Talk to us", a Botim button next to "Message our
+  Dubai counsellor" and a Botim card in the booking contacts. Botim has no link that opens a chat with a number or
+  carries a message, so (as on the UK page) a card copies a ready message and shows +971 50 208 8099; on phones it
+  offers "Save contact" (`assets/tutee-connect-dubai.vcf`), and on Android "Open Botim" opens the app. The UAE bottom
+  WhatsApp bar from 30 December is replaced by these buttons.
+- **Favicons:** `assets/img/icons/` (ico, 32 and 192 px, apple-touch-icon). Chrome's tab hover preview (the page
+  picture when you hover over a tab) is Chrome's own feature: it works for this site like any other, with the
+  "Show images on tab hover preview cards" setting on (Settings → Appearance).

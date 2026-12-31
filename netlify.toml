@@ -35,29 +35,15 @@
 [build.processing.html]
   pretty_urls = false
 
-# Legacy enquiry endpoint. The current page books calls through WhatsApp and
-# never posts to /api/enquiry. netlify/functions/enquiry.mjs declares that path
-# itself (`export const config = { path }`), and a function with a custom path is
-# not served at /.netlify/functions/enquiry, so this forced rewrite makes
-# /api/enquiry return 404 (confirmed on australiatutee.netlify.app, November 2026).
-# The function is still deployed, though: the rule matches only the lowercase
-# path, so /API/enquiry and other spellings reach the function, which answers
-# them with a 404 itself (it accepts only the exact /api/enquiry, and couldn't
-# send anything anyway while no email key is set for this site). Do not copy the
-# rule to another site: it broke the Malaysia form. Deleting the function and
-# this block together is the clean fix (pending the owner's approval).
-[[redirects]]
-  from = "/api/enquiry"
-  to = "/.netlify/functions/enquiry"
-  status = 200
-  force = true
-  # Cap of 10 requests a minute per visitor (Netlify answers 429 above it), in
-  # case the rule above is ever changed so the endpoint works again. The
-  # function's own config.rateLimit applies the same cap.
-  [redirects.rate_limit]
-    window_limit = 10
-    window_size = 60
-    aggregate_by = ["ip", "domain"]
+# Enquiry form (31 Dec 2026). The "Tell us about you" form posts to /api/enquiry, which is
+# netlify/functions/enquiry.mjs: the function declares that path itself (`export const config = { path }`)
+# with its own cap of 10 requests a minute per visitor. It emails each enquiry to business@tuteeconnect.com
+# through Resend and, if configured, stores it in Supabase. It needs RESEND_API_KEY (and optionally
+# SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY, SITE_COUNTRY = Australia) in this site's environment variables.
+# The forced rewrite that used to send /api/enquiry to a 404 is gone on purpose: do not add a redirect for it.
+
+# The India and UAE addresses (/in, /uae) and the home page's country routing are in the _redirects file,
+# which Netlify reads before the rules below.
 
 # Repository files that are not part of the website. Netlify publishes the
 # whole folder, so without these rules the README and the function source
@@ -70,6 +56,12 @@
 
 [[redirects]]
   from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/_redirects"
   to = "/404.html"
   status = 404
   force = true
@@ -159,13 +151,6 @@
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
-
-# An alternative copy of the landing page. It stays reachable, but as a
-# near-duplicate of index.html it must not compete with it in search.
-[[headers]]
-  for = "/scenes.html"
-  [headers.values]
-    X-Robots-Tag = "noindex, follow"
 
 # Scripts at the site root (index.js, libs.js, universities.js) keep stable
 # names too, so they revalidate on every load like the asset scripts below.

@@ -22,9 +22,10 @@
 
 set -u
 
-# Indexable pages and their public paths, in the same order.
+# Pages whose absolute-URL tags are filled in, and the public addresses listed in sitemap.xml
+# (index.html is served at both /in and /uae; see _redirects).
 PAGES="index.html universities.html"
-PATHS="/ /universities.html"
+PATHS="/in /uae /universities.html"
 
 log() { echo "[seo] $*"; }
 
